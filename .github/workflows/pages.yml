@@ -26,6 +26,11 @@ jobs:
       - name: TV-Programm durchsuchen (Live-Übertragungen im Free-TV)
         continue-on-error: true
         run: python3 fetch_tv.py
+      - name: Saison-Scout (Wikipedia-Kalendertabellen, einmal täglich)
+        continue-on-error: true
+        env:
+          SCOUT_IMMER: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: python3 scout.py
       - name: Nachrichtenwächter (Absagen, Verschiebungen, neue Kalender)
         continue-on-error: true
         env:
@@ -57,7 +62,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 -c "import json;[print(w) for w in json.load(open('_site/warnungen.json'))]" | while IFS= read -r w; do
-            t="Kalender ergänzen: ${w%%:*}"
+            t="Hinweis: ${w%%:*}"
             if [ -z "$(gh issue list --state open --search "\"$t\" in:title" --json number --jq '.[].number')" ]; then
               gh issue create --title "$t" --body "$w" || true
             fi

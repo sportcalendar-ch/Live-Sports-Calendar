@@ -60,6 +60,7 @@ def load():
             evs.append(e)
     if errs: sys.exit("FEHLER in den Daten:\n" + "\n".join(errs))
     evs = merge_auto(evs)
+    apply_scout(evs)
     apply_news(evs)
     apply_tv(evs)
     return evs, sender
@@ -69,7 +70,7 @@ def local_date(e):
         return dt.datetime.strptime(e["start"], TFMT).replace(tzinfo=dt.timezone.utc).astimezone(ZH).date().isoformat()
     return e["date"]
 
-EXTRA = ("tv.json", "news.json")   # Zusatzinfos, keine eigenen Terminlisten
+EXTRA = ("tv.json", "news.json", "scout.json")   # Zusatzinfos, keine eigenen Terminlisten
 
 def _auto(name, leer):
     try: return json.load(open(os.path.join(ROOT, "data", "auto", name), encoding="utf-8"))
@@ -97,6 +98,51 @@ def apply_tv(evs):
             evs.append({"id": t["id"], "_cat": t["cat"], "title": f"{t['emo']} {t['titel']}", "start": t["start"], "end": t["end"],
                         "note": "Automatisch im TV-Programm entdeckt (ca. 3 Tage im Voraus). Zeiten = Sendezeiten.",
                         "_tv": [info], "checked": checked})
+
+STOPP = set("""rally rallye world championship tour race races grand prix hours stunden weltcup series cup women womens femmes feminin
+femenina men herren damen start wrc wec w2rc mtb inkl hard enduro red bull classic final finale the and des del les von und
+kletter boulder lead triathlon ironman t100 wtcs radrennen rundfahrt""".split())
+ALIAS = {"flandern": "flanders", "mailand": "milan", "sanremo": "remo", "lombardei": "lombardia", "luttich": "liege",
+         "nizza": "nice", "baskenland": "basque", "katalonien": "catalunya", "rom": "italia", "italien": "italia",
+         "singapur": "singapore", "monte": "carlo", "nurburgring": "nurburgring"}
+
+def worte(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return {ALIAS.get(w, w) for w in re.findall(r"[a-z]{3,}", t)} - STOPP
+
+def _spanne(e):
+    a = local_date(e)
+    z = (_utc(e["end"]).astimezone(ZH).date().isoformat() if "start" in e else e.get("date_end", e["date"]))
+    return dt.date.fromisoformat(a), dt.date.fromisoformat(z)
+
+def apply_scout(evs):
+    """Saison-Scout (data/auto/scout.json, aus Wikipedia): fehlende Rennen ergänzen, dort vermerkte Absagen übernehmen."""
+    for s in _auto("scout.json", []):
+        s = dict(s); s["_cat"] = s.pop("cat")
+        gruppe = next((g for g, (_, pick) in GROUPS.items() if g not in ("wintersport", "motorsport", "alle") and pick(s)), None)
+        if not gruppe: continue
+        pick = GROUPS[gruppe][1]
+        a, z = _spanne(s)
+        ws = worte(s["title"])
+        gleiche = [e for e in evs if pick(e) and not e["id"].startswith("wiki-")]
+        treffer = []
+        for e in gleiche:
+            ea, ez = _spanne(e)
+            if ea > z + dt.timedelta(days=2) or ez < a - dt.timedelta(days=2): continue
+            if ws & worte(e["title"]) or (s.get("modus") == "alle" and e["title"][:2] == s["title"][:2] and gruppe != "rennrad"):
+                treffer.append(e)
+        if treffer:
+            if s["status"] in ("abgesagt", "verschoben"):
+                for e in treffer:
+                    if e.get("status", "geplant") == "geplant":
+                        e["status"] = s["status"]
+                        e["note"] = f"⚠️ Laut Wikipedia («{s['quelle']}») {s['status']}. " + e.get("note", "")
+            continue
+        if s["status"] == "abgesagt": continue
+        if s.get("modus") == "bekannt" and not any(ws & worte(e["title"]) for e in gleiche): continue
+        for k in ("serie", "modus", "quelle"): s.pop(k, None)
+        evs.append(s)
 
 def apply_news(evs):
     """Nachrichtenwächter (data/auto/news.json): erkannte Absagen/Verschiebungen übernehmen."""
@@ -201,6 +247,10 @@ def main():
         last = max([(e.get("start") or e.get("date_end") or e["date"])[:10] for e in evs if e["_cat"] == c] or ["0000-00-00"])
         if last < (today + dt.timedelta(days=180)).isoformat():
             warn.append(f"{CATS[c]}: letzter Termin am {last} – Kalender für die nächste Saison von Hand ergänzen (siehe PFLEGE.md).")
+    try:
+        from quellen import warnungen
+        warn += warnungen()
+    except Exception as ex: print(f"Quellenprüfung fehlgeschlagen: {ex}")
     json.dump(warn, open(os.path.join(out, "warnungen.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     write_index(out, rows, warn)
     open(os.path.join(out, ".nojekyll"), "w").close()

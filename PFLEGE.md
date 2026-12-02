@@ -23,6 +23,18 @@ Der Kalender läuft vollständig auf GitHub, ohne bezahlte Dienste und ohne Clau
   Sonst entsteht ein neuer Termin (z.B. kurzfristig angesetzte Übertragungen, NFL Thursday Night auf RTL).
 - Ergebnis: `data/auto/tv.json`. Fällt die Quelle aus, bleiben die letzten Daten stehen.
 
+## Saison-Scout (täglich, ohne KI) – `scout.py`
+- Liest die Saisonseiten auf Wikipedia (laufendes und nächstes Jahr): WRC, World Rally-Raid (Dakar), WEC, Hard Enduro WM,
+  UCI WorldTour (Herren/Damen), MTB-Weltcup, World Climbing Series (ohne reine Speed-Events), T100, WTCS.
+- Fehlende Rennen kommen als ganztägige Termine mit ⚠️ dazu (Notiz: «Automatisch aus Wikipedia übernommen»).
+  Beim Rennrad und bei der WTCS nur Rennen, die schon einmal im Kalender standen (also bekannte Free-TV-Rennen).
+- Steht ein Rennen auf Wikipedia als abgesagt/verschoben (Vermerk oder durchgestrichen), wird der passende Termin markiert.
+- Neue Serien: in `scout.py` in der Liste `SERIEN` eine Zeile ergänzen (Seitentitel mit `{J}` für das Jahr).
+
+## Selbstüberwachung – `quellen.py`
+Jede Quelle meldet ihren letzten erfolgreichen Abruf in `data/auto/_quellen.json`. Liefert eine Quelle in ihrer Saison zu lange nichts
+(z.B. FIS 7 Tage, TV-Programm 3 Tage), erscheint ein Issue «Hinweis: Quelle defekt – …». Die alten Daten bleiben solange im Kalender.
+
 ## Nachrichtenwächter (alle 3 Stunden) – `fetch_news.py`
 - Durchsucht Google News (Deutsch und Englisch) sowie DirtFish, Cyclingnews, Pinkbike, Gripped und SRF Sport nach Meldungen
   über Absagen, Verschiebungen und neue Kalender – für Hard Enduro, Rallye, Langstrecke, Rennrad, MTB, Triathlon und Klettern.
@@ -48,7 +60,7 @@ Alternative: **Groq** (Gratis-Plan ohne Kreditkarte; bei Überschreitung gibt es
 
 ## Von Hand (alle übrigen Sportarten)
 Läuft eine dieser Sportarten in weniger als 6 Monaten aus, eröffnet der Ablauf automatisch ein GitHub-Issue
-„Kalender ergänzen: …“ – GitHub schickt dazu eine E-Mail. Dann die neue Saison eintragen (oder Claude darum bitten).
+„Hinweis: …“ – GitHub schickt dazu eine E-Mail. Dann die neue Saison eintragen (oder Claude darum bitten).
 
 Motorsport, Rennrad, MTB, Triathlon und Klettern haben keine frei nutzbare Datenquelle.
 Sie stehen in `data/<JJJJ-MM>/<sportart>.json` und werden von Hand ergänzt – im Browser oder in der GitHub-App:
