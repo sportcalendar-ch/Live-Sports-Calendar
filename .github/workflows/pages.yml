@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 concurrency:
@@ -38,6 +39,16 @@ jobs:
         run: |
           python3 build.py _site
           cp data/auto/_stand.json _site/stand.json
+      - name: Hinweise als GitHub-Issue melden (z.B. nächste Saison eintragen)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -c "import json;[print(w) for w in json.load(open('_site/warnungen.json'))]" | while IFS= read -r w; do
+            t="Kalender ergänzen: ${w%%:*}"
+            if [ -z "$(gh issue list --state open --search "\"$t\" in:title" --json number --jq '.[].number')" ]; then
+              gh issue create --title "$t" --body "$w" || true
+            fi
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

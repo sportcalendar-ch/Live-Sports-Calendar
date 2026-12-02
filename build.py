@@ -7,9 +7,20 @@ ZH = ZoneInfo("Europe/Zurich")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CATS = {"ski-alpin": "Ski alpin", "biathlon": "Biathlon", "langlauf": "Langlauf", "motorsport": "Motorsport",
-        "rennrad": "Rennrad", "mtb": "MTB", "triathlon": "Triathlon", "klettern": "Klettern"}
-GROUPS = {"alle": None, "wintersport": ["ski-alpin", "biathlon", "langlauf"], "motorsport": ["motorsport"],
-          "rennrad": ["rennrad"], "mtb": ["mtb"], "triathlon": ["triathlon"], "klettern": ["klettern"]}
+        "rennrad": "Rennrad", "mtb": "MTB", "triathlon": "Triathlon", "klettern": "Klettern", "nfl": "NFL"}
+def _cat(*cs): return lambda e: e["_cat"] in cs
+def _moto(*emo): return lambda e: e["_cat"] == "motorsport" and e["title"][:2].strip() in emo
+# Abo-Kalender: Dateiname -> (Anzeigename, Auswahl). Reihenfolge = Reihenfolge auf der Abo-Seite.
+GROUPS = {
+    "ski-alpin": ("Ski alpin", _cat("ski-alpin")), "biathlon": ("Biathlon", _cat("biathlon")),
+    "langlauf": ("Langlauf", _cat("langlauf")), "hard-enduro": ("Hard Enduro", _moto("🏍️", "🏍")),
+    "rallye": ("Rallye (WRC & Dakar/W2RC)", _moto("🚗", "🏜️", "🏜")), "langstrecke": ("Langstrecke (WEC & 24h Nürburgring)", _moto("🏁")),
+    "rennrad": ("Rennrad", _cat("rennrad")), "mtb": ("MTB", _cat("mtb")), "triathlon": ("Triathlon", _cat("triathlon")),
+    "klettern": ("Klettern", _cat("klettern")), "nfl": ("NFL", _cat("nfl")),
+    "wintersport": ("Wintersport gesamt", _cat("ski-alpin", "biathlon", "langlauf")),
+    "motorsport": ("Motorsport gesamt", _cat("motorsport")), "alle": ("Alles", lambda e: True),
+}
+STATIC = ["motorsport", "rennrad", "mtb", "triathlon", "klettern"]   # ohne automatische Quelle
 STATUS = {"geplant", "verschoben", "abgesagt"}
 TFMT = "%Y-%m-%dT%H:%MZ"
 
@@ -129,22 +140,53 @@ def main():
     evs, sender = load()
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     os.makedirs(out, exist_ok=True)
-    links = []
-    for g, cats in GROUPS.items():
-        sel = sorted([e for e in evs if cats is None or e["_cat"] in cats], key=lambda e: e.get("start") or e["date"])
-        name = "Sport Free-TV" if g == "alle" else f"Sport: {g.capitalize()}"
+    rows = []
+    for g, (label, pick) in GROUPS.items():
+        sel = sorted([e for e in evs if pick(e)], key=lambda e: e.get("start") or e["date"])
+        name = "Sport Free-TV" if g == "alle" else f"Sport: {label}"
         L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sportkalender//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
              f"X-WR-CALNAME:{name}", "X-WR-TIMEZONE:Europe/Zurich", "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"]
         for e in sel: L += vevent(e, sender, stamp)
         L.append("END:VCALENDAR")
         with open(os.path.join(out, f"{g}.ics"), "w", encoding="utf-8", newline="") as fh:
             fh.write("\r\n".join(fold(l) for l in L) + "\r\n")
-        links.append(f'<li><a href="{g}.ics">{name}</a> ({len(sel)} Termine)</li>')
+        rows.append((g, label, len(sel)))
         print(f"{g}.ics: {len(sel)} Termine")
-    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write("<!doctype html><meta charset=utf-8><title>Sportkalender</title><h1>Sportkalender (Free-TV / Gratis-Streams)</h1>"
-                 f"<p>Stand: {dt.datetime.now(dt.timezone.utc):%d.%m.%Y %H:%M} UTC</p><ul>{''.join(links)}</ul>")
+    # Warnungen: Sportarten ohne automatische Quelle, deren Termine bald auslaufen
+    today = dt.date.today(); warn = []
+    for c in STATIC:
+        last = max([(e.get("start") or e.get("date_end") or e["date"])[:10] for e in evs if e["_cat"] == c] or ["0000-00-00"])
+        if last < (today + dt.timedelta(days=180)).isoformat():
+            warn.append(f"{CATS[c]}: letzter Termin am {last} – Kalender für die nächste Saison von Hand ergänzen (siehe PFLEGE.md).")
+    json.dump(warn, open(os.path.join(out, "warnungen.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    write_index(out, rows, warn)
     open(os.path.join(out, ".nojekyll"), "w").close()
+
+BASE = "jonasmichel-spec.github.io/Live-Sports-Calendar"
+
+def write_index(out, rows, warn):
+    items = "".join(
+        f'<li><span><b>{lab}</b><small>{n} Termine</small></span>'
+        f'<a class=btn href="webcal://{BASE}/{g}.ics">Abonnieren</a>'
+        f'<a class=lnk href="https://calendar.google.com/calendar/r?cid=webcal://{BASE}/{g}.ics">Google</a>'
+        f'<button onclick="navigator.clipboard.writeText(\'https://{BASE}/{g}.ics\');this.textContent=\'kopiert\'">Link</button></li>'
+        for g, lab, n in rows)
+    w = "".join(f"<li>{x}</li>" for x in warn)
+    html = f"""<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Sportkalender Free-TV</title><style>
+body{{font-family:-apple-system,system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px;color:#1d1d1f;background:#fafafa}}
+h1{{font-size:1.5em;margin:.2em 0}} p{{color:#555;line-height:1.45}} ul{{list-style:none;padding:0}}
+li{{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:10px 12px;margin:8px 0}}
+li span{{flex:1}} small{{display:block;color:#888}} .btn{{background:#0a84ff;color:#fff;padding:7px 12px;border-radius:8px;text-decoration:none}}
+.lnk{{color:#0a84ff;text-decoration:none;font-size:.9em}} button{{border:1px solid #ccc;background:#fff;border-radius:8px;padding:6px 8px}}
+.warn li{{background:#fff8e6;border-color:#f0d58a;display:block}}</style>
+<h1>📺 Sportkalender (Free-TV & Gratis-Streams)</h1>
+<p>Wähle aus, was du sehen willst – jede Sportart ist ein eigener Kalender. «Abonnieren» öffnet direkt deine Kalender-App (iPhone/Mac).
+Abbestellen: auf dem iPhone unter Einstellungen → Kalender → Accounts → Abonnierte Kalender. Ein- und ausblenden in der Kalender-App unter «Kalender».</p>
+<p>Alle Zeiten erscheinen automatisch in deiner Ortszeit. Ski, Biathlon, Langlauf und NFL werden stündlich aus offiziellen Quellen aktualisiert.</p>
+<ul>{items}</ul>{('<h3>Hinweise</h3><ul class=warn>' + w + '</ul>') if warn else ''}
+<p><small>Stand: {dt.datetime.now(dt.timezone.utc):%d.%m.%Y %H:%M} UTC · Quellen: FIS, IBU, ESPN-Spielplan, eigene Recherche · ohne Gewähr</small></p></html>"""
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)
 
 if __name__ == "__main__":
     main()
