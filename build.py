@@ -74,7 +74,7 @@ def sort_key(e): return e.get("start_utc") or e["date_start"]
 def main():
     evs = json.load(open(os.path.join(ROOT, "data", "events.json"), encoding="utf-8"))
     validate(evs)
-    stamp = dt.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     for g, cats in GROUPS.items():
         sel = [e for e in evs if cats is None or e["cat"] in cats]
