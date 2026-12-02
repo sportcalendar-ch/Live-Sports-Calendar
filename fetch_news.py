@@ -215,6 +215,9 @@ def main():
     if KEY and not MODELL:
         try: MODELL = groq_modell() if GROQ else gemini_modell(); print(f"KI-Modell: {MODELL}")
         except Exception as ex: print(f"KI nicht verfügbar ({ex}) – Stichwortmodus."); KEY = ""
+    if KEY:
+        try: ki('Antworte mit {"treffer":[]}')      # Probeanfrage: Schlüssel/Abo gültig?
+        except Exception as ex: print(f"KI nicht nutzbar ({str(ex)[:160]}) – Stichwortmodus."); KEY = ""
     # Beim ersten Lauf mit KI die letzten 45 Tage nachholen
     NACHHOLEN = bool(KEY) and not gesehen.get("_ki_erstlauf")
     FENSTER = dt.timedelta(days=45 if NACHHOLEN else 5)
