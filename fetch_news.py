@@ -241,6 +241,8 @@ def main():
         elif kal:
             # Ohne KI: markante Wörter aus den Termintiteln in der Schlagzeile suchen
             for x in items:
+                if not re.search(r"cancel|postpone|reschedul|called off|abgesagt|absage|verschoben|verleg", f"{x['titel']} {x['text']}", re.I):
+                    continue   # ohne KI nur klare Absage-/Verschiebungsmeldungen melden
                 voll = norm(f"{x['titel']} {x['text']}")
                 for t in kal:
                     worte = [w for w in norm(t["titel"]).split() if len(w) >= 5 and w not in STOPP]
