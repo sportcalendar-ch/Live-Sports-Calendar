@@ -1,15 +1,17 @@
-name: Kalender bauen und veröffentlichen
+name: Kalender aktualisieren und veröffentlichen
 on:
+  schedule:
+    - cron: "23 * * * *"      # stündlich
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,7 +20,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 build.py _site
+      - name: Offizielle Daten holen (FIS, IBU)
+        run: python3 fetch_auto.py
+      - name: Änderungen speichern (inkl. Lebenszeichen gegen die 60-Tage-Abschaltung)
+        run: |
+          git config user.name "kalender-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt $(( 20*86400 )) ]; then date -u > data/auto/_lebenszeichen.txt; fi
+          git add data/auto/*.json data/auto/_lebenszeichen.txt 2>/dev/null || true
+          git reset -q data/auto/_stand.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Automatische Aktualisierung $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push
+          fi
+      - name: Kalender bauen
+        run: |
+          python3 build.py _site
+          cp data/auto/_stand.json _site/stand.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

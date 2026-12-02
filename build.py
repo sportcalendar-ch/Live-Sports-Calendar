@@ -2,6 +2,8 @@
 """Baut aus data/<JJJJ-MM>/<sportart>.json die abonnierbaren Kalender.
 Aufruf: python3 build.py [Zielordner]   (Standard: _site). Bricht bei Datenfehlern ab."""
 import json, datetime as dt, hashlib, os, sys, glob, re
+from zoneinfo import ZoneInfo
+ZH = ZoneInfo("Europe/Zurich")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CATS = {"ski-alpin": "Ski alpin", "biathlon": "Biathlon", "langlauf": "Langlauf", "motorsport": "Motorsport",
@@ -17,6 +19,7 @@ def load():
     for path in sorted(glob.glob(os.path.join(ROOT, "data", "*", "*.json"))):
         month, cat = path.split(os.sep)[-2], os.path.basename(path)[:-5]
         rel = f"data/{month}/{cat}.json"
+        if month == "auto": continue
         if not re.fullmatch(r"\d{4}-\d{2}", month): errs.append(f"{rel}: Ordnername muss JJJJ-MM sein"); continue
         if cat not in CATS: errs.append(f"{rel}: unbekannte Sportart"); continue
         try: lst = json.load(open(path, encoding="utf-8"))
@@ -45,7 +48,46 @@ def load():
             e["_cat"] = cat
             evs.append(e)
     if errs: sys.exit("FEHLER in den Daten:\n" + "\n".join(errs))
-    return evs, sender
+    return merge_auto(evs), sender
+
+def local_date(e):
+    if "start" in e:
+        return dt.datetime.strptime(e["start"], TFMT).replace(tzinfo=dt.timezone.utc).astimezone(ZH).date().isoformat()
+    return e["date"]
+
+def merge_auto(evs):
+    """Offizielle Daten (data/auto) ersetzen die recherchierten Termine desselben Tages."""
+    adir = os.path.join(ROOT, "data", "auto")
+    if not os.path.isdir(adir): return evs
+    stand = {}
+    try: stand = json.load(open(os.path.join(adir, "_stand.json"), encoding="utf-8"))
+    except Exception: pass
+    checked = stand.get("letzter_lauf_utc", "?")[:10]
+    auto, marks = [], []
+    for path in glob.glob(os.path.join(adir, "*.json")):
+        if os.path.basename(path).startswith("_"): continue
+        for e in json.load(open(path, encoding="utf-8")):
+            if e.get("cancel"): marks.append(e); continue
+            e["_cat"] = e.pop("cat"); e.setdefault("checked", checked); auto.append(e)
+    groups = {}
+    for e in auto: groups.setdefault((e["_cat"], local_date(e)), []).append(e)
+    out, used = [], set()
+    cur_groups = {}
+    for e in evs: cur_groups.setdefault((e["_cat"], local_date(e)), []).append(e)
+    for key, cur in cur_groups.items():
+        a = groups.get(key)
+        if a and len(a) >= len(cur):
+            used.add(key)            # Tag wird komplett aus offiziellen Daten übernommen
+        else:
+            out += cur
+    for key, a in groups.items():
+        if key in used or key not in cur_groups: out += a
+    for m in marks:                  # Absagen ohne Uhrzeit auf recherchierte Termine übertragen
+        for e in out:
+            if e["_cat"] == m["cat"] and local_date(e) == m["date"] and (not m.get("gender") or m["gender"] in e["title"]) \
+               and (not m.get("disc") or m["disc"] in e["title"]):
+                e["status"] = "abgesagt"
+    return out
 
 def esc(s): return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
