@@ -34,9 +34,12 @@ Der Kalender läuft vollständig auf GitHub, ohne bezahlte Dienste und ohne Clau
 - Höchstens 8 Issues pro Lauf. Gesehene Meldungen merkt sich `data/auto/_news_gesehen.json`.
 
 ### KI-Schlüssel einrichten (einmalig, gratis)
-1. https://aistudio.google.com/apikey öffnen, mit dem Google-Konto anmelden, «API-Schlüssel erstellen», Schlüssel kopieren.
-2. Im Repo: Settings → Secrets and variables → Actions → «New repository secret», Name `KI_SCHLUESSEL`, Wert = Schlüssel.
-3. Fertig. Das Programm wählt automatisch das neueste Gemini-Flash-Lite-Modell. Beim ersten Lauf mit KI werden die letzten 45 Tage nachgeholt.
+Empfohlen: **Groq** (Gratis-Plan ohne Kreditkarte; bei Überschreitung gibt es nur eine Pause, keine Kosten).
+1. https://console.groq.com öffnen, anmelden, «API Keys» → «Create API Key», Schlüssel (beginnt mit `gsk_`) kopieren.
+2. Im Repo (im Browser, nicht in der GitHub-App): Settings → Secrets and variables → Actions → «New repository secret»,
+   Name `KI_SCHLUESSEL`, Wert = Schlüssel.
+3. Fertig. Das Programm erkennt Groq am Schlüssel und wählt das Modell selbst. Beim ersten Lauf mit KI werden die letzten 45 Tage nachgeholt.
+- Alternativ geht ein Google-Gemini-Schlüssel (aistudio.google.com/apikey). In der Schweiz ist der Gratis-Plan von Gemini aber eingeschränkt.
 - Anderer Anbieter mit OpenAI-kompatibler Schnittstelle (z.B. Groq): unter «Variables» `KI_URL` (…/chat/completions) und `KI_MODELL` setzen.
 
 ## Von Hand (alle übrigen Sportarten)

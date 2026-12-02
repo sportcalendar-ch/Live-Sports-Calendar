@@ -114,8 +114,20 @@ def termine(evs, g):
 
 # ---------- KI (OpenAI-kompatibel; Standard: Google Gemini) ----------
 KEY = os.environ.get("KI_SCHLUESSEL", "").strip()
-URL = os.environ.get("KI_URL", "").strip() or "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+GROQ = KEY.startswith("gsk_")   # Groq-Schlüssel erkennt man am Anfang "gsk_"
+URL = os.environ.get("KI_URL", "").strip() or ("https://api.groq.com/openai/v1/chat/completions" if GROQ
+      else "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
 MODELL = os.environ.get("KI_MODELL", "").strip()
+
+def groq_modell():
+    """Wählt bei Groq automatisch ein grosses Textmodell (Modellnamen ändern sich)."""
+    req = urllib.request.Request("https://api.groq.com/openai/v1/models", headers={**UA, "Authorization": f"Bearer {KEY}"})
+    ids = [m["id"] for m in json.loads(urllib.request.urlopen(req, timeout=30).read()).get("data", []) if m.get("active", True)]
+    for bevorzugt in ("openai/gpt-oss-120b", "llama-3.3-70b-versatile"):
+        if bevorzugt in ids: return bevorzugt
+    kand = [i for i in ids if re.search(r"gpt-oss|llama|qwen", i) and not re.search(r"guard|whisper|tts|vision|instant|8b|safeguard", i)]
+    if kand: return sorted(kand)[-1]
+    raise RuntimeError("kein passendes Groq-Modell gefunden")
 
 def gemini_modell():
     """Wählt automatisch das neueste stabile Gemini-Flash-Lite-Modell (Modellnamen ändern sich oft)."""
@@ -195,7 +207,7 @@ def main():
     evs, _ = build.load()
     global MODELL, KEY, NACHHOLEN, FENSTER
     if KEY and not MODELL:
-        try: MODELL = gemini_modell(); print(f"KI-Modell: {MODELL}")
+        try: MODELL = groq_modell() if GROQ else gemini_modell(); print(f"KI-Modell: {MODELL}")
         except Exception as ex: print(f"KI nicht verfügbar ({ex}) – Stichwortmodus."); KEY = ""
     # Beim ersten Lauf mit KI die letzten 45 Tage nachholen
     NACHHOLEN = bool(KEY) and not gesehen.get("_ki_erstlauf")
