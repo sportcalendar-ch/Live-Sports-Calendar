@@ -1,6 +1,6 @@
 # Wie der Kalender funktioniert und gepflegt wird
 
-Der Kalender läuft vollständig auf GitHub, ohne KI und ohne bezahlte Dienste.
+Der Kalender läuft vollständig auf GitHub, ohne bezahlte Dienste und ohne Claude. Nur der Nachrichtenwächter nutzt optional eine KI (Google Gemini, Gratis-Kontingent, eigener Schlüssel).
 
 ## Automatisch (stündlich, GitHub Actions)
 - `fetch_auto.py` holt offizielle Daten:
@@ -14,6 +14,30 @@ Der Kalender läuft vollständig auf GitHub, ohne KI und ohne bezahlte Dienste.
   (eine Datei pro Sportart, siehe Abo-Seite https://jonasmichel-spec.github.io/Live-Sports-Calendar/).
 - Status des letzten Laufs: `https://jonasmichel-spec.github.io/Live-Sports-Calendar/stand.json`
 - Damit GitHub die stündlichen Läufe nicht nach 60 Tagen ohne Aktivität abschaltet, speichert der Ablauf spätestens alle 20 Tage ein Lebenszeichen.
+
+## TV-Programm-Abgleich (stündlich, ohne KI) – `fetch_tv.py`
+- Liest das Programm von SRF 1/zwei/info, Das Erste, ZDF, ORF 1/2, Eurosport 1, ServusTV, RTL, NITRO, BR, SWR, 3sat, Sport1, blue Zoom
+  (Quelle: epgshare01.online, Schweizer Senderpaket, reicht ca. 3 Tage voraus).
+- Erkennt Live-Übertragungen aller Sportarten im Kalender (Stichwörter in `sportarten.py`), Wiederholungen und Magazine werden ignoriert.
+- Passt eine Übertragung zu einem bestehenden Termin, bekommt dieser ein 📺 im Titel und Sender plus Sendezeiten in der Notiz.
+  Sonst entsteht ein neuer Termin (z.B. kurzfristig angesetzte Übertragungen, NFL Thursday Night auf RTL).
+- Ergebnis: `data/auto/tv.json`. Fällt die Quelle aus, bleiben die letzten Daten stehen.
+
+## Nachrichtenwächter (alle 3 Stunden) – `fetch_news.py`
+- Durchsucht Google News (Deutsch und Englisch) sowie DirtFish, Cyclingnews, Pinkbike, Gripped und SRF Sport nach Meldungen
+  über Absagen, Verschiebungen und neue Kalender – für Hard Enduro, Rallye, Langstrecke, Rennrad, MTB, Triathlon und Klettern.
+- **Mit KI-Schlüssel:** Die KI ordnet Meldungen den Terminen zu. Übernommen wird nur, was sie mit einem wörtlichen Zitat aus der Meldung
+  belegt (das Programm prüft das Zitat nach). Klare Absagen/Verschiebungen erscheinen sofort im Kalender (❌/🔁) und als GitHub-Issue
+  «Kalender automatisch geändert: …». Alles andere (neuer Saisonkalender, Ortswechsel, neue Rennen) kommt als Issue «Bitte prüfen: …».
+- **Ohne Schlüssel:** nur Stichwortvergleich, nur Issues, keine Änderung am Kalender.
+- Falsch erkannt? In `data/auto/news.json` den Eintrag mit der id löschen und speichern.
+- Höchstens 8 Issues pro Lauf. Gesehene Meldungen merkt sich `data/auto/_news_gesehen.json`.
+
+### KI-Schlüssel einrichten (einmalig, gratis)
+1. https://aistudio.google.com/apikey öffnen, mit dem Google-Konto anmelden, «API-Schlüssel erstellen», Schlüssel kopieren.
+2. Im Repo: Settings → Secrets and variables → Actions → «New repository secret», Name `KI_SCHLUESSEL`, Wert = Schlüssel.
+3. Fertig. Das Programm wählt automatisch das neueste Gemini-Flash-Lite-Modell. Beim ersten Lauf mit KI werden die letzten 45 Tage nachgeholt.
+- Anderer Anbieter mit OpenAI-kompatibler Schnittstelle (z.B. Groq): unter «Variables» `KI_URL` (…/chat/completions) und `KI_MODELL` setzen.
 
 ## Von Hand (alle übrigen Sportarten)
 Läuft eine dieser Sportarten in weniger als 6 Monaten aus, eröffnet der Ablauf automatisch ein GitHub-Issue

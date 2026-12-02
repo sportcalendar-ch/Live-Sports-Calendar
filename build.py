@@ -59,12 +59,53 @@ def load():
             e["_cat"] = cat
             evs.append(e)
     if errs: sys.exit("FEHLER in den Daten:\n" + "\n".join(errs))
-    return merge_auto(evs), sender
+    evs = merge_auto(evs)
+    apply_news(evs)
+    apply_tv(evs)
+    return evs, sender
 
 def local_date(e):
     if "start" in e:
         return dt.datetime.strptime(e["start"], TFMT).replace(tzinfo=dt.timezone.utc).astimezone(ZH).date().isoformat()
     return e["date"]
+
+EXTRA = ("tv.json", "news.json")   # Zusatzinfos, keine eigenen Terminlisten
+
+def _auto(name, leer):
+    try: return json.load(open(os.path.join(ROOT, "data", "auto", name), encoding="utf-8"))
+    except Exception: return leer
+
+def _utc(x): return dt.datetime.strptime(x, TFMT).replace(tzinfo=dt.timezone.utc)
+def _hm(x): return _utc(x).astimezone(ZH).strftime("%H:%M")
+GEGEN = {"Damen": re.compile(r"Herren|Männer"), "Herren": re.compile(r"Damen|Frauen")}
+
+def apply_tv(evs):
+    """TV-Programm (data/auto/tv.json): Sender an passende Termine hängen, sonst neuen Termin anlegen."""
+    checked = _auto("_stand.json", {}).get("letzter_lauf_utc", "?")[:10]
+    for t in _auto("tv.json", []):
+        zeile = " · ".join(f"{k['sender']} {_hm(k['start'])}–{_hm(k['end'])}" for k in t["kanaele"])
+        info = f"{zeile} (Sendung: {t['titel']})"
+        ts, te = _utc(t["start"]), _utc(t["end"])
+        treffer = [e for e in evs if "start" in e and e["_cat"] == t["cat"]
+                   and (t["cat"] != "motorsport" or e["title"][:2].strip() == t["emo"][:2].strip())
+                   and _utc(e["start"]) < te and _utc(e["end"]) > ts
+                   and not (t.get("gender") and GEGEN[t["gender"]].search(e["title"]))]
+        if treffer:
+            for e in treffer:
+                if info not in e.setdefault("_tv", []): e["_tv"].append(info)
+        else:
+            evs.append({"id": t["id"], "_cat": t["cat"], "title": f"{t['emo']} {t['titel']}", "start": t["start"], "end": t["end"],
+                        "note": "Automatisch im TV-Programm entdeckt (ca. 3 Tage im Voraus). Zeiten = Sendezeiten.",
+                        "_tv": [info], "checked": checked})
+
+def apply_news(evs):
+    """Nachrichtenwächter (data/auto/news.json): erkannte Absagen/Verschiebungen übernehmen."""
+    news = _auto("news.json", {})
+    for e in evs:
+        n = news.get(e["id"])
+        if not n: continue
+        if n.get("status") in STATUS: e["status"] = n["status"]
+        e["note"] = f"⚠️ {n.get('hinweis', '')} (automatisch erkannt am {n.get('erkannt', '?')}, Quelle: {n.get('quelle', '?')})  " + e.get("note", "")
 
 def merge_auto(evs):
     """Offizielle Daten (data/auto) ersetzen die recherchierten Termine desselben Tages."""
@@ -76,7 +117,7 @@ def merge_auto(evs):
     checked = stand.get("letzter_lauf_utc", "?")[:10]
     auto, marks = [], []
     for path in glob.glob(os.path.join(adir, "*.json")):
-        if os.path.basename(path).startswith("_"): continue
+        if os.path.basename(path).startswith("_") or os.path.basename(path) in EXTRA: continue
         for e in json.load(open(path, encoding="utf-8")):
             if e.get("cancel"): marks.append(e); continue
             e["_cat"] = e.pop("cat"); e.setdefault("checked", checked); auto.append(e)
@@ -117,9 +158,11 @@ def vevent(e, sender, stamp):
     st = e.get("status", "geplant")
     if st == "abgesagt": title = "❌ ABGESAGT: " + title
     elif st == "verschoben": title = "🔁 VERSCHOBEN: " + title
-    parts = [e.get("note", ""), sender.get(e.get("tv"), "")]
+    if e.get("_tv"): title += " 📺"
+    parts = [("📺 Live im Free-TV laut Programm: " + " | ".join(e["_tv"]) + ".") if e.get("_tv") else "",
+             e.get("note", ""), sender.get(e.get("tv"), "")]
     if e.get("flag") == "nahost": parts.append(sender["_nahost"])
-    if "start" in e: parts.append(sender["_startzeit"])
+    if "start" in e and not e["id"].startswith("tv-"): parts.append(sender["_startzeit"])
     desc = " ".join(p for p in parts if p).strip() + f"\n\nZuletzt geprüft: {e.get('checked', '?')}"
     seq = int(hashlib.md5(json.dumps({k: v for k, v in e.items() if k != "checked"}, sort_keys=True).encode()).hexdigest()[:6], 16) % 100000
     L = ["BEGIN:VEVENT", f"UID:{e['id']}@sportkalender", f"DTSTAMP:{stamp}", f"SEQUENCE:{seq}"]
@@ -183,9 +226,11 @@ li span{{flex:1}} small{{display:block;color:#888}} .btn{{background:#0a84ff;col
 <h1>📺 Sportkalender (Free-TV & Gratis-Streams)</h1>
 <p>Wähle aus, was du sehen willst – jede Sportart ist ein eigener Kalender. «Abonnieren» öffnet direkt deine Kalender-App (iPhone/Mac).
 Abbestellen: auf dem iPhone unter Einstellungen → Kalender → Accounts → Abonnierte Kalender. Ein- und ausblenden in der Kalender-App unter «Kalender».</p>
-<p>Alle Zeiten erscheinen automatisch in deiner Ortszeit. Ski, Biathlon, Langlauf und NFL werden stündlich aus offiziellen Quellen aktualisiert.</p>
+<p>Alle Zeiten erscheinen automatisch in deiner Ortszeit. Ski, Biathlon, Langlauf und NFL werden stündlich aus offiziellen Quellen aktualisiert.
+Zusätzlich wird stündlich das TV-Programm von SRF, ARD, ZDF, ORF, Eurosport 1, RTL, NITRO, ServusTV u.a. durchsucht: Termine mit 📺 sind dort als Live-Übertragung angekündigt (Sender und Zeiten stehen in der Notiz).
+Ein Nachrichtenwächter markiert gemeldete Absagen und Verschiebungen.</p>
 <ul>{items}</ul>{('<h3>Hinweise</h3><ul class=warn>' + w + '</ul>') if warn else ''}
-<p><small>Stand: {dt.datetime.now(dt.timezone.utc):%d.%m.%Y %H:%M} UTC · Quellen: FIS, IBU, ESPN-Spielplan, eigene Recherche · ohne Gewähr</small></p></html>"""
+<p><small>Stand: {dt.datetime.now(dt.timezone.utc):%d.%m.%Y %H:%M} UTC · Quellen: FIS, IBU, ESPN-Spielplan, TV-Programm (epgshare01), Nachrichten, eigene Recherche · ohne Gewähr</small></p></html>"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)
 
 if __name__ == "__main__":

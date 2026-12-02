@@ -1,0 +1,184 @@
+[
+{
+"id": "tv-9dfd074cb1",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Abfahrt Männer",
+"start": "2026-12-03T17:45Z",
+"end": "2026-12-03T19:40Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-03T17:45Z",
+"end": "2026-12-03T19:35Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-03T17:55Z",
+"end": "2026-12-03T19:40Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-03T17:45Z",
+"end": "2026-12-03T19:30Z"
+}
+]
+},
+{
+"id": "tv-2bcb584da1",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: Los Angeles Rams - Kansas City Chiefs",
+"start": "2026-12-04T01:10Z",
+"end": "2026-12-04T04:20Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-04T01:10Z",
+"end": "2026-12-04T04:20Z"
+}
+]
+},
+{
+"id": "tv-611081d075",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": "Damen",
+"titel": "FIS Skilanglauf Weltcup: Trondheim: 10km Frauen klassisch",
+"start": "2026-12-04T08:15Z",
+"end": "2026-12-04T09:45Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-04T08:25Z",
+"end": "2026-12-04T09:40Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-04T08:15Z",
+"end": "2026-12-04T09:45Z"
+}
+]
+},
+{
+"id": "tv-6fe1bd73e6",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Damen",
+"titel": "IBU Biathlon Weltcup: Hochfilzen: Sprint Frauen",
+"start": "2026-12-04T10:20Z",
+"end": "2026-12-04T12:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-04T10:20Z",
+"end": "2026-12-04T11:40Z"
+},
+{
+"sender": "ZDF",
+"start": "2026-12-04T10:20Z",
+"end": "2026-12-04T12:00Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-04T10:30Z",
+"end": "2026-12-04T11:40Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-04T10:25Z",
+"end": "2026-12-04T11:40Z"
+}
+]
+},
+{
+"id": "tv-121b042091",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": "Herren",
+"titel": "FIS Skilanglauf Weltcup: Trondheim: 10km Männer klassisch",
+"start": "2026-12-04T11:40Z",
+"end": "2026-12-04T12:40Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-04T11:40Z",
+"end": "2026-12-04T12:25Z"
+},
+{
+"sender": "ZDF",
+"start": "2026-12-04T12:20Z",
+"end": "2026-12-04T12:40Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-04T11:40Z",
+"end": "2026-12-04T12:35Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-04T11:40Z",
+"end": "2026-12-04T12:40Z"
+}
+]
+},
+{
+"id": "tv-5bf4e2bbef",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "IBU Biathlon Weltcup: Hochfilzen: Sprint Männer",
+"start": "2026-12-04T13:10Z",
+"end": "2026-12-04T14:40Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-04T13:10Z",
+"end": "2026-12-04T14:40Z"
+},
+{
+"sender": "ZDF",
+"start": "2026-12-04T13:10Z",
+"end": "2026-12-04T14:40Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-04T14:10Z",
+"end": "2026-12-04T14:30Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-04T13:10Z",
+"end": "2026-12-04T14:35Z"
+}
+]
+},
+{
+"id": "tv-4a80c38a8b",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Abfahrt Männer",
+"start": "2026-12-04T17:45Z",
+"end": "2026-12-04T19:40Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-04T17:45Z",
+"end": "2026-12-04T19:35Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-04T17:55Z",
+"end": "2026-12-04T19:40Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-04T18:00Z",
+"end": "2026-12-04T19:30Z"
+}
+]
+}
+]

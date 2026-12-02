@@ -21,8 +21,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Offizielle Daten holen (FIS, IBU)
+      - name: Offizielle Daten holen (FIS, IBU, NFL)
         run: python3 fetch_auto.py
+      - name: TV-Programm durchsuchen (Live-Übertragungen im Free-TV)
+        continue-on-error: true
+        run: python3 fetch_tv.py
+      - name: Nachrichtenwächter (Absagen, Verschiebungen, neue Kalender)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          KI_SCHLUESSEL: ${{ secrets.KI_SCHLUESSEL }}
+          KI_URL: ${{ vars.KI_URL }}
+          KI_MODELL: ${{ vars.KI_MODELL }}
+          NEWS_IMMER: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: python3 fetch_news.py
       - name: Änderungen speichern (inkl. Lebenszeichen gegen die 60-Tage-Abschaltung)
         run: |
           git config user.name "kalender-bot"
