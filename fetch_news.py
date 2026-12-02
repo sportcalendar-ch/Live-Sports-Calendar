@@ -50,6 +50,7 @@ FEEDS = [  # (URL, Standardgruppe falls keine Sportart erkannt wird; None = nur 
 ]
 
 NACHHOLEN, FENSTER = False, dt.timedelta(days=5)
+KI_FEHLER = []
 
 def hole(url, timeout=30):
     for versuch in range(2):
@@ -232,7 +233,7 @@ def main():
             try:
                 res = ki(AUFGABE.format(gruppe=build.GROUPS[g][0], termine=liste, meldungen=ml))
             except Exception as ex:
-                print(f"  {g}: {ex}"); ok = False; res = {"treffer": []}
+                print(f"  {g}: {ex}"); ok = False; KI_FEHLER.append(g); res = {"treffer": []}
             for t in res.get("treffer", []):
                 try: x = items[int(t.get("meldung"))]
                 except Exception: continue
@@ -272,7 +273,7 @@ def main():
             for x in items: gesehen[x["guid"]] = HEUTE.isoformat()
     grenze = (HEUTE - dt.timedelta(days=60)).isoformat()
     gesehen = {k: v for k, v in gesehen.items() if v >= grenze or k == "_ki_erstlauf"}
-    if NACHHOLEN: gesehen["_ki_erstlauf"] = "9999"
+    if NACHHOLEN and not KI_FEHLER: gesehen["_ki_erstlauf"] = "9999"   # Nachholen erst abhaken, wenn die KI wirklich lief
     json.dump(gesehen, open(GESEHEN, "w", encoding="utf-8"), indent=0)
     json.dump(news, open(NEWS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
