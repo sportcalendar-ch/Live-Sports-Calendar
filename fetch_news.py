@@ -24,7 +24,7 @@ NEWS = os.path.join(AUTO, "news.json")
 GESEHEN = os.path.join(AUTO, "_news_gesehen.json")
 NOW = dt.datetime.now(dt.timezone.utc)
 HEUTE = NOW.date()
-UA = {"User-Agent": "Mozilla/5.0 (Sportkalender; github.com/jonasmichel-spec/Live-Sports-Calendar)"}
+UA = {"User-Agent": "Mozilla/5.0 (Sportkalender; github.com/sportcalendar-ch/Live-Sports-Calendar)"}
 
 # Gruppen wie auf der Abo-Seite (nur Sportarten ohne offizielle Datenquelle)
 SUCHE = {

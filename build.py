@@ -255,7 +255,7 @@ def main():
     write_index(out, rows, warn)
     open(os.path.join(out, ".nojekyll"), "w").close()
 
-BASE = "jonasmichel-spec.github.io/Live-Sports-Calendar"
+BASE = "sportcalendar-ch.github.io/Live-Sports-Calendar"
 
 def write_index(out, rows, warn):
     items = "".join(

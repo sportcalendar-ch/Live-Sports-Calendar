@@ -10,9 +10,9 @@ Der Kalender läuft vollständig auf GitHub, ohne bezahlte Dienste und ohne Clau
   - **NFL:** öffentlicher Spielplan (ESPN). Aufgenommen werden die Spiele, die RTL frei zeigt (Sunday/Monday Night, Playoffs, Super Bowl, International Games) sowie die beiden Sonntags-Topspiel-Slots von RTL.
 - Neue Saisons kommen dort von selbst dazu, sobald FIS, IBU bzw. NFL sie veröffentlichen.
 - Danach baut `build.py` die Kalender und GitHub Pages veröffentlicht sie unter
-  `https://jonasmichel-spec.github.io/Live-Sports-Calendar/<gruppe>.ics`
-  (eine Datei pro Sportart, siehe Abo-Seite https://jonasmichel-spec.github.io/Live-Sports-Calendar/).
-- Status des letzten Laufs: `https://jonasmichel-spec.github.io/Live-Sports-Calendar/stand.json`
+  `https://sportcalendar-ch.github.io/Live-Sports-Calendar/<gruppe>.ics`
+  (eine Datei pro Sportart, siehe Abo-Seite https://sportcalendar-ch.github.io/Live-Sports-Calendar/).
+- Status des letzten Laufs: `https://sportcalendar-ch.github.io/Live-Sports-Calendar/stand.json`
 - Damit GitHub die stündlichen Läufe nicht nach 60 Tagen ohne Aktivität abschaltet, speichert der Ablauf spätestens alle 20 Tage ein Lebenszeichen.
 
 ## TV-Programm-Abgleich (stündlich, ohne KI) – `fetch_tv.py`

@@ -7,7 +7,7 @@ from quellen import melde
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "data", "auto")
-UA = {"User-Agent": "Mozilla/5.0 (Sportkalender; github.com/jonasmichel-spec/Live-Sports-Calendar)"}
+UA = {"User-Agent": "Mozilla/5.0 (Sportkalender; github.com/sportcalendar-ch/Live-Sports-Calendar)"}
 TFMT = "%Y-%m-%dT%H:%MZ"
 NOW = dt.datetime.now(dt.timezone.utc)
 log = []

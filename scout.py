@@ -7,7 +7,7 @@ from quellen import melde
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ZIEL = os.path.join(ROOT, "data", "auto", "scout.json")
-UA = {"User-Agent": "Sportkalender/1.0 (https://github.com/jonasmichel-spec/Live-Sports-Calendar)"}
+UA = {"User-Agent": "Sportkalender/1.0 (https://github.com/sportcalendar-ch/Live-Sports-Calendar)"}
 HEUTE = dt.date.today()
 
 # Serie: Seitentitel ({J} = Jahr), Sportart, Emoji, Titel-Präfix, Sender-Schlüssel,

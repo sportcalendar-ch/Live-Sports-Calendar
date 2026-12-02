@@ -32,7 +32,7 @@ ANDERE = re.compile(r"nordische kombination|kombinierer|skisprung|skispring|skif
 SAMMEL = re.compile(r"sportschau|sportstudio|wintersport|sport live|live-?sport|sport am|sport extra|sport aktuell", re.I)
 
 def lade():
-    req = urllib.request.Request(QUELLE, headers={"User-Agent": "Sportkalender (github.com/jonasmichel-spec/Live-Sports-Calendar)"})
+    req = urllib.request.Request(QUELLE, headers={"User-Agent": "Sportkalender (github.com/sportcalendar-ch/Live-Sports-Calendar)"})
     raw = urllib.request.urlopen(req, timeout=120).read()
     return ET.parse(io.BytesIO(gzip.decompress(raw))).getroot()
 
