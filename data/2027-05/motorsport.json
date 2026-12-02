@@ -1,0 +1,8 @@
+[
+{"id":"f5641b422e2c","title":"🚗 WRC #5: Rally Islas Canarias ⚠️","date":"2027-05-06","date_end":"2027-05-09","loc":"Spanien","tv":"WRC","note":"Rallye-WM 2027. Power Stage am Sonntag.","checked":"2026-12-02"},
+{"id":"f200a2d51035","title":"🏁 WEC: 6h Spa-Francorchamps ⚠️","date":"2027-05-13","date_end":"2027-05-15","loc":"Spa (BEL)","tv":"WEC","note":"Langstrecken-WM 2027, Rennen am letzten Tag.","checked":"2026-12-02"},
+{"id":"e3e167043cd6","title":"🏁 ADAC 24h Nürburgring","date":"2027-05-27","date_end":"2027-05-30","loc":"Nürburgring (GER)","note":"Rennen Sa–So. Frei: NITRO (Free-TV DE, komplett live), RTL+, YouTube-Livestream 24h Nürburgring.","checked":"2026-12-02"},
+{"id":"6cebb69a769b","title":"🏍️ Hard Enduro WM #3: Italian Hard Enduro","date":"2027-05-14","date_end":"2027-05-16","loc":"Siena (ITA)","tv":"HE","note":"FIM Hard Enduro World Championship 2027.","checked":"2026-12-02"},
+{"id":"218708e4b55f","title":"🏍️ Red Bull Erzbergrodeo","date":"2027-05-27","date_end":"2027-05-30","loc":"Eisenerz (AUT)","tv":"RB","note":"Prolog Fr/Sa, Hauptrennen (Hare Scramble) So 30.5.","checked":"2026-12-02"},
+{"id":"0e29dae225e3","title":"🏍️ Red Bull Hare Scramble (Erzberg-Hauptrennen)","date":"2027-05-30","loc":"Eisenerz (AUT)","tv":"RB","note":"4 Stunden Rennzeit, Start ca. Mittag.","checked":"2026-12-02"}
+]

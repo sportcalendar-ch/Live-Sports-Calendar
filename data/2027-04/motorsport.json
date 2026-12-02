@@ -1,0 +1,8 @@
+[
+{"id":"df40b11a525f","title":"🚗 WRC #4: Croatia Rally ⚠️","date":"2027-04-08","date_end":"2027-04-11","loc":"Kroatien","tv":"WRC","note":"Rallye-WM 2027. Power Stage am Sonntag.","checked":"2026-12-02"},
+{"id":"dedf421acac1","title":"🏁 WEC: 6h Imola ⚠️","date":"2027-04-09","date_end":"2027-04-11","loc":"Imola (ITA)","tv":"WEC","note":"Langstrecken-WM 2027, Rennen am letzten Tag.","checked":"2026-12-02"},
+{"id":"e6b71afc4939","title":"🏁 WEC: 6h Silverstone ⚠️","date":"2027-04-23","date_end":"2027-04-25","loc":"Silverstone (GBR)","tv":"WEC","note":"Langstrecken-WM 2027, Rennen am letzten Tag.","checked":"2026-12-02"},
+{"id":"db1aad238cb2","title":"🏁 24h Nürburgring Qualifiers","date":"2027-04-30","date_end":"2027-05-02","loc":"Nürburgring (GER)","note":"Zwei 4h-Rennen (Sa & So), Termin vorläufig. Frei: offizieller 24h-Livestream (YouTube 24h Nürburgring).","checked":"2026-12-02"},
+{"id":"c3c629db3ab2","title":"🏍️ Hard Enduro WM #1: Tong Hard Enduro","date":"2027-04-17","date_end":"2027-04-18","loc":"Bradford (GBR)","tv":"HE","note":"FIM Hard Enduro World Championship 2027.","checked":"2026-12-02"},
+{"id":"ee8a12a16f9c","title":"🏍️ Hard Enduro WM #2: Extreme Lagares","date":"2027-04-30","date_end":"2027-05-02","loc":"Porto (POR)","tv":"HE","note":"FIM Hard Enduro World Championship 2027.","checked":"2026-12-02"}
+]

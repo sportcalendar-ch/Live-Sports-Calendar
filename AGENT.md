@@ -1,48 +1,44 @@
 # Anleitung für die automatischen Aktualisierungsläufe
 
-Dieses Repo ist ein abonnierbarer Sportkalender für Jonas (Luzern, Schweiz, Zeitzone Europe/Zurich).
-Einzige Datenquelle ist `data/events.json`. `python3 build.py` erzeugt daraus `docs/*.ics`, die über GitHub Pages veröffentlicht werden.
+Repo: `jonasmichel-spec/Live-Sports-Calendar` (öffentlich). Abonnierbarer Sportkalender für Jonas (Luzern, Zeitzone Europe/Zurich).
+Daten liegen in `data/<JJJJ-MM>/<sportart>.json`. Bei jedem Push baut eine GitHub Action mit `build.py` die Kalender und veröffentlicht sie auf
+`https://jonasmichel-spec.github.io/Live-Sports-Calendar/<gruppe>.ics` (Gruppen: alle, wintersport, motorsport, rennrad, mtb, triathlon, klettern).
 
 ## Ziel
-Für jedes Ereignis einen Kalendertermin mit **Rennstart-Zeit**. Wenn Damen und Herren getrennt starten, gibt es zwei Termine. Bei zwei Läufen (Ski) oder Quali/Finale (Sprint) sind es eigene Termine.
-Aufgenommen werden nur Ereignisse, die in der Schweiz **frei** zu sehen sind: Free-TV (SRF, ARD/ZDF, ORF, Eurosport 1, NITRO, ServusTV, BR/NDR/HR) oder kostenloser Stream (Red Bull TV, YouTube, TriathlonLive gratis, Play SRF). Was nur teilweise frei ist, bekommt im Titel ein „⚠️“ und eine Erklärung.
+Ein Kalendertermin pro Ereignis mit **Rennstart-Zeit**. Damen und Herren getrennt, wenn sie getrennt starten. Zwei Läufe (Ski) bzw. Quali/Finals (Sprint) als eigene Termine.
+Aufnehmen nur, was in der Schweiz **frei** zu sehen ist: Free-TV (SRF, ARD/ZDF, ORF, Eurosport 1, NITRO, ServusTV, BR/NDR/HR) oder Gratis-Stream (Red Bull TV, YouTube, Play SRF, gratis TriathlonLive). Nur teilweise frei: „⚠️“ im Titel plus Erklärung.
 
-## Sportarten (cat)
-- `Motorsport`: Hard Enduro (FIM HEWC, Erzbergrodeo, Romaniacs), WRC, W2RC inkl. Dakar, WEC, 24h Nürburgring
-- `Rennrad`: Grand Tours, Monumente/Klassiker, Tour de Suisse/Romandie, WM/EM, jeweils Damen und Herren
-- `MTB`: World Series XCO/XCC/DH, WM, Crankworx, Red Bull Rampage/Hardline, Freeride/Slopestyle
-- `Triathlon`: IRONMAN Pro Series, T100, Challenge Roth, WM-Finals
-- `Klettern`: Boulder/Lead (kein Speed!), nur wenn frei empfangbar
-- `Ski alpin`, `Biathlon`, `Langlauf`
-Neue Sportarten nur, wenn Jonas sie ausdrücklich verlangt.
+## Sportarten (= Dateiname)
+ski-alpin, biathlon, langlauf, motorsport (Hard Enduro inkl. Erzberg/Romaniacs, WRC, W2RC/Dakar, WEC, 24h Nürburgring), rennrad (Grand Tours, Klassiker, Tour de Suisse/Romandie, WM/EM, Damen & Herren), mtb (World Series XC/DH, WM, Crankworx, Rampage, Hardline, Freeride/Slopestyle), triathlon (IRONMAN Pro Series, T100, Roth, WM-Finals), klettern (Boulder & Lead, KEIN Speed).
+Keine weiteren Sportarten ohne ausdrücklichen Wunsch von Jonas.
 
-## Datenformat (data/events.json, Liste)
+## Datenformat (eine Datei = Liste von Ereignissen eines Monats und einer Sportart)
 ```
-{"id": "eindeutig, nie ändern", "cat": "...", "title": "🎯 Sprint Herren – Hochfilzen (AUT)",
- "start_utc": "2026-12-04T13:15Z", "end_utc": "2026-12-04T15:00Z",   // ODER bei unbekannter Zeit:
- "date_start": "2027-07-02", "date_end": "2027-07-25",
- "location": "...", "description": "Wettbewerb. Frei: Sender ... Startzeit = Rennstart ...",
- "status": "geplant|verschoben|abgesagt", "last_checked": "YYYY-MM-DD"}
+{"id":"eindeutig, nie ändern","title":"🎯 Sprint Herren – Hochfilzen (AUT)",
+ "start":"2026-12-04T13:15Z","end":"2026-12-04T15:00Z",        // UTC! ODER ganztägig: "date":"2027-07-02","date_end":"2027-07-25"
+ "loc":"Hochfilzen (AUT)","tv":"BIA","note":"Biathlon-Weltcup 2026/27.","flag":"nahost"(optional),
+ "status":"geplant|verschoben|abgesagt"(optional, Standard geplant),"checked":"JJJJ-MM-TT"}
 ```
-- Zeiten immer in **UTC** speichern. Umrechnung: MEZ = UTC+1, MESZ (ab 28.03.2027 bis 31.10.2027) = UTC+2.
-- Dauer, wenn unbekannt: Sprint Biathlon 105 min, Verfolgung 50, Massenstart 45, Einzel 110, Staffel 80; Ski Speed 120, technische Disziplinen je Lauf 75; Radetappe ca. 4 h; Triathlon-Mitteldistanz 4 h, Langdistanz 8–9 h.
-- Ein ganztägiger Mehrtagestermin wird zu Einzelterminen aufgeteilt, sobald die Startzeiten bekannt sind. Dann den alten Sammeltermin entfernen.
-- Neue ids: kurze eindeutige Zeichenkette, z.B. `cat-ort-datum-disziplin`.
-- Ein abgesagtes Rennen bleibt drin und bekommt `status: abgesagt`, damit es aus den abonnierten Kalendern sichtbar verschwindet bzw. markiert wird.
+- `tv` verweist auf einen Text in `data/sender.json` (z.B. SKI, BIA, LL, MTB, CW, RAD_EURO, TDF, IM, T100, HE, RB, WRC, WEC, W2RC, CLIMB_WARN). Neue Sender-Texte dort ergänzen, abweichende Angaben in `note`.
+- Zeiten in **UTC**: MEZ = UTC+1, MESZ (28.03.–30.10.2027) = UTC+2. Das Ereignis gehört in die Datei des Monats seines Starts.
+- Dauer, wenn unbekannt: Biathlon Sprint 105 min, Verfolgung 50, Massenstart 45, Einzel 110, Staffel 80; Ski Speed 120, Technik je Lauf 75; Langlauf 70; Radetappe 4 h; Triathlon Mitteldistanz 4 h, Langdistanz 9 h; MTB XCO 100, DH-Finals 120.
+- Sind die Startzeiten eines ganztägigen Mehrtagestermins bekannt, wird er in Einzeltermine aufgeteilt und der Sammeltermin gelöscht.
+- Neue ids: kurz und eindeutig, z.B. `mtb-lenzerheide-2027-08-22-xco-h`.
+- Absage: Ereignis bleibt drin, `status:"abgesagt"`. Verschiebung: Zeit anpassen, `status:"verschoben"`.
 
-## Ablauf je Lauf (Modus steht im Auftrag)
-1. Repo aktualisieren, `data/events.json` lesen, heutiges Datum bestimmen (Europe/Zurich).
-2. Für das Zeitfenster des Modus recherchieren (WebSearch/WebFetch, offizielle Quellen zuerst):
-   - Startzeiten nachtragen oder korrigieren, Verschiebungen und Absagen erfassen, Sender prüfen.
-   - **Kurzfristige Ereignisse** suchen, die neu dazukommen und frei übertragen werden (Ersatzrennen, neue Termine, kurzfristig angekündigte Free-TV- oder Stream-Übertragungen).
-3. Nur das ändern, was eine Quelle belegt. Bei geprüften Terminen `last_checked` setzen.
-4. `python3 build.py` ausführen. Bricht es ab, den Fehler beheben, nichts Kaputtes committen.
-5. Wenn sich etwas geändert hat: `git add -A && git commit -m "Update <Modus> <Datum>: <kurze Zusammenfassung>" && git push`. Wenn sich nichts geändert hat, nichts committen.
-6. Zum Schluss eine Zusammenfassung in 1–3 Zeilen ausgeben (was geändert wurde oder „keine Änderungen“).
+## Ablauf je Lauf
+1. `git clone https://github.com/jonasmichel-spec/Live-Sports-Calendar.git repo && cd repo` (öffentlich, nur lesen). Heutiges Datum in Europe/Zurich bestimmen.
+2. Für das Zeitfenster des Modus recherchieren (WebSearch/WebFetch, offizielle Quellen zuerst: Veranstalter, Verbände, Sender-Programme wie srf.ch/sport, sportschau.de, zdf.de, eurosport.de, redbull.com):
+   - Startzeiten nachtragen/korrigieren, Absagen und Verschiebungen erfassen, Sender prüfen.
+   - **Kurzfristige Ereignisse** suchen, die neu frei übertragen werden (Ersatzrennen, neue Termine, kurzfristig angekündigte Free-TV-/Stream-Übertragungen).
+3. Nur ändern, was eine Quelle belegt. Geprüfte Termine: `checked` auf heute setzen (nur in Dateien, die du ohnehin änderst).
+4. Lokal prüfen: `python3 build.py /tmp/site`. Bei Fehlern korrigieren. Nichts Fehlerhaftes hochladen.
+5. Jede geänderte Datei mit dem GitHub-Connector hochladen (`create_or_update_file`, Branch `main`, vorher die aktuelle `sha` mit `get_file_contents` holen; bei mehreren Dateien `push_files`). Commit-Nachricht: `Update <Modus> <Datum>: <Kurzfassung>`. Ohne Änderung: nichts hochladen.
+6. Am Ende 1–3 Zeilen Zusammenfassung ausgeben (Änderungen oder „keine Änderungen“).
 
 ## Modi
-- **kurz** (alle 4 h): heute + 7 Tage. Fokus auf Startzeiten, Absagen, Verschiebungen und Sender.
-- **täglich**: Tag 8 bis Tag 35. Startzeiten nachtragen, Programme der Veranstalter prüfen.
-- **wöchentlich**: Tag 36 bis 3 Monate voraus. Neue Kalender und Termine der Serien aufnehmen (z.B. Weltcup-Kalender 2027/28, Rampage, Hardline), TV-Rechte prüfen, vergangene Termine älter als 30 Tage löschen.
+- **kurz** (alle 4 h): heute bis +7 Tage. Startzeiten, Absagen, Verschiebungen, Sender, kurzfristige Ereignisse.
+- **täglich**: Tag 8 bis 35. Startzeiten nachtragen, Rennprogramme der Veranstalter prüfen, kurzfristige Ereignisse.
+- **wöchentlich**: Tag 36 bis +3 Monate. Neue Kalender und Termine der Serien aufnehmen (z.B. Weltcup-Kalender 2027/28, Rampage, Hardline), TV-Rechte prüfen, kurzfristige Ereignisse. Zusätzlich Monatsordner löschen, die älter als 2 Monate sind (Connector `delete_file`).
 
-Nicht tun: keine Termine erfinden, keine Pay-Only-Ereignisse aufnehmen, keine anderen Dateien als `data/events.json` und `docs/` ändern (ausser diese Anleitung auf ausdrücklichen Wunsch).
+Nicht tun: keine Termine erfinden, keine reinen Pay-TV-Ereignisse aufnehmen, nur Dateien unter `data/` ändern (Ausnahme: diese Anleitung oder build.py auf ausdrücklichen Wunsch von Jonas).

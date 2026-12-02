@@ -1,41 +1,51 @@
 #!/usr/bin/env python3
-"""Erzeugt aus data/events.json die abonnierbaren Kalender in docs/.
-Aufruf: python3 build.py   (validiert die Daten und bricht bei Fehlern ab)"""
-import json, datetime as dt, hashlib, os, sys
+"""Baut aus data/<JJJJ-MM>/<sportart>.json die abonnierbaren Kalender.
+Aufruf: python3 build.py [Zielordner]   (Standard: _site). Bricht bei Datenfehlern ab."""
+import json, datetime as dt, hashlib, os, sys, glob, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-GROUPS = {
-    "alle": None,
-    "wintersport": ["Ski alpin", "Biathlon", "Langlauf"],
-    "motorsport": ["Motorsport"],
-    "rennrad": ["Rennrad"],
-    "mtb": ["MTB"],
-    "triathlon": ["Triathlon"],
-    "klettern": ["Klettern"],
-}
-CATS = {c for v in GROUPS.values() if v for c in v}
+CATS = {"ski-alpin": "Ski alpin", "biathlon": "Biathlon", "langlauf": "Langlauf", "motorsport": "Motorsport",
+        "rennrad": "Rennrad", "mtb": "MTB", "triathlon": "Triathlon", "klettern": "Klettern"}
+GROUPS = {"alle": None, "wintersport": ["ski-alpin", "biathlon", "langlauf"], "motorsport": ["motorsport"],
+          "rennrad": ["rennrad"], "mtb": ["mtb"], "triathlon": ["triathlon"], "klettern": ["klettern"]}
 STATUS = {"geplant", "verschoben", "abgesagt"}
+TFMT = "%Y-%m-%dT%H:%MZ"
 
-def validate(evs):
-    ids, errs = set(), []
-    for e in evs:
-        i = e.get("id", "?")
-        if i in ids: errs.append(f"{i}: doppelte id")
-        ids.add(i)
-        if e.get("cat") not in CATS: errs.append(f"{i}: unbekannte cat {e.get('cat')}")
-        if e.get("status", "geplant") not in STATUS: errs.append(f"{i}: unbekannter status")
-        if not e.get("title"): errs.append(f"{i}: title fehlt")
-        if "start_utc" in e:
-            s = dt.datetime.strptime(e["start_utc"], "%Y-%m-%dT%H:%MZ")
-            en = dt.datetime.strptime(e["end_utc"], "%Y-%m-%dT%H:%MZ")
-            if en <= s: errs.append(f"{i}: Ende vor Start")
-        elif "date_start" in e:
-            if dt.date.fromisoformat(e["date_end"]) < dt.date.fromisoformat(e["date_start"]):
-                errs.append(f"{i}: date_end vor date_start")
-        else:
-            errs.append(f"{i}: weder start_utc noch date_start")
-    if errs:
-        sys.exit("FEHLER in events.json:\n" + "\n".join(errs))
+def load():
+    sender = json.load(open(os.path.join(ROOT, "data", "sender.json"), encoding="utf-8"))
+    evs, errs, ids = [], [], set()
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "*", "*.json"))):
+        month, cat = path.split(os.sep)[-2], os.path.basename(path)[:-5]
+        rel = f"data/{month}/{cat}.json"
+        if not re.fullmatch(r"\d{4}-\d{2}", month): errs.append(f"{rel}: Ordnername muss JJJJ-MM sein"); continue
+        if cat not in CATS: errs.append(f"{rel}: unbekannte Sportart"); continue
+        try: lst = json.load(open(path, encoding="utf-8"))
+        except Exception as ex: errs.append(f"{rel}: JSON ungültig ({ex})"); continue
+        for e in lst:
+            i = e.get("id", "?"); where = f"{rel} [{i}]"
+            if i in ids: errs.append(f"{where}: doppelte id")
+            ids.add(i)
+            if not e.get("title"): errs.append(f"{where}: title fehlt")
+            if e.get("status", "geplant") not in STATUS: errs.append(f"{where}: status ungültig")
+            if e.get("tv") and e["tv"] not in sender: errs.append(f"{where}: tv-Schlüssel '{e['tv']}' fehlt in sender.json")
+            try:
+                if "start" in e:
+                    s, en = dt.datetime.strptime(e["start"], TFMT), dt.datetime.strptime(e["end"], TFMT)
+                    if en <= s: errs.append(f"{where}: Ende vor Start")
+                    first = e["start"]
+                elif "date" in e:
+                    if dt.date.fromisoformat(e.get("date_end", e["date"])) < dt.date.fromisoformat(e["date"]):
+                        errs.append(f"{where}: date_end vor date")
+                    first = e["date"]
+                else:
+                    errs.append(f"{where}: weder start noch date"); continue
+                if first[:7] != month: errs.append(f"{where}: liegt nicht im Monat {month}")
+            except Exception as ex:
+                errs.append(f"{where}: Datumsformat ({ex})"); continue
+            e["_cat"] = cat
+            evs.append(e)
+    if errs: sys.exit("FEHLER in den Daten:\n" + "\n".join(errs))
+    return evs, sender
 
 def esc(s): return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
@@ -44,49 +54,55 @@ def fold(line):
     out, cur = [], b""
     for ch in line:
         cb = ch.encode()
-        if len(cur) + len(cb) > (75 if not out else 74):
-            out.append(cur.decode()); cur = b""
+        if len(cur) + len(cb) > (75 if not out else 74): out.append(cur.decode()); cur = b""
         cur += cb
     out.append(cur.decode())
     return "\r\n ".join(out)
 
-def vevent(e, stamp):
+def vevent(e, sender, stamp):
     title = e["title"]
-    if e.get("status") == "abgesagt": title = "❌ ABGESAGT: " + title
-    elif e.get("status") == "verschoben": title = "🔁 VERSCHOBEN: " + title
-    desc = e.get("description", "") + f"\n\nZuletzt geprüft: {e.get('last_checked', '?')}"
-    seq = int(hashlib.md5(json.dumps(e, sort_keys=True).encode()).hexdigest()[:6], 16) % 100000
+    st = e.get("status", "geplant")
+    if st == "abgesagt": title = "❌ ABGESAGT: " + title
+    elif st == "verschoben": title = "🔁 VERSCHOBEN: " + title
+    parts = [e.get("note", ""), sender.get(e.get("tv"), "")]
+    if e.get("flag") == "nahost": parts.append(sender["_nahost"])
+    if "start" in e: parts.append(sender["_startzeit"])
+    desc = " ".join(p for p in parts if p).strip() + f"\n\nZuletzt geprüft: {e.get('checked', '?')}"
+    seq = int(hashlib.md5(json.dumps({k: v for k, v in e.items() if k != "checked"}, sort_keys=True).encode()).hexdigest()[:6], 16) % 100000
     L = ["BEGIN:VEVENT", f"UID:{e['id']}@sportkalender", f"DTSTAMP:{stamp}", f"SEQUENCE:{seq}"]
-    if "start_utc" in e:
-        f = lambda x: x.replace("-", "").replace(":", "")[:-1] + "00Z"
-        L += [f"DTSTART:{f(e['start_utc'])}", f"DTEND:{f(e['end_utc'])}"]
+    if "start" in e:
+        f = lambda x: dt.datetime.strptime(x, TFMT).strftime("%Y%m%dT%H%M%SZ")
+        L += [f"DTSTART:{f(e['start'])}", f"DTEND:{f(e['end'])}"]
     else:
-        ds = dt.date.fromisoformat(e["date_start"]); de = dt.date.fromisoformat(e["date_end"]) + dt.timedelta(days=1)
+        ds = dt.date.fromisoformat(e["date"]); de = dt.date.fromisoformat(e.get("date_end", e["date"])) + dt.timedelta(days=1)
         L += [f"DTSTART;VALUE=DATE:{ds:%Y%m%d}", f"DTEND;VALUE=DATE:{de:%Y%m%d}", "TRANSP:TRANSPARENT"]
-    L += [f"SUMMARY:{esc(title)}", f"DESCRIPTION:{esc(desc)}", f"CATEGORIES:{esc(e['cat'])}"]
-    if e.get("status") == "abgesagt": L.append("STATUS:CANCELLED")
-    if e.get("location"): L.append(f"LOCATION:{esc(e['location'])}")
+    L += [f"SUMMARY:{esc(title)}", f"DESCRIPTION:{esc(desc)}", f"CATEGORIES:{esc(CATS[e['_cat']])}"]
+    if st == "abgesagt": L.append("STATUS:CANCELLED")
+    if e.get("loc"): L.append(f"LOCATION:{esc(e['loc'])}")
     L.append("END:VEVENT")
     return L
 
-def sort_key(e): return e.get("start_utc") or e["date_start"]
-
 def main():
-    evs = json.load(open(os.path.join(ROOT, "data", "events.json"), encoding="utf-8"))
-    validate(evs)
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site")
+    evs, sender = load()
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+    os.makedirs(out, exist_ok=True)
+    links = []
     for g, cats in GROUPS.items():
-        sel = [e for e in evs if cats is None or e["cat"] in cats]
+        sel = sorted([e for e in evs if cats is None or e["_cat"] in cats], key=lambda e: e.get("start") or e["date"])
         name = "Sport Free-TV" if g == "alle" else f"Sport: {g.capitalize()}"
-        L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sportkalender//DE", "CALSCALE:GREGORIAN",
-             "METHOD:PUBLISH", f"X-WR-CALNAME:{name}", "X-WR-TIMEZONE:Europe/Zurich",
-             "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"]
-        for e in sorted(sel, key=sort_key): L += vevent(e, stamp)
+        L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sportkalender//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             f"X-WR-CALNAME:{name}", "X-WR-TIMEZONE:Europe/Zurich", "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"]
+        for e in sel: L += vevent(e, sender, stamp)
         L.append("END:VCALENDAR")
-        with open(os.path.join(ROOT, "docs", f"{g}.ics"), "w", encoding="utf-8", newline="") as f:
-            f.write("\r\n".join(fold(l) for l in L) + "\r\n")
-        print(f"docs/{g}.ics: {len(sel)} Termine")
+        with open(os.path.join(out, f"{g}.ics"), "w", encoding="utf-8", newline="") as fh:
+            fh.write("\r\n".join(fold(l) for l in L) + "\r\n")
+        links.append(f'<li><a href="{g}.ics">{name}</a> ({len(sel)} Termine)</li>')
+        print(f"{g}.ics: {len(sel)} Termine")
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write("<!doctype html><meta charset=utf-8><title>Sportkalender</title><h1>Sportkalender (Free-TV / Gratis-Streams)</h1>"
+                 f"<p>Stand: {dt.datetime.now(dt.timezone.utc):%d.%m.%Y %H:%M} UTC</p><ul>{''.join(links)}</ul>")
+    open(os.path.join(out, ".nojekyll"), "w").close()
 
 if __name__ == "__main__":
     main()

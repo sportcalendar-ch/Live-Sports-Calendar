@@ -1,0 +1,19 @@
+{
+ "SKI": "Frei: SRF zwei / Play SRF (live), ARD/ZDF, ORF.",
+ "BIA": "Frei: ARD/ZDF (TV + Mediathek), Eurosport 1 (frei empfangbar, z.B. Zattoo Free CH).",
+ "LL": "Frei: SRF / Play SRF, ARD/ZDF.",
+ "MTB": "Frei: SRF (SRF zwei/info bzw. Stream auf srf.ch/sport), Eurosport 1 (Free-TV DE). Highlights: UCI MTB World Series YouTube.",
+ "CW": "Frei: Crankworx YouTube / crankworx.com, Red Bull TV (auch via Joyn).",
+ "RAD_EURO": "Frei: Eurosport 1 (frei empfangbar, z.B. Zattoo Free CH) – teils nur auf Eurosport 2/HBO Max. SRF zeigt grosse Rennen teilweise.",
+ "TDF": "Frei: SRF (täglich live), ARD/Das Erste (alle Etappen live), Eurosport 1.",
+ "IM": "Frei: IRONMAN YouTube-Kanal & ironmanproseries.com (Livestream, Stand 2026). Männer & Frauen am selben Wochenende.",
+ "T100": "Frei: TriathlonLive.tv (T100 war 2026 gratis mit Account) – Stand 2027 noch nicht bestätigt.",
+ "HE": "Frei: HEWC YouTube (2026: Schlussphase live + Highlights).",
+ "RB": "Frei: Red Bull TV (auch via Joyn), ServusTV.",
+ "WRC": "⚠️ Nur teilweise frei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Zattoo (Highlights, ausgewählte Live-Inhalte); ServusTV (AT) zeigte 2026 die Power Stage live.",
+ "WEC": "⚠️ Nur teilweise frei: Rennen meist live auf Eurosport 2 (Pay); Eurosport 1 (frei) zeigt Teile/Zusammenfassung.",
+ "W2RC": "⚠️ Frei meist nur Highlights (Eurosport 1 täglich bei der Dakar; Dakar/W2RC YouTube).",
+ "CLIMB_WARN": "Hinweis: Der World-Climbing-YouTube-Stream ist in Europa geo-gesperrt.",
+ "_nahost": "⚠️ Austragung wegen der Lage im Nahen Osten unsicher (Dakar 2027 wurde deswegen bereits verlegt).",
+ "_startzeit": "Startzeit = Rennstart (MEZ, im Kalender automatisch in deine Ortszeit umgerechnet). Die TV-Vorberichte beginnen meist 10–30 min früher. Zeiten vorläufig."
+}

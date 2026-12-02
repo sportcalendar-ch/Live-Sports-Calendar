@@ -1,0 +1,8 @@
+[
+{"id":"acac36f28150","title":"🚵 MTB-Weltcup #7 Lenzerheide (SUI) – Heim-Weltcup: XCC, XCO & Downhill (Damen & Herren)","date":"2027-08-20","date_end":"2027-08-22","loc":"Lenzerheide (SUI) – Heim-Weltcup","tv":"MTB","note":"WHOOP UCI MTB World Series 2027. Short Track meist Fr, XCO So, DH-Finals Sa/So.","checked":"2026-12-02"},
+{"id":"8ef7adab18d7","title":"🚵 Rad-'Super-WM' Haute-Savoie (inkl. MTB-WM XC/DH/Enduro/Marathon)","date":"2027-08-24","date_end":"2027-09-05","loc":"Haute-Savoie (FRA)","note":"Alle Rad-WMs gebündelt. MTB: Les Gets (XC, DH), Grand Massif (Enduro, Marathon – genaue Tage noch offen). Frei: SRF (voraussichtlich), Eurosport 1; UCI-YouTube nur ausserhalb Europas.","checked":"2026-12-02"},
+{"id":"ed5cbff4412c","title":"🚵 MTB-WM Downhill Finals – Les Gets","date":"2027-08-28","loc":"Les Gets (FRA)","note":"Frei: SRF (voraussichtlich), Eurosport 1.","checked":"2026-12-02"},
+{"id":"8dbbcf930346","title":"🚵 MTB-WM Short Track (XCC) – Les Gets","date":"2027-08-31","loc":"Les Gets (FRA)","note":"Frei: SRF (voraussichtlich), Eurosport 1.","checked":"2026-12-02"},
+{"id":"61f468e43163","title":"🚵 Crankworx Mont-Sainte-Anne (CAN) – Grand Final","date":"2027-08-11","date_end":"2027-08-15","loc":"Mont-Sainte-Anne (CAN) – Grand Final","tv":"CW","note":"Slopestyle, Downhill, Dual Slalom, Pump Track, Speed & Style (Damen & Herren).","checked":"2026-12-02"},
+{"id":"4e0871eebc00","title":"🚵 Crankworx Sugarloaf (CAN) – Summer Series","date":"2027-08-26","date_end":"2027-08-29","loc":"Sugarloaf (CAN) – Summer Series","tv":"CW","note":"Slopestyle, Downhill, Dual Slalom, Pump Track, Speed & Style (Damen & Herren).","checked":"2026-12-02"}
+]
