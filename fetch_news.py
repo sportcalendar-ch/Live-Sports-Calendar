@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import build
 from sportarten import erkenne
+from quellen import melde
 
 AUTO = os.path.join(ROOT, "data", "auto")
 NEWS = os.path.join(AUTO, "news.json")
@@ -85,9 +86,10 @@ def sammle(gesehen):
             quellen.append((f"https://news.google.com/rss/search?q={urllib.parse.quote(f'({q}) {AENDERUNG_Q} when:4d')}"
                             f"&hl={hl}&gl={gl}&ceid={ceid}", g))
     quellen += FEEDS
+    gelesen = 0
     for url, g in quellen:
         if "news.google" in url: time.sleep(3)
-        try: items = rss(url)
+        try: items = rss(url); gelesen += 1
         except Exception as ex: print(f"  Feed nicht lesbar: {url[:70]} ({ex})"); continue
         for x in items:
             if (x["guid"] in gesehen and not NACHHOLEN) or NOW - x["datum"] > FENSTER: continue
@@ -100,6 +102,7 @@ def sammle(gesehen):
             if gg not in neu: continue
             if any(y["titel"] == x["titel"] for y in neu[gg]): gesehen[x["guid"]] = HEUTE.isoformat(); continue
             neu[gg].append(x)
+    melde("news", gelesen >= len(quellen) // 2, gelesen)
     return neu
 
 def termine(evs, g):
@@ -113,11 +116,13 @@ def termine(evs, g):
     return res
 
 # ---------- KI (OpenAI-kompatibel; Standard: Google Gemini) ----------
-KEY = os.environ.get("KI_SCHLUESSEL", "").strip()
+MISTRAL_KEY = os.environ.get("MISTRAL_SCHLUESSEL", "").strip()   # Mistral (Frankreich), Gratis-Plan «Experiment»
+KEY = MISTRAL_KEY or os.environ.get("KI_SCHLUESSEL", "").strip()
 GROQ = KEY.startswith("gsk_")   # Groq-Schlüssel erkennt man am Anfang "gsk_"
-URL = os.environ.get("KI_URL", "").strip() or ("https://api.groq.com/openai/v1/chat/completions" if GROQ
+URL = os.environ.get("KI_URL", "").strip() or ("https://api.mistral.ai/v1/chat/completions" if MISTRAL_KEY
+      else "https://api.groq.com/openai/v1/chat/completions" if GROQ
       else "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
-MODELL = os.environ.get("KI_MODELL", "").strip()
+MODELL = os.environ.get("KI_MODELL", "").strip() or ("mistral-small-latest" if MISTRAL_KEY else "")
 
 def groq_modell():
     """Wählt bei Groq automatisch ein grosses Textmodell (Modellnamen ändern sich)."""

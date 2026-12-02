@@ -34,7 +34,11 @@ Der Kalender läuft vollständig auf GitHub, ohne bezahlte Dienste und ohne Clau
 - Höchstens 8 Issues pro Lauf. Gesehene Meldungen merkt sich `data/auto/_news_gesehen.json`.
 
 ### KI-Schlüssel einrichten (einmalig, gratis)
-Empfohlen: **Groq** (Gratis-Plan ohne Kreditkarte; bei Überschreitung gibt es nur eine Pause, keine Kosten).
+Empfohlen: **Mistral** (französischer Anbieter). console.mistral.ai → anmelden, Telefonnummer bestätigen, Gratis-Plan «Experiment»,
+«API Keys» → Schlüssel erstellen. Im Repo als Secret **`MISTRAL_SCHLUESSEL`** speichern. Fertig.
+Hinweis: Im Gratis-Plan darf Mistral die Anfragen (hier nur öffentliche Schlagzeilen) zum Training verwenden.
+
+Alternative: **Groq** (Gratis-Plan ohne Kreditkarte; bei Überschreitung gibt es nur eine Pause, keine Kosten).
 1. https://console.groq.com öffnen, anmelden, «API Keys» → «Create API Key», Schlüssel (beginnt mit `gsk_`) kopieren.
 2. Im Repo (im Browser, nicht in der GitHub-App): Settings → Secrets and variables → Actions → «New repository secret»,
    Name `KI_SCHLUESSEL`, Wert = Schlüssel.

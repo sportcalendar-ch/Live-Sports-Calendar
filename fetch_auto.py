@@ -3,6 +3,7 @@
 und schreibt data/auto/<sportart>.json. Bei Fehlern oder auffällig wenigen Rennen
 bleibt die letzte gute Datei stehen."""
 import json, re, os, sys, datetime as dt, urllib.request
+from quellen import melde
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "data", "auto")
@@ -247,7 +248,9 @@ def main():
         ("nfl", nfl, 1),
     ]:
         try:
-            save(name, fn(), minimum, merge=(name == "biathlon"))
+            roh = fn()
+            melde({"ski-alpin": "fis-ski", "langlauf": "fis-ll", "biathlon": "ibu", "nfl": "espn-nfl"}[name], len(roh) >= minimum, len(roh))
+            save(name, roh, minimum, merge=(name == "biathlon"))
         except Exception as ex:
             log.append(f"{name}: FEHLER {type(ex).__name__}: {ex} – alte Daten bleiben")
     stand = {"letzter_lauf_utc": NOW.strftime("%Y-%m-%d %H:%M"), "protokoll": log}

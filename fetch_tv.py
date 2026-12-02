@@ -6,6 +6,7 @@ Quelle: epgshare01.online (Schweizer Senderpaket, reicht ca. 3 Tage voraus). Ohn
 import gzip, io, json, os, re, sys, urllib.request, datetime as dt, hashlib
 import xml.etree.ElementTree as ET
 from sportarten import erkenne, geschlecht
+from quellen import melde
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ZIEL = os.path.join(ROOT, "data", "auto", "tv.json")
@@ -97,6 +98,7 @@ def main():
         print(f"TV-Programm: Quelle nicht erreichbar ({ex}) – alte Daten bleiben."); return
     if len(getattr(sendungen, "gefunden", ())) < len(SENDER) // 2:
         print("TV-Programm: zu wenige Sender in der Quelle – alte Daten bleiben."); return
+    melde("tv", True, len(neu))
     ab = min([x["start"] for x in neu] or [NOW.strftime("%Y-%m-%dT%H:%MZ")])
     grenze = (NOW - dt.timedelta(days=2)).strftime("%Y-%m-%dT%H:%MZ")
     # Ältere Einträge (vor dem neuen Zeitfenster) bis 2 Tage nach Ende behalten

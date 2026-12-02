@@ -31,6 +31,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           KI_SCHLUESSEL: ${{ secrets.KI_SCHLUESSEL }}
+          MISTRAL_SCHLUESSEL: ${{ secrets.MISTRAL_SCHLUESSEL }}
           KI_URL: ${{ vars.KI_URL }}
           KI_MODELL: ${{ vars.KI_MODELL }}
           NEWS_IMMER: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
