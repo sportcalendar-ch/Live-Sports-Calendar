@@ -1,0 +1,623 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sportkalender//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sport: Motorsport
+X-WR-TIMEZONE:Europe/Zurich
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:fd86fbae1e02@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:80634
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270124
+TRANSP:TRANSPARENT
+SUMMARY:🏜️ Rallye Dakar 2027 (W2RC #1\, Auto & Moto)
+DESCRIPTION:Wegen der Lage im Nahen Osten verlegt: Start Loulé/Faro (POR)\
+ , Ziel Marrakesch (MAR). Prolog 9.1.\, Etappe 1 am 10.1. ⚠️ Frei meist
+  nur Highlights (Eurosport 1 täglich bei der Dakar\; Dakar/W2RC YouTube).
+ \n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Portugal / Marokko
+END:VEVENT
+BEGIN:VEVENT
+UID:d3faddc104a2@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:28432
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270125
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #1: Rallye Monte-Carlo ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Monaco
+END:VEVENT
+BEGIN:VEVENT
+UID:b617b34af1ce@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:51875
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270222
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #2: Rally Sweden ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Schweden
+END:VEVENT
+BEGIN:VEVENT
+UID:1c91400c83ae@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:75749
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270322
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #3: Safari Rally Kenya ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Kenia
+END:VEVENT
+BEGIN:VEVENT
+UID:6dd4a0b288b0@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:38990
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270327
+TRANSP:TRANSPARENT
+SUMMARY:🏜️ W2RC: Abu Dhabi Desert Challenge
+DESCRIPTION:FIA/FIM World Rally-Raid Championship (Auto & Moto). ⚠️ Fre
+ i meist nur Highlights (Eurosport 1 täglich bei der Dakar\; Dakar/W2RC Yo
+ uTube). ⚠️ Austragung wegen der Lage im Nahen Osten unsicher (Dakar 20
+ 27 wurde deswegen bereits verlegt).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:VAE
+END:VEVENT
+BEGIN:VEVENT
+UID:680bfe72944a@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:40017
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270328
+TRANSP:TRANSPARENT
+SUMMARY:🏁 WEC: Qatar 1812 km ⚠️
+DESCRIPTION:Langstrecken-WM 2027\, Rennen am letzten Tag. ⚠️ Nur teilwe
+ ise frei: Rennen meist live auf Eurosport 2 (Pay)\; Eurosport 1 (frei) zei
+ gt Teile/Zusammenfassung. ⚠️ Austragung wegen der Lage im Nahen Osten 
+ unsicher (Dakar 2027 wurde deswegen bereits verlegt).\n\nZuletzt geprüft:
+  2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Lusail (QAT)
+END:VEVENT
+BEGIN:VEVENT
+UID:df40b11a525f@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:32659
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270412
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #4: Croatia Rally ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Kroatien
+END:VEVENT
+BEGIN:VEVENT
+UID:dedf421acac1@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:87721
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+TRANSP:TRANSPARENT
+SUMMARY:🏁 WEC: 6h Imola ⚠️
+DESCRIPTION:Langstrecken-WM 2027\, Rennen am letzten Tag. ⚠️ Nur teilwe
+ ise frei: Rennen meist live auf Eurosport 2 (Pay)\; Eurosport 1 (frei) zei
+ gt Teile/Zusammenfassung.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Imola (ITA)
+END:VEVENT
+BEGIN:VEVENT
+UID:c3c629db3ab2@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:32243
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270419
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Hard Enduro WM #1: Tong Hard Enduro
+DESCRIPTION:FIM Hard Enduro World Championship 2027. Frei: HEWC YouTube (20
+ 26: Schlussphase live + Highlights).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Bradford (GBR)
+END:VEVENT
+BEGIN:VEVENT
+UID:e6b71afc4939@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:74644
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270426
+TRANSP:TRANSPARENT
+SUMMARY:🏁 WEC: 6h Silverstone ⚠️
+DESCRIPTION:Langstrecken-WM 2027\, Rennen am letzten Tag. ⚠️ Nur teilwe
+ ise frei: Rennen meist live auf Eurosport 2 (Pay)\; Eurosport 1 (frei) zei
+ gt Teile/Zusammenfassung.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Silverstone (GBR)
+END:VEVENT
+BEGIN:VEVENT
+UID:db1aad238cb2@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:26861
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270503
+TRANSP:TRANSPARENT
+SUMMARY:🏁 24h Nürburgring Qualifiers
+DESCRIPTION:Zwei 4h-Rennen (Sa & So)\, Termin vorläufig. Frei: offizieller
+  24h-Livestream (YouTube 24h Nürburgring).\n\nZuletzt geprüft: 2026-12-0
+ 2
+CATEGORIES:Motorsport
+LOCATION:Nürburgring (GER)
+END:VEVENT
+BEGIN:VEVENT
+UID:ee8a12a16f9c@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:55392
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270503
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Hard Enduro WM #2: Extreme Lagares
+DESCRIPTION:FIM Hard Enduro World Championship 2027. Frei: HEWC YouTube (20
+ 26: Schlussphase live + Highlights).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Porto (POR)
+END:VEVENT
+BEGIN:VEVENT
+UID:f5641b422e2c@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:69547
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270510
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #5: Rally Islas Canarias ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Spanien
+END:VEVENT
+BEGIN:VEVENT
+UID:f200a2d51035@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:11779
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270516
+TRANSP:TRANSPARENT
+SUMMARY:🏁 WEC: 6h Spa-Francorchamps ⚠️
+DESCRIPTION:Langstrecken-WM 2027\, Rennen am letzten Tag. ⚠️ Nur teilwe
+ ise frei: Rennen meist live auf Eurosport 2 (Pay)\; Eurosport 1 (frei) zei
+ gt Teile/Zusammenfassung.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Spa (BEL)
+END:VEVENT
+BEGIN:VEVENT
+UID:6cebb69a769b@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:47343
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Hard Enduro WM #3: Italian Hard Enduro
+DESCRIPTION:FIM Hard Enduro World Championship 2027. Frei: HEWC YouTube (20
+ 26: Schlussphase live + Highlights).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Siena (ITA)
+END:VEVENT
+BEGIN:VEVENT
+UID:e3e167043cd6@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:34457
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270531
+TRANSP:TRANSPARENT
+SUMMARY:🏁 ADAC 24h Nürburgring
+DESCRIPTION:Rennen Sa–So. Frei: NITRO (Free-TV DE\, komplett live)\, RTL+
+ \, YouTube-Livestream 24h Nürburgring.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Nürburgring (GER)
+END:VEVENT
+BEGIN:VEVENT
+UID:218708e4b55f@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:49249
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270531
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Red Bull Erzbergrodeo
+DESCRIPTION:Prolog Fr/Sa\, Hauptrennen (Hare Scramble) So 30.5. Frei: Red B
+ ull TV (auch via Joyn)\, ServusTV.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Eisenerz (AUT)
+END:VEVENT
+BEGIN:VEVENT
+UID:0e29dae225e3@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:17835
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Red Bull Hare Scramble (Erzberg-Hauptrennen)
+DESCRIPTION:4 Stunden Rennzeit\, Start ca. Mittag. Frei: Red Bull TV (auch 
+ via Joyn)\, ServusTV.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Eisenerz (AUT)
+END:VEVENT
+BEGIN:VEVENT
+UID:03d52ee425f4@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:97920
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270607
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #6: Rally Japan ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Japan
+END:VEVENT
+BEGIN:VEVENT
+UID:7b44579196d6@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:24379
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270614
+TRANSP:TRANSPARENT
+SUMMARY:🏁 WEC: 24 Stunden von Le Mans
+DESCRIPTION:Rennen Sa 12.6.–So 13.6. Frei: Eurosport 1 (Rennen komplett l
+ ive\, Hyperpole) und NITRO (Free-TV DE\, durchgehend live).\n\nZuletzt gep
+ rüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Le Mans (FRA)
+END:VEVENT
+BEGIN:VEVENT
+UID:2b0171fd64c5@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:42007
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270620
+TRANSP:TRANSPARENT
+SUMMARY:🏜️ W2RC: South African Safari Rally
+DESCRIPTION:FIA/FIM World Rally-Raid Championship (Auto & Moto). ⚠️ Fre
+ i meist nur Highlights (Eurosport 1 täglich bei der Dakar\; Dakar/W2RC Yo
+ uTube).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Sun City (RSA)
+END:VEVENT
+BEGIN:VEVENT
+UID:c5162a3ae42a@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:62838
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270620
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Hard Enduro WM #4: Silver Kings
+DESCRIPTION:FIM Hard Enduro World Championship 2027. Frei: HEWC YouTube (20
+ 26: Schlussphase live + Highlights).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Kellogg\, Idaho (USA)
+END:VEVENT
+BEGIN:VEVENT
+UID:161e275409fa@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:17411
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270628
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #7: Acropolis Rally ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Griechenland
+END:VEVENT
+BEGIN:VEVENT
+UID:aa29d4fb0905@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:1728
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270712
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #8: Rally Italia (Rom) ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Italien
+END:VEVENT
+BEGIN:VEVENT
+UID:66cb4a0332cd@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:93100
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270712
+TRANSP:TRANSPARENT
+SUMMARY:🏁 WEC: 6h São Paulo ⚠️
+DESCRIPTION:Langstrecken-WM 2027\, Rennen am letzten Tag. ⚠️ Nur teilwe
+ ise frei: Rennen meist live auf Eurosport 2 (Pay)\; Eurosport 1 (frei) zei
+ gt Teile/Zusammenfassung.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Interlagos (BRA)
+END:VEVENT
+BEGIN:VEVENT
+UID:15954bda1800@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:89146
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270726
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #9: Rally Estonia ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Estland
+END:VEVENT
+BEGIN:VEVENT
+UID:432b898f830b@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:77481
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270801
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Red Bull Romaniacs
+DESCRIPTION:Prolog Di 27.7. in Sibiu\, danach 4 Offroad-Tage. Frei: Red Bul
+ l TV / Romaniacs-YouTube (v.a. Tages-Recaps & Live-Einblicke).\n\nZuletzt 
+ geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Sibiu (ROU)
+END:VEVENT
+BEGIN:VEVENT
+UID:050a50c64294@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:95804
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270802
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #10: Rally Finland ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Finnland
+END:VEVENT
+BEGIN:VEVENT
+UID:8d097917f652@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:90110
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270822
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Hard Enduro WM #5: Forza Orza
+DESCRIPTION:FIM Hard Enduro World Championship 2027. Frei: HEWC YouTube (20
+ 26: Schlussphase live + Highlights).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Orsa (SWE)
+END:VEVENT
+BEGIN:VEVENT
+UID:57bd337436c8@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:80580
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270830
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #11: Rally USA ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Tennessee/Kentucky (USA)
+END:VEVENT
+BEGIN:VEVENT
+UID:ee755ab5bc42@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:87699
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270906
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Hard Enduro WM #6: Abestone Rodeo
+DESCRIPTION:FIM Hard Enduro World Championship 2027. Frei: HEWC YouTube (20
+ 26: Schlussphase live + Highlights).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Abetone (ITA)
+END:VEVENT
+BEGIN:VEVENT
+UID:83557265eb6d@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:16470
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270913
+TRANSP:TRANSPARENT
+SUMMARY:🏁 WEC: Lone Star Le Mans ⚠️
+DESCRIPTION:Langstrecken-WM 2027\, Rennen am letzten Tag. ⚠️ Nur teilwe
+ ise frei: Rennen meist live auf Eurosport 2 (Pay)\; Eurosport 1 (frei) zei
+ gt Teile/Zusammenfassung.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:COTA Austin (USA)
+END:VEVENT
+BEGIN:VEVENT
+UID:2d6c0b6619cc@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:10402
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270927
+TRANSP:TRANSPARENT
+SUMMARY:🏜️ W2RC: bp Ultimate Rally-Raid Portugal
+DESCRIPTION:FIA/FIM World Rally-Raid Championship (Auto & Moto). ⚠️ Fre
+ i meist nur Highlights (Eurosport 1 täglich bei der Dakar\; Dakar/W2RC Yo
+ uTube).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Portugal
+END:VEVENT
+BEGIN:VEVENT
+UID:b01c1a360318@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:59078
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270927
+TRANSP:TRANSPARENT
+SUMMARY:🏁 WEC: 6h Fuji ⚠️
+DESCRIPTION:Langstrecken-WM 2027\, Rennen am letzten Tag. ⚠️ Nur teilwe
+ ise frei: Rennen meist live auf Eurosport 2 (Pay)\; Eurosport 1 (frei) zei
+ gt Teile/Zusammenfassung.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Fuji (JPN)
+END:VEVENT
+BEGIN:VEVENT
+UID:c6fd9533e82c@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:29211
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270927
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Hard Enduro WM #7: Hixpania
+DESCRIPTION:FIM Hard Enduro World Championship 2027. Frei: HEWC YouTube (20
+ 26: Schlussphase live + Highlights).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Aguilar de Campoo (ESP)
+END:VEVENT
+BEGIN:VEVENT
+UID:3509697e53f3@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:57392
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271004
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #12: Rally Scotland ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Schottland (GBR)
+END:VEVENT
+BEGIN:VEVENT
+UID:1070b942b6be@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:45126
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271011
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Hard Enduro WM #8: Sea to Sky
+DESCRIPTION:FIM Hard Enduro World Championship 2027. Frei: HEWC YouTube (20
+ 26: Schlussphase live + Highlights).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Kemer (TUR)
+END:VEVENT
+BEGIN:VEVENT
+UID:1acfcd4ac724@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:39862
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271025
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #13: Rally del Paraguay ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Paraguay
+END:VEVENT
+BEGIN:VEVENT
+UID:d6e4ae3826c3@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:4574
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271024
+TRANSP:TRANSPARENT
+SUMMARY:🏍️ Hard Enduro WM #9: Getzen Rodeo (Finale)
+DESCRIPTION:FIM Hard Enduro World Championship 2027. Frei: HEWC YouTube (20
+ 26: Schlussphase live + Highlights).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Griessbach (GER)
+END:VEVENT
+BEGIN:VEVENT
+UID:36f62317551b@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:5626
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271030
+TRANSP:TRANSPARENT
+SUMMARY:🏜️ W2RC: Rallye du Maroc
+DESCRIPTION:FIA/FIM World Rally-Raid Championship (Auto & Moto). ⚠️ Fre
+ i meist nur Highlights (Eurosport 1 täglich bei der Dakar\; Dakar/W2RC Yo
+ uTube).\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Marokko
+END:VEVENT
+BEGIN:VEVENT
+UID:8e786269471d@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:32869
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271108
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #14: Rally Chile ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live.\n\nZuletzt geprüft: 2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Chile
+END:VEVENT
+BEGIN:VEVENT
+UID:8e928e7effb5@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:2001
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271107
+TRANSP:TRANSPARENT
+SUMMARY:🏁 WEC: 8h Bahrain ⚠️
+DESCRIPTION:Langstrecken-WM 2027\, Rennen am letzten Tag. ⚠️ Nur teilwe
+ ise frei: Rennen meist live auf Eurosport 2 (Pay)\; Eurosport 1 (frei) zei
+ gt Teile/Zusammenfassung. ⚠️ Austragung wegen der Lage im Nahen Osten 
+ unsicher (Dakar 2027 wurde deswegen bereits verlegt).\n\nZuletzt geprüft:
+  2026-12-02
+CATEGORIES:Motorsport
+LOCATION:Sakhir (BHR)
+END:VEVENT
+BEGIN:VEVENT
+UID:3b95d52a3bbe@sportkalender
+DTSTAMP:20261202T181312Z
+SEQUENCE:86186
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271129
+TRANSP:TRANSPARENT
+SUMMARY:🚗 WRC #15: Rally Saudi Arabia ⚠️
+DESCRIPTION:Rallye-WM 2027. Power Stage am Sonntag. ⚠️ Nur teilweise fr
+ ei: komplett live nur Sky/Rally.TV (Pay). Frei: Rally.TV-Gratiskanal auf Z
+ attoo (Highlights\, ausgewählte Live-Inhalte)\; ServusTV (AT) zeigte 2026
+  die Power Stage live. ⚠️ Austragung wegen der Lage im Nahen Osten uns
+ icher (Dakar 2027 wurde deswegen bereits verlegt).\n\nZuletzt geprüft: 20
+ 26-12-02
+CATEGORIES:Motorsport
+LOCATION:Saudi-Arabien
+END:VEVENT
+END:VCALENDAR
