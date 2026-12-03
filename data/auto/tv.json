@@ -69,7 +69,7 @@
 "gender": "Damen",
 "titel": "IBU Biathlon Weltcup: Hochfilzen: Sprint Frauen",
 "start": "2026-12-04T10:20Z",
-"end": "2026-12-04T12:00Z",
+"end": "2026-12-04T11:50Z",
 "kanaele": [
 {
 "sender": "SRF zwei",
@@ -79,7 +79,7 @@
 {
 "sender": "ZDF",
 "start": "2026-12-04T10:20Z",
-"end": "2026-12-04T12:00Z"
+"end": "2026-12-04T11:50Z"
 },
 {
 "sender": "ORF 1",
@@ -106,11 +106,6 @@
 "sender": "SRF zwei",
 "start": "2026-12-04T11:40Z",
 "end": "2026-12-04T12:25Z"
-},
-{
-"sender": "ZDF",
-"start": "2026-12-04T12:20Z",
-"end": "2026-12-04T12:40Z"
 },
 {
 "sender": "ORF 1",
@@ -178,6 +173,126 @@
 "sender": "Eurosport 1",
 "start": "2026-12-04T18:00Z",
 "end": "2026-12-04T19:30Z"
+}
+]
+},
+{
+"id": "tv-4d2cba76b5",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": null,
+"titel": "FIS Skilanglauf Weltcup",
+"start": "2026-12-05T09:10Z",
+"end": "2026-12-05T10:15Z",
+"kanaele": [
+{
+"sender": "Eurosport 1",
+"start": "2026-12-05T09:10Z",
+"end": "2026-12-05T10:15Z"
+}
+]
+},
+{
+"id": "tv-fa10b4c60e",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Damen",
+"titel": "IBU Biathlon Weltcup: Hochfilzen: Verfolgung Frauen",
+"start": "2026-12-05T11:05Z",
+"end": "2026-12-05T12:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-05T11:05Z",
+"end": "2026-12-05T12:00Z"
+},
+{
+"sender": "ZDF",
+"start": "2026-12-05T11:05Z",
+"end": "2026-12-05T12:00Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-05T11:15Z",
+"end": "2026-12-05T12:00Z"
+}
+]
+},
+{
+"id": "tv-72ab11c25a",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": null,
+"titel": "FIS Skilanglauf Weltcup: Trondheim: Sprint Frauen/Männer",
+"start": "2026-12-05T12:00Z",
+"end": "2026-12-05T13:30Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-05T12:00Z",
+"end": "2026-12-05T13:25Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-05T12:00Z",
+"end": "2026-12-05T13:30Z"
+}
+]
+},
+{
+"id": "tv-71a6f3b2d9",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "ZDFsportstudio live: Biathlon-Weltcup",
+"start": "2026-12-05T13:20Z",
+"end": "2026-12-05T14:15Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-05T13:25Z",
+"end": "2026-12-05T14:15Z"
+},
+{
+"sender": "ZDF",
+"start": "2026-12-05T13:20Z",
+"end": "2026-12-05T14:15Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-05T13:25Z",
+"end": "2026-12-05T13:50Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-05T13:30Z",
+"end": "2026-12-05T14:15Z"
+}
+]
+},
+{
+"id": "tv-c72440c177",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Super-G Männer",
+"start": "2026-12-05T17:15Z",
+"end": "2026-12-05T19:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-05T17:25Z",
+"end": "2026-12-05T19:00Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-05T17:25Z",
+"end": "2026-12-05T18:50Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-05T17:15Z",
+"end": "2026-12-05T19:00Z"
 }
 ]
 }
