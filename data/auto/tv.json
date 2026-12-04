@@ -141,7 +141,7 @@
 {
 "sender": "ORF 1",
 "start": "2026-12-04T14:10Z",
-"end": "2026-12-04T14:30Z"
+"end": "2026-12-04T14:32Z"
 },
 {
 "sender": "Eurosport 1",
@@ -181,7 +181,7 @@
 "cat": "langlauf",
 "emo": "🎿",
 "gender": null,
-"titel": "FIS Skilanglauf Weltcup",
+"titel": "FIS Skilanglauf Weltcup: Trondheim: Freistil-Sprint: Qualifikation: Frauen / Männer",
 "start": "2026-12-05T09:10Z",
 "end": "2026-12-05T10:15Z",
 "kanaele": [
@@ -293,6 +293,242 @@
 "sender": "Eurosport 1",
 "start": "2026-12-05T17:15Z",
 "end": "2026-12-05T19:00Z"
+}
+]
+},
+{
+"id": "tv-c16eaa311d",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": "Herren",
+"titel": "FIS Skilanglauf Weltcup: Trondheim: 20km Männer Skiathlon",
+"start": "2026-12-06T09:20Z",
+"end": "2026-12-06T10:30Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-06T09:20Z",
+"end": "2026-12-06T10:25Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-06T09:25Z",
+"end": "2026-12-06T10:25Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-06T09:20Z",
+"end": "2026-12-06T10:30Z"
+}
+]
+},
+{
+"id": "tv-09509b448f",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Damen",
+"titel": "ZDFsportstudio live: Biathlon-Weltcup",
+"start": "2026-12-06T10:10Z",
+"end": "2026-12-06T12:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-06T10:25Z",
+"end": "2026-12-06T11:45Z"
+},
+{
+"sender": "ZDF",
+"start": "2026-12-06T10:10Z",
+"end": "2026-12-06T12:00Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-06T10:25Z",
+"end": "2026-12-06T12:00Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-06T10:30Z",
+"end": "2026-12-06T11:45Z"
+}
+]
+},
+{
+"id": "tv-83c33b8acd",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": "Damen",
+"titel": "FIS Skilanglauf Weltcup: Trondheim: 20km Frauen Skiathlon",
+"start": "2026-12-06T11:45Z",
+"end": "2026-12-06T12:45Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-06T11:45Z",
+"end": "2026-12-06T12:25Z"
+},
+{
+"sender": "ZDF",
+"start": "2026-12-06T12:00Z",
+"end": "2026-12-06T12:30Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-06T11:45Z",
+"end": "2026-12-06T12:45Z"
+}
+]
+},
+{
+"id": "tv-d4dcc3c8b4",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "ZDFsportstudio live: Biathlon-Weltcup",
+"start": "2026-12-06T13:05Z",
+"end": "2026-12-06T14:40Z",
+"kanaele": [
+{
+"sender": "ZDF",
+"start": "2026-12-06T13:05Z",
+"end": "2026-12-06T14:40Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-06T13:20Z",
+"end": "2026-12-06T14:35Z"
+}
+]
+},
+{
+"id": "tv-de6eb70b2e",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Riesenslalom Männer, 1. Lauf",
+"start": "2026-12-06T16:45Z",
+"end": "2026-12-06T18:30Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-06T16:45Z",
+"end": "2026-12-06T18:20Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-06T16:55Z",
+"end": "2026-12-06T18:15Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-06T16:45Z",
+"end": "2026-12-06T18:30Z"
+}
+]
+},
+{
+"id": "tv-4563e338e7",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL LIVE - Guten Abend Football",
+"start": "2026-12-06T17:15Z",
+"end": "2026-12-06T17:50Z",
+"kanaele": [
+{
+"sender": "NITRO",
+"start": "2026-12-06T17:15Z",
+"end": "2026-12-06T17:50Z"
+}
+]
+},
+{
+"id": "tv-5d138a4e53",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: New York Giants - San Francisco 49ers",
+"start": "2026-12-06T18:00Z",
+"end": "2026-12-06T21:25Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-06T18:00Z",
+"end": "2026-12-06T21:25Z"
+}
+]
+},
+{
+"id": "tv-1a0531fa5f",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "IBU Biathlon Weltcup: Hochfilzen: Staffel Männer",
+"start": "2026-12-06T18:15Z",
+"end": "2026-12-06T18:51Z",
+"kanaele": [
+{
+"sender": "ORF 1",
+"start": "2026-12-06T18:15Z",
+"end": "2026-12-06T18:51Z"
+}
+]
+},
+{
+"id": "tv-6189810338",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Riesenslalom Männer, 2. Lauf",
+"start": "2026-12-06T19:45Z",
+"end": "2026-12-06T21:10Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-06T19:45Z",
+"end": "2026-12-06T21:10Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-06T19:55Z",
+"end": "2026-12-06T21:00Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-06T20:00Z",
+"end": "2026-12-06T21:00Z"
+}
+]
+},
+{
+"id": "tv-28cd077a94",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: New England Patriots - Buffalo Bills",
+"start": "2026-12-06T21:25Z",
+"end": "2026-12-07T01:00Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-06T21:25Z",
+"end": "2026-12-07T01:00Z"
+}
+]
+},
+{
+"id": "tv-bc24261215",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: Pittsburgh Steelers - Houston Texans",
+"start": "2026-12-07T01:00Z",
+"end": "2026-12-07T04:25Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-07T01:00Z",
+"end": "2026-12-07T04:25Z"
 }
 ]
 }
