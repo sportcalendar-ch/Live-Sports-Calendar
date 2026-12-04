@@ -177,6 +177,22 @@
 ]
 },
 {
+"id": "tv-efa4c49b50",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Abfahrt Männer",
+"start": "2026-12-04T17:55Z",
+"end": "2026-12-04T19:40Z",
+"kanaele": [
+{
+"sender": "ORF 1",
+"start": "2026-12-04T17:55Z",
+"end": "2026-12-04T19:40Z"
+}
+]
+},
+{
 "id": "tv-4d2cba76b5",
 "cat": "langlauf",
 "emo": "🎿",
