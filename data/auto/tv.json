@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-9dfd074cb1",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Abfahrt Männer",
-"start": "2026-12-03T17:45Z",
-"end": "2026-12-03T19:40Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-03T17:45Z",
-"end": "2026-12-03T19:35Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-03T17:55Z",
-"end": "2026-12-03T19:40Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-03T17:45Z",
-"end": "2026-12-03T19:30Z"
-}
-]
-},
-{
 "id": "tv-2bcb584da1",
 "cat": "nfl",
 "emo": "🏈",
