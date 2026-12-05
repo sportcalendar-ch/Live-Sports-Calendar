@@ -481,12 +481,12 @@
 "gender": "Herren",
 "titel": "IBU Biathlon Weltcup: Hochfilzen: Staffel Männer",
 "start": "2026-12-06T18:15Z",
-"end": "2026-12-06T18:51Z",
+"end": "2026-12-06T18:56Z",
 "kanaele": [
 {
 "sender": "ORF 1",
 "start": "2026-12-06T18:15Z",
-"end": "2026-12-06T18:51Z"
+"end": "2026-12-06T18:56Z"
 }
 ]
 },
@@ -497,12 +497,12 @@
 "gender": "Herren",
 "titel": "FIS Ski Alpin Weltcup: Beaver Creek: Riesenslalom Männer, 2. Lauf",
 "start": "2026-12-06T19:45Z",
-"end": "2026-12-06T21:10Z",
+"end": "2026-12-06T21:15Z",
 "kanaele": [
 {
 "sender": "SRF zwei",
 "start": "2026-12-06T19:45Z",
-"end": "2026-12-06T21:10Z"
+"end": "2026-12-06T21:15Z"
 },
 {
 "sender": "ORF 1",
@@ -539,12 +539,28 @@
 "gender": null,
 "titel": "NFL: Pittsburgh Steelers - Houston Texans",
 "start": "2026-12-07T01:00Z",
-"end": "2026-12-07T04:25Z",
+"end": "2026-12-07T04:15Z",
 "kanaele": [
 {
 "sender": "RTL",
 "start": "2026-12-07T01:00Z",
-"end": "2026-12-07T04:25Z"
+"end": "2026-12-07T04:15Z"
+}
+]
+},
+{
+"id": "tv-58b4acb74b",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: Seattle Seahawks - Dallas Cowboys",
+"start": "2026-12-08T01:10Z",
+"end": "2026-12-08T04:25Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-08T01:10Z",
+"end": "2026-12-08T04:25Z"
 }
 ]
 }
