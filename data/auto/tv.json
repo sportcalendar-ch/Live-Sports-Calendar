@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-2bcb584da1",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: Los Angeles Rams - Kansas City Chiefs",
-"start": "2026-12-04T01:10Z",
-"end": "2026-12-04T04:20Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-04T01:10Z",
-"end": "2026-12-04T04:20Z"
-}
-]
-},
-{
 "id": "tv-611081d075",
 "cat": "langlauf",
 "emo": "🎿",
