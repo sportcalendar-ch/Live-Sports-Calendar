@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-121b042091",
-"cat": "langlauf",
-"emo": "🎿",
-"gender": "Herren",
-"titel": "FIS Skilanglauf Weltcup: Trondheim: 10km Männer klassisch",
-"start": "2026-12-04T11:40Z",
-"end": "2026-12-04T12:40Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-04T11:40Z",
-"end": "2026-12-04T12:25Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-04T11:40Z",
-"end": "2026-12-04T12:35Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-04T11:40Z",
-"end": "2026-12-04T12:40Z"
-}
-]
-},
-{
 "id": "tv-5bf4e2bbef",
 "cat": "biathlon",
 "emo": "🎯",
