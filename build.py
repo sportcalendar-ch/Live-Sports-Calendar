@@ -204,6 +204,15 @@ def fold(line):
     out.append(cur.decode())
     return "\r\n ".join(out)
 
+def startzeit(e, sender):
+    """Hinweis, was die Startzeit bedeutet – in den Begriffen der jeweiligen Sportart (data/sender.json, «_startzeit»).
+    Zuerst gilt der erste Schlüssel «sportart:x», dessen x (Emoji oder Stichwort) im Titel vorkommt, dann «sportart», dann «standard»."""
+    sz = sender["_startzeit"]
+    if isinstance(sz, str): return sz
+    cat, titel = e["_cat"], e["title"].lower()
+    text = next((v for k, v in sz.items() if k.startswith(cat + ":") and k.split(":", 1)[1].lower() in titel), None)
+    return f"{text or sz.get(cat) or sz['standard']} {sz.get('_zusatz', '')}".strip()
+
 def vevent(e, sender, stamp):
     title = e["title"]
     st = e.get("status", "geplant")
@@ -213,7 +222,7 @@ def vevent(e, sender, stamp):
     parts = [("📺 Live im Free-TV laut Programm: " + " | ".join(e["_tv"]) + ".") if e.get("_tv") else "",
              e.get("note", ""), sender.get(e.get("tv"), "")]
     if e.get("flag") == "nahost": parts.append(sender["_nahost"])
-    if "start" in e and not e["id"].startswith("tv-"): parts.append(sender["_startzeit"])
+    if "start" in e and not e["id"].startswith("tv-"): parts.append(startzeit(e, sender))
     desc = " ".join(p for p in parts if p).strip() + f"\n\nZuletzt geprüft: {e.get('checked', '?')}"
     seq = int(hashlib.md5(json.dumps({k: v for k, v in e.items() if k != "checked"}, sort_keys=True).encode()).hexdigest()[:6], 16) % 100000
     L = ["BEGIN:VEVENT", f"UID:{e['id']}@sportkalender", f"DTSTAMP:{stamp}", f"SEQUENCE:{seq}"]

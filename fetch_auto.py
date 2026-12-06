@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Holt Ski alpin, Langlauf, Freestyle (FIS-Feed), Biathlon (biathlonworld.com), die Freeride World Tour
 (freerideworldtour.com) und die NFL ohne KI und schreibt data/auto/<sportart>.json. Bei Fehlern oder
-auffällig wenigen Rennen bleibt die letzte gute Datei stehen."""
+auffällig wenigen Terminen bleibt die letzte gute Datei stehen."""
 import json, re, os, sys, html, datetime as dt, urllib.request
 from quellen import melde
 
@@ -152,10 +152,10 @@ def biathlon():
 # ---------------- Freestyle (FIS iCal) ----------------
 # FIS-Disziplin -> (Emoji = Unterkalender, Name im Kalender, Dauer in Minuten). Längere Namen stehen vorne.
 FS_DISC = [("freeski big air", "🤸", "Big Air", 120), ("freeski slopestyle", "🤸", "Slopestyle", 120),
-           ("freeski halfpipe", "🤸", "Halfpipe", 120), ("ski cross team", "🏁", "Skicross Team", 90),
-           ("ski cross", "🏁", "Skicross", 120), ("dual moguls team", "〽️", "Dual Moguls Team", 90),
+           ("freeski halfpipe", "🤸", "Halfpipe", 120), ("ski cross team", "🏁", "Skicross Team-Event", 90),
+           ("ski cross", "🏁", "Skicross", 120), ("dual moguls team", "〽️", "Dual Moguls Team-Event", 90),
            ("dual moguls", "〽️", "Dual Moguls", 120), ("moguls", "〽️", "Buckelpiste", 120),
-           ("aerials team", "🌀", "Aerials Team", 90), ("aerials", "🌀", "Aerials", 120)]
+           ("aerials team", "🌀", "Aerials Team-Event", 90), ("aerials", "🌀", "Aerials", 120)]
 FS_ORT = {"Beijing": "Peking", "3 Zinnen Dolomites": "Innichen", "Copper": "Copper Mountain", "Arosa Lenzerheide": "Arosa",
           "Val St. Come": "Val Saint-Côme", "Idre Fjall": "Idre Fjäll", "Are": "Åre"}
 
@@ -188,7 +188,9 @@ def freestyle(season, cat):
         gs = {r["gender"] for r in rs}
         gtxt = ("Damen & Herren" if {"Damen", "Herren"} <= gs else "(Mixed)" if gs == {"Mixed"}
                 else next(iter(gs)) if len(gs) == 1 else "")
-        note = ("Freestyle-WM" if wm else "Freestyle-Weltcup") + (", Night Event" if r0["nacht"] else "") + " (Quelle: FIS)."
+        serie = {"🤸": "Freeski", "🏁": "Skicross"}.get(r0["emo"], "Freestyle")
+        nacht = (", Night Event" if r0["emo"] == "🤸" else ", unter Flutlicht") if r0["nacht"] else ""
+        note = ("Freestyle-WM" if wm else f"{serie}-Weltcup") + nacht + " (Quelle: FIS)."
         ev = dict(id=f"fis-{r0['uid']}", cat="freestyle", tv="FS", loc=ort, note=note,
                   status="abgesagt" if all(r["abgesagt"] for r in rs) else "geplant",
                   title=f"{r0['emo']} {'WM: ' if wm else ''}{disc} {gtxt}".rstrip() + f" – {ort}")
@@ -301,8 +303,7 @@ def fwt():
             st = dt.datetime(tage[0].year, tage[0].month, tage[0].day, h, mi,
                              tzinfo=dt.timezone(dt.timedelta(hours=off))).astimezone(dt.timezone.utc)
             out.append(dict(basis, start=iso(st), end=iso(st + dt.timedelta(minutes=270)),
-                            note=f"{FWT_NOTE} Wettkampftag bestätigt. Beginn = Start der Live-Übertragung laut FWT, "
-                                 "Ende geschätzt (Quelle: freerideworldtour.com)."))
+                            note=f"{FWT_NOTE} Wettkampftag bestätigt, Ende geschätzt (Quelle: freerideworldtour.com)."))
         elif tage:
             out.append(dict(basis, date=tage[0].isoformat(),
                             note=f"{FWT_NOTE} Wettkampftag bestätigt, Beginn der Übertragung noch offen – meist am Vormittag "
@@ -316,9 +317,8 @@ def fwt():
 
 
 # ---------------- NFL (ESPN-Spielplan, frei zugänglich) ----------------
-NFL_TV = ("Frei: RTL zeigt jeden Sonntag ein Topspiel um ca. 19 Uhr und eines um ca. 22:25 Uhr, dazu meist Sunday Night und "
-          "Monday Night Football sowie Playoffs und Super Bowl. Welche Paarung RTL zeigt, wird jeweils in der Spielwoche bekanntgegeben "
-          "(RTL/NITRO in der Schweiz über Kabel/IPTV empfangbar).")
+NFL_RUNDE = {"wild card": "NFL Wild Card Round", "divisional": "NFL Divisional Round",
+             "afc championship": "AFC Championship Game", "nfc championship": "NFC Championship Game"}
 
 def nfl():
     season = NOW.year if NOW.month >= 3 else NOW.year - 1
@@ -342,33 +342,43 @@ def nfl():
         stype = e["_stype"]
         venue = c.get("venue", {})
         country = (venue.get("address") or {}).get("country", "USA")
-        name = e.get("name", "").replace(" at ", " @ ")
+        teams = {t.get("homeAway"): (t.get("team") or {}).get("shortDisplayName") or "" for t in c.get("competitors", [])}
+        away, home = teams.get("away", ""), teams.get("home", "")
+        name = f"{away} @ {home}" if away and home and "TBD" not in (away, home) else "Matchup noch offen"
+        headline = " ".join(n.get("headline") or "" for n in c.get("notes", [])).strip()
+        week = e["_week"]
         status = "abgesagt" if "CANCEL" in e["status"]["type"]["name"] else "verschoben" if "POSTPONE" in e["status"]["type"]["name"] else "geplant"
         local = st.astimezone(dt.timezone(dt.timedelta(hours=-5)))   # grob US-Ostküste für den Wochentag
         snf = local.weekday() == 6 and local.hour >= 19 and "NBC" in nets
         mnf = local.weekday() == 0 and any(x in nets for x in ("ESPN", "ABC"))
         intl = country not in ("USA", "", None)
         playoff = stype == 3
-        if "pro bowl" in name.lower() or (playoff and e["_week"] == 4): continue
+        if "pro bowl" in (e.get("name", "") + headline).lower() or (playoff and week == 4): continue
         if st < NOW - dt.timedelta(days=2): continue
         if snf or mnf or intl or playoff:
-            tag = ("Super Bowl" if playoff and e["_week"] == 5 else "Playoffs" if playoff else
-                   "Sunday Night" if snf else "Monday Night" if mnf else "International Game")
+            if playoff and week == 5:
+                tag = headline if "super bowl" in headline.lower() else "Super Bowl"
+            elif playoff:
+                tag = next((v for k, v in NFL_RUNDE.items() if k in headline.lower()), "NFL Playoffs")
+            else:
+                tag = ("Sunday Night Football" if snf else "Monday Night Football" if mnf else
+                       "NFL International Game " + ((venue.get("address") or {}).get("city") or "")).strip()
+            us = f", US-TV: {nets}" if nets else ""
             ev = dict(id=f"nfl-{e['id']}", cat="nfl", tv="NFL", status=status, loc=venue.get("fullName", ""),
-                      title=f"🏈 NFL {tag}: {name}", note=f"US-Sender: {nets or '–'}.")
-            if st.hour == 5 and st.minute == 0:      # Anstosszeit noch offen
-                ev.update(date=(st - dt.timedelta(hours=5)).date().isoformat(), note=ev["note"] + " Anstosszeit noch offen.")
+                      title=f"🏈 {tag}: {name}", note=("NFL Playoffs" if playoff else f"NFL Week {week}") + us + ".")
+            if st.hour == 5 and st.minute == 0:      # Kickoff-Zeit noch offen
+                ev.update(date=(st - dt.timedelta(hours=5)).date().isoformat(), note=ev["note"] + " Kickoff-Zeit noch offen.")
             else:
                 ev.update(start=iso(st), end=iso(st + dt.timedelta(minutes=210)))
             out.append(ev)
         elif local.weekday() == 6:
-            slot = "früh" if st.hour < 20 else "spät"
-            sunday_slots.setdefault((local.date(), slot), []).append((st, name))
+            slot = "Early Game" if st.hour < 20 else "Late Game"
+            sunday_slots.setdefault((local.date(), slot), []).append((st, name, week))
     for (day, slot), lst in sorted(sunday_slots.items()):
         if len(lst) < 2: continue          # nur die grossen Sonntags-Slots
-        st = min(t for t, _ in lst); games = [n for _, n in sorted(lst)]
+        st = min(x[0] for x in lst); games = [x[1] for x in sorted(lst)]
         out.append(dict(id=f"nfl-slot-{st:%Y%m%d%H%M}", cat="nfl", tv="NFL", status="geplant", loc="",
-                        title=f"🏈 NFL-Sonntag: {'frühes' if slot == 'früh' else 'spätes'} Topspiel auf RTL",
+                        title=f"🏈 NFL Week {lst[0][2]}: {slot} auf RTL",
                         note="Zur Auswahl (RTL zeigt eines davon): " + "; ".join(games) + ".",
                         start=iso(st), end=iso(st + dt.timedelta(minutes=210))))
     return out
@@ -386,9 +396,9 @@ def save(name, evs, minimum, merge=False):
         evs = evs + [e for e in old if e.get("id") not in ids and not e.get("cancel")]
         minimum = 1
     if len(evs) < minimum or (name not in ("nfl",) and old and len(evs) < 0.5 * len(old)):
-        log.append(f"{name}: nur {len(evs)} Rennen erhalten (vorher {len(old)}) – alte Daten bleiben")
+        log.append(f"{name}: nur {len(evs)} Termine erhalten (vorher {len(old)}) – alte Daten bleiben")
         return
-    # vergangene Rennen > 2 Tage entfernen
+    # vergangene Termine > 2 Tage entfernen
     cut = iso(NOW - dt.timedelta(days=2))
     marks = [e for e in evs if e.get("cancel")]
     evs = sorted([e for e in evs if not e.get("cancel") and (e.get("end") or e.get("date_end") or e.get("date", "")) >= cut[:10]],
@@ -401,9 +411,9 @@ def save(name, evs, minimum, merge=False):
     new = "[\n" + ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in uniq) + "\n]\n"
     if not os.path.exists(path) or open(path, encoding="utf-8").read() != new:
         open(path, "w", encoding="utf-8").write(new)
-        log.append(f"{name}: {len(uniq)} Rennen, aktualisiert")
+        log.append(f"{name}: {len(uniq)} Termine, aktualisiert")
     else:
-        log.append(f"{name}: {len(uniq)} Rennen, unverändert")
+        log.append(f"{name}: {len(uniq)} Termine, unverändert")
 
 def main():
     os.makedirs(OUT, exist_ok=True)

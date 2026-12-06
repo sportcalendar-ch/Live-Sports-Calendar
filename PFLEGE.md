@@ -79,4 +79,7 @@ Format eines Termins (Zeiten in UTC; MEZ = UTC+1, MESZ = UTC+2):
 ```
 Ganztägig statt `start`/`end`: `"date":"2027-07-02","date_end":"2027-07-25"`.
 `status` kann `geplant`, `verschoben` oder `abgesagt` sein. Sendertexte (`tv`) stehen in `data/sender.json`.
+Dort steht unter `_startzeit` auch, was die Uhrzeit eines Termins bedeutet – in den Begriffen der Sportart (Rennstart, Start des Laufs,
+Kickoff, Beginn des Finals, Startschuss …). Schlüssel: `sportart` oder `sportart:x`, wobei x ein Emoji oder Stichwort aus dem Titel ist
+(z.B. `ski-alpin:lauf`, `freestyle:🏁`); der erste passende Eintrag gewinnt.
 Fehlerhafte Daten brechen den Bau ab – dann bleibt der zuletzt veröffentlichte Kalender online.

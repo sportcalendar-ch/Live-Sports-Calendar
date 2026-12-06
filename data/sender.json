@@ -17,6 +17,26 @@
  "W2RC": "⚠️ Frei meist nur Highlights (Eurosport 1 täglich bei der Dakar; Dakar/W2RC YouTube).",
  "CLIMB_WARN": "Hinweis: Der World-Climbing-YouTube-Stream ist in Europa geo-gesperrt.",
  "_nahost": "⚠️ Austragung wegen der Lage im Nahen Osten unsicher (Dakar 2027 wurde deswegen bereits verlegt).",
- "_startzeit": "Startzeit = Rennstart (MEZ, im Kalender automatisch in deine Ortszeit umgerechnet). Die TV-Vorberichte beginnen meist 10–30 min früher. Zeiten vorläufig.",
- "NFL": "Frei: RTL zeigt jeden Sonntag ein frühes (ca. 19 Uhr) und ein spätes Topspiel (ca. 22:25 Uhr), dazu meist Sunday Night und Monday Night Football, Playoffs und Super Bowl. Welche Sonntagspartien RTL zeigt, wird jeweils in der Spielwoche bekanntgegeben. RTL/NITRO sind in der Schweiz über Kabel/IPTV empfangbar."
+ "_startzeit": {
+  "standard": "Startzeit = Wettkampfbeginn.",
+  "ski-alpin:lauf": "Startzeit = Start des Laufs. Die TV-Vorberichte beginnen meist 10–30 Minuten früher.",
+  "ski-alpin": "Startzeit = Rennstart. Die TV-Vorberichte beginnen meist 10–30 Minuten früher.",
+  "biathlon": "Startzeit = Rennstart. Die TV-Vorberichte beginnen meist 10–30 Minuten früher.",
+  "langlauf:qualifikation": "Startzeit = Start der Qualifikation. Die TV-Vorberichte beginnen meist 10–30 Minuten früher.",
+  "langlauf:finals": "Startzeit = Beginn der Finalläufe. Die TV-Vorberichte beginnen meist 10–30 Minuten früher.",
+  "langlauf": "Startzeit = Rennstart. Die TV-Vorberichte beginnen meist 10–30 Minuten früher.",
+  "freestyle:🤸": "Startzeit = Beginn des Finals. Der Livestream startet meist kurz vorher.",
+  "freestyle:🏁": "Startzeit = Beginn der Heats (K.-o.-Läufe bis zum Final). Der Livestream startet meist kurz vorher.",
+  "freestyle:〽️": "Startzeit = Wettkampfbeginn. Der Livestream startet meist kurz vorher.",
+  "freestyle:🌀": "Startzeit = Beginn der Finals. Der Livestream startet meist kurz vorher.",
+  "freeride": "Startzeit = Beginn der Live-Übertragung laut FWT; der erste Rider droppt meist rund 15 Minuten später.",
+  "nfl": "Startzeit = Kickoff. Die Vorberichte (Pregame) beginnen meist 15–45 Minuten früher.",
+  "motorsport": "Startzeit = Rennstart, bei Rallyes Start der Wertungsprüfung.",
+  "rennrad": "Startzeit = Rennstart; die Live-Übertragung setzt oft erst später ein.",
+  "mtb": "Startzeit = Rennstart, bei Downhill und Slopestyle Beginn der Finals.",
+  "triathlon": "Startzeit = Startschuss (Schwimmstart).",
+  "klettern": "Startzeit = Beginn der Runde (Halbfinal bzw. Final).",
+  "_zusatz": "Im Kalender automatisch in deiner Ortszeit; Zeiten vorläufig."
+ },
+ "NFL": "Frei: RTL zeigt jeden Sonntag ein Early Game (Kickoff ca. 19 Uhr) und ein Late Game (ca. 22:05 bzw. 22:25 Uhr), dazu meist Sunday Night und Monday Night Football, die Playoffs und den Super Bowl. Welche Sonntagsspiele RTL zeigt, wird jeweils unter der Woche bekanntgegeben. RTL/NITRO sind in der Schweiz über Kabel/IPTV empfangbar."
 }
