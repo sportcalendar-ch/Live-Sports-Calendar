@@ -351,15 +351,21 @@ def nfl():
         local = st.astimezone(dt.timezone(dt.timedelta(hours=-5)))   # grob US-Ostküste für den Wochentag
         snf = local.weekday() == 6 and local.hour >= 19 and "NBC" in nets
         mnf = local.weekday() == 0 and any(x in nets for x in ("ESPN", "ABC"))
+        donnerstag = local.weekday() == 3 and stype == 2      # TNF (RTL zeigt alle Night Games frei) und Thanksgiving
+        thanksgiving = donnerstag and local.month == 11 and 22 <= local.day <= 28
         intl = country not in ("USA", "", None)
         playoff = stype == 3
         if "pro bowl" in (e.get("name", "") + headline).lower() or (playoff and week == 4): continue
         if st < NOW - dt.timedelta(days=2): continue
-        if snf or mnf or intl or playoff:
+        if snf or mnf or intl or playoff or donnerstag:
             if playoff and week == 5:
                 tag = headline if "super bowl" in headline.lower() else "Super Bowl"
             elif playoff:
                 tag = next((v for k, v in NFL_RUNDE.items() if k in headline.lower()), "NFL Playoffs")
+            elif thanksgiving:
+                tag = "NFL Thanksgiving Game"
+            elif donnerstag:
+                tag = "NFL Kickoff Game" if week == 1 else "Thursday Night Football"
             else:
                 tag = ("Sunday Night Football" if snf else "Monday Night Football" if mnf else
                        "NFL International Game " + ((venue.get("address") or {}).get("city") or "")).strip()

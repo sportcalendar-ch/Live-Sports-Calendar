@@ -16,5 +16,6 @@
 {"id":"72236f96c3bb","title":"🎿 WM: 50 km Skating Massenstart Herren – Falun (SWE)","start":"2027-03-06T10:30Z","end":"2027-03-06T13:00Z","loc":"Falun (SWE)","tv":"LL","note":"Nordische Ski-WM Falun 2027.","checked":"2026-12-02"},
 {"id":"5528f2f11128","title":"🎿 WM: 50 km Skating Massenstart Damen – Falun (SWE)","start":"2027-03-07T12:00Z","end":"2027-03-07T15:00Z","loc":"Falun (SWE)","tv":"LL","note":"Nordische Ski-WM Falun 2027.","checked":"2026-12-02"},
 {"id":"d8a3c563bb2e","title":"🎿 50 km klassisch Massenstart Herren – Oslo Holmenkollen (NOR)","start":"2027-03-13T09:30Z","end":"2027-03-13T12:00Z","loc":"Oslo (NOR)","tv":"LL","note":"Langlauf-Weltcup 2026/27.","checked":"2026-12-02"},
-{"id":"731af7ff6dbb","title":"🎿 50 km klassisch Massenstart Damen – Oslo Holmenkollen (NOR)","start":"2027-03-14T10:30Z","end":"2027-03-14T13:00Z","loc":"Oslo (NOR)","tv":"LL","note":"Langlauf-Weltcup 2026/27.","checked":"2026-12-02"}
+{"id":"731af7ff6dbb","title":"🎿 50 km klassisch Massenstart Damen – Oslo Holmenkollen (NOR)","start":"2027-03-14T10:30Z","end":"2027-03-14T13:00Z","loc":"Oslo (NOR)","tv":"LL","note":"Langlauf-Weltcup 2026/27.","checked":"2026-12-02"},
+{"id":"3fd508d851b4","title":"🎿 Engadin Skimarathon (42 km Skating)","start":"2027-03-14T07:25Z","end":"2027-03-14T09:15Z","loc":"Maloja – S-chanf (SUI)","extra":true,"note":"Grösster Volkslauf der Schweiz mit Elite-Feld (Worldloppet). Frei: SRF live (Livestream auf srf.ch/sport und in der SRF Sport App, teils auf SRF zwei), RSI.","checked":"2026-12-06"}
 ]

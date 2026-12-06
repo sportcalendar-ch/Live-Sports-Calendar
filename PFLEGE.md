@@ -13,7 +13,7 @@ Der Kalender läuft vollständig auf GitHub, ohne bezahlte Dienste und ohne Clau
     über das Wetterfenster im Kalender. Sobald die FWT den Wettkampftag bestätigt («confirmed for …» / «will take place on …»),
     wird daraus ein Termin an diesem Tag – mit Uhrzeit, wenn die FWT den Beginn der Übertragung nennt («Live coverage begins: …»).
 - Die offiziellen Daten landen in `data/auto/` und ersetzen die recherchierten Termine desselben Tages.
-  - **NFL:** öffentlicher Spielplan (ESPN). Aufgenommen werden die Spiele, die RTL frei zeigt (Sunday/Monday Night, Playoffs, Super Bowl, International Games) sowie die beiden Sonntags-Topspiel-Slots von RTL.
+  - **NFL:** öffentlicher Spielplan (ESPN). Aufgenommen werden die Spiele, die RTL/NITRO frei zeigen (Thursday, Sunday und Monday Night Football, Thanksgiving, Playoffs, Super Bowl, International Games) sowie das Early und das Late Game von RTL am Sonntag.
 - Neue Saisons kommen dort von selbst dazu, sobald FIS, IBU, FWT bzw. NFL sie veröffentlichen.
 - Danach baut `build.py` die Kalender und GitHub Pages veröffentlicht sie unter
   `https://sportcalendar-ch.github.io/Live-Sports-Calendar/<gruppe>.ics`
@@ -79,6 +79,8 @@ Format eines Termins (Zeiten in UTC; MEZ = UTC+1, MESZ = UTC+2):
 ```
 Ganztägig statt `start`/`end`: `"date":"2027-07-02","date_end":"2027-07-25"`.
 `status` kann `geplant`, `verschoben` oder `abgesagt` sein. Sendertexte (`tv`) stehen in `data/sender.json`.
+Bei Sportarten mit automatischer Quelle (Ski, Langlauf, Biathlon, Freestyle) ersetzen die offiziellen Daten die Handeinträge desselben Tages.
+Für Sonderevents, die zusätzlich stattfinden (X Games, Engadin Skimarathon, Biathlon auf Schalke), `"extra": true` setzen – dann bleiben sie stehen.
 Dort steht unter `_startzeit` auch, was die Uhrzeit eines Termins bedeutet – in den Begriffen der Sportart (Rennstart, Start des Laufs,
 Kickoff, Beginn des Finals, Startschuss …). Schlüssel: `sportart` oder `sportart:x`, wobei x ein Emoji oder Stichwort aus dem Titel ist
 (z.B. `ski-alpin:lauf`, `freestyle:🏁`); der erste passende Eintrag gewinnt.

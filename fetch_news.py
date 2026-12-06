@@ -32,7 +32,7 @@ SUCHE = {
     "rallye": 'WRC OR "World Rally Championship" OR "Rallye-WM" OR Dakar OR W2RC',
     "langstrecke": 'WEC OR "Le Mans" OR "24h Nürburgring" OR "24-Stunden-Rennen Nürburgring" OR "World Endurance Championship"',
     "rennrad": '"UCI WorldTour" OR "Tour de France" OR "Giro d\'Italia" OR Vuelta OR "Tour de Suisse" OR "Paris-Roubaix" OR Radrennen',
-    "mtb": '"UCI Mountain Bike World Series" OR "MTB World Cup" OR "Mountainbike-Weltcup" OR Crankworx OR "Red Bull Rampage" OR "Enduro World Cup"',
+    "mtb": '"UCI Mountain Bike World Series" OR "MTB World Cup" OR "Mountainbike-Weltcup" OR Crankworx OR "Red Bull Rampage" OR "Red Bull Hardline" OR "Enduro World Cup"',
     "triathlon": 'IRONMAN OR T100 OR "Challenge Roth" OR "World Triathlon"',
     "klettern": 'IFSC OR "Boulder World Cup" OR "Kletter-Weltcup" OR "climbing world cup"',
 }

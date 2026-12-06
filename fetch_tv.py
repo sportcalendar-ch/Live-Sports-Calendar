@@ -19,7 +19,7 @@ SENDER = {
     "Das.Erste.ch": "Das Erste", "ZDF.ch": "ZDF", "ORF.1.ch": "ORF 1", "ORF.2.ch": "ORF 2",
     "Eurosport.1.D.ch": "Eurosport 1", "Servus.TV.ch": "ServusTV", "RTL.ch": "RTL", "Nitro.ch": "NITRO",
     "BR.ch": "BR", "SWR.ch": "SWR", "3sat.ch": "3sat", "ZDFinfo.ch": "ZDFinfo", "Sport1.ch": "Sport1",
-    "blue.Zoom.D.ch": "blue Zoom",
+    "blue.Zoom.D.ch": "blue Zoom", "HR.ch": "hr-fernsehen", "NDR.ch": "NDR",
 }
 RANG = {s: i for i, s in enumerate(SENDER.values())}
 

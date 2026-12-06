@@ -7,7 +7,7 @@
  "MTB": "Frei: SRF (SRF zwei/info bzw. Stream auf srf.ch/sport), Eurosport 1 (Free-TV DE). Highlights: UCI MTB World Series YouTube.",
  "CW": "Frei: Crankworx YouTube / crankworx.com, Red Bull TV (auch via Joyn).",
  "RAD_EURO": "Frei: Eurosport 1 (frei empfangbar, z.B. Zattoo Free CH) – teils nur auf Eurosport 2/HBO Max. SRF zeigt grosse Rennen teilweise.",
- "TDF": "Frei: SRF (täglich live), ARD/Das Erste (alle Etappen live), Eurosport 1.",
+ "TDF": "Frei: SRF (täglich live), ARD und ZDF (ab 2027 gemeinsam, alle Etappen live), Eurosport 1.",
  "IM": "Frei: IRONMAN YouTube-Kanal & ironmanproseries.com (Livestream, Stand 2026). Männer & Frauen am selben Wochenende.",
  "T100": "Frei: TriathlonLive.tv (T100 war 2026 gratis mit Account) – Stand 2027 noch nicht bestätigt.",
  "HE": "Frei: HEWC YouTube (2026: Schlussphase live + Highlights).",
@@ -38,5 +38,5 @@
   "klettern": "Startzeit = Beginn der Runde (Halbfinal bzw. Final).",
   "_zusatz": "Im Kalender automatisch in deiner Ortszeit; Zeiten vorläufig."
  },
- "NFL": "Frei: RTL zeigt jeden Sonntag ein Early Game (Kickoff ca. 19 Uhr) und ein Late Game (ca. 22:05 bzw. 22:25 Uhr), dazu meist Sunday Night und Monday Night Football, die Playoffs und den Super Bowl. Welche Sonntagsspiele RTL zeigt, wird jeweils unter der Woche bekanntgegeben. RTL/NITRO sind in der Schweiz über Kabel/IPTV empfangbar."
+ "NFL": "Frei: RTL zeigt jeden Sonntag ein Early Game (Kickoff ca. 19 Uhr) und ein Late Game (ca. 22:05 bzw. 22:25 Uhr) sowie alle Night Games – Thursday, Sunday und Monday Night Football (Kickoff jeweils ca. 2:15 Uhr) –, dazu die Playoffs und den Super Bowl. Die Thanksgiving-Spiele liefen 2026 ebenfalls frei (NITRO/RTL). Welche Sonntagsspiele RTL zeigt, wird jeweils unter der Woche bekanntgegeben. RTL/NITRO sind in der Schweiz über Kabel/IPTV empfangbar."
 }

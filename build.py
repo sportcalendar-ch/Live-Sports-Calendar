@@ -174,7 +174,9 @@ def merge_auto(evs):
             e["_cat"] = e.pop("cat"); e.setdefault("checked", checked); auto.append(e)
     groups = {}
     for e in auto: groups.setdefault((e["_cat"], local_date(e)), []).append(e)
-    out, used = [], set()
+    extra = [e for e in evs if e.get("extra")]       # Sonderevents (z.B. X Games) bleiben neben den offiziellen Daten stehen
+    evs = [e for e in evs if not e.get("extra")]
+    out, used = list(extra), set()
     cur_groups = {}
     for e in evs: cur_groups.setdefault((e["_cat"], local_date(e)), []).append(e)
     for key, cur in cur_groups.items():
