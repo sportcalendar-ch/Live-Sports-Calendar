@@ -1,26 +1,5 @@
 [
 {
-"id": "tv-611081d075",
-"cat": "langlauf",
-"emo": "🎿",
-"gender": "Damen",
-"titel": "FIS Skilanglauf Weltcup: Trondheim: 10km Frauen klassisch",
-"start": "2026-12-04T08:15Z",
-"end": "2026-12-04T09:45Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-04T08:25Z",
-"end": "2026-12-04T09:40Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-04T08:15Z",
-"end": "2026-12-04T09:45Z"
-}
-]
-},
-{
 "id": "tv-6fe1bd73e6",
 "cat": "biathlon",
 "emo": "🎯",
