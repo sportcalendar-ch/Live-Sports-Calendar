@@ -1,36 +1,5 @@
 [
 {
-"id": "tv-6fe1bd73e6",
-"cat": "biathlon",
-"emo": "🎯",
-"gender": "Damen",
-"titel": "IBU Biathlon Weltcup: Hochfilzen: Sprint Frauen",
-"start": "2026-12-04T10:20Z",
-"end": "2026-12-04T11:50Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-04T10:20Z",
-"end": "2026-12-04T11:40Z"
-},
-{
-"sender": "ZDF",
-"start": "2026-12-04T10:20Z",
-"end": "2026-12-04T11:50Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-04T10:30Z",
-"end": "2026-12-04T11:40Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-04T10:25Z",
-"end": "2026-12-04T11:40Z"
-}
-]
-},
-{
 "id": "tv-121b042091",
 "cat": "langlauf",
 "emo": "🎿",
