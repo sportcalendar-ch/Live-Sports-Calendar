@@ -6,18 +6,23 @@ from zoneinfo import ZoneInfo
 ZH = ZoneInfo("Europe/Zurich")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CATS = {"ski-alpin": "Ski alpin", "biathlon": "Biathlon", "langlauf": "Langlauf", "motorsport": "Motorsport",
-        "rennrad": "Rennrad", "mtb": "MTB", "triathlon": "Triathlon", "klettern": "Klettern", "nfl": "NFL"}
+CATS = {"ski-alpin": "Ski alpin", "biathlon": "Biathlon", "langlauf": "Langlauf", "freestyle": "Ski Freestyle",
+        "freeride": "Freeride", "motorsport": "Motorsport", "rennrad": "Rennrad", "mtb": "MTB", "triathlon": "Triathlon",
+        "klettern": "Klettern", "nfl": "NFL"}
+EMO_KAT = ("motorsport", "freestyle")   # Sportarten, deren Unterkalender am Emoji im Titel hängen
 def _cat(*cs): return lambda e: e["_cat"] in cs
 def _moto(*emo): return lambda e: e["_cat"] == "motorsport" and e["title"][:2].strip() in emo
+def _fs(*emo): return lambda e: e["_cat"] == "freestyle" and e["title"][:2].strip() in emo
 # Abo-Kalender: Dateiname -> (Anzeigename, Auswahl). Reihenfolge = Reihenfolge auf der Abo-Seite.
 GROUPS = {
     "ski-alpin": ("Ski alpin", _cat("ski-alpin")), "biathlon": ("Biathlon", _cat("biathlon")),
-    "langlauf": ("Langlauf", _cat("langlauf")), "hard-enduro": ("Hard Enduro", _moto("🏍️", "🏍")),
+    "langlauf": ("Langlauf", _cat("langlauf")), "freeski": ("Freeski (Big Air, Slopestyle, Halfpipe)", _fs("🤸")),
+    "skicross": ("Skicross", _fs("🏁")), "buckelpiste": ("Buckelpiste & Aerials", _fs("〽️", "〽", "🌀")),
+    "freeride": ("Freeride World Tour", _cat("freeride")), "hard-enduro": ("Hard Enduro", _moto("🏍️", "🏍")),
     "rallye": ("Rallye (WRC & Dakar/W2RC)", _moto("🚗", "🏜️", "🏜")), "langstrecke": ("Langstrecke (WEC & 24h Nürburgring)", _moto("🏁")),
     "rennrad": ("Rennrad", _cat("rennrad")), "mtb": ("MTB", _cat("mtb")), "triathlon": ("Triathlon", _cat("triathlon")),
     "klettern": ("Klettern", _cat("klettern")), "nfl": ("NFL", _cat("nfl")),
-    "wintersport": ("Wintersport gesamt", _cat("ski-alpin", "biathlon", "langlauf")),
+    "wintersport": ("Wintersport gesamt", _cat("ski-alpin", "biathlon", "langlauf", "freestyle", "freeride")),
     "motorsport": ("Motorsport gesamt", _cat("motorsport")), "alle": ("Alles", lambda e: True),
 }
 STATIC = ["motorsport", "rennrad", "mtb", "triathlon", "klettern"]   # ohne automatische Quelle
@@ -88,7 +93,7 @@ def apply_tv(evs):
         info = f"{zeile} (Sendung: {t['titel']})"
         ts, te = _utc(t["start"]), _utc(t["end"])
         treffer = [e for e in evs if "start" in e and e["_cat"] == t["cat"]
-                   and (t["cat"] != "motorsport" or e["title"][:2].strip() == t["emo"][:2].strip())
+                   and (t["cat"] not in EMO_KAT or e["title"][:2].strip() == t["emo"][:2].strip())
                    and _utc(e["start"]) < te and _utc(e["end"]) > ts
                    and not (t.get("gender") and GEGEN[t["gender"]].search(e["title"]))]
         if treffer:
@@ -276,11 +281,12 @@ li span{{flex:1}} small{{display:block;color:#888}} .btn{{background:#0a84ff;col
 <h1>📺 Sportkalender (Free-TV & Gratis-Streams)</h1>
 <p>Wähle aus, was du sehen willst – jede Sportart ist ein eigener Kalender. «Abonnieren» öffnet direkt deine Kalender-App (iPhone/Mac).
 Abbestellen: auf dem iPhone unter Einstellungen → Kalender → Accounts → Abonnierte Kalender. Ein- und ausblenden in der Kalender-App unter «Kalender».</p>
-<p>Alle Zeiten erscheinen automatisch in deiner Ortszeit. Ski, Biathlon, Langlauf und NFL werden stündlich aus offiziellen Quellen aktualisiert.
+<p>Alle Zeiten erscheinen automatisch in deiner Ortszeit. Ski alpin, Freestyle, Biathlon, Langlauf, Freeride World Tour und NFL werden stündlich aus offiziellen Quellen aktualisiert.
+Bei der Freeride World Tour steht jeder Stopp zuerst als Block über das Wetterfenster im Kalender; sobald der Wettkampftag bestätigt ist, wird daraus ein Termin an diesem Tag.
 Zusätzlich wird stündlich das TV-Programm von SRF, ARD, ZDF, ORF, Eurosport 1, RTL, NITRO, ServusTV u.a. durchsucht: Termine mit 📺 sind dort als Live-Übertragung angekündigt (Sender und Zeiten stehen in der Notiz).
 Ein Nachrichtenwächter markiert gemeldete Absagen und Verschiebungen.</p>
 <ul>{items}</ul>{('<h3>Hinweise</h3><ul class=warn>' + w + '</ul>') if warn else ''}
-<p><small>Stand: {dt.datetime.now(dt.timezone.utc):%d.%m.%Y %H:%M} UTC · Quellen: FIS, IBU, ESPN-Spielplan, TV-Programm (epgshare01), Nachrichten, eigene Recherche · ohne Gewähr</small></p></html>"""
+<p><small>Stand: {dt.datetime.now(dt.timezone.utc):%d.%m.%Y %H:%M} UTC · Quellen: FIS, IBU, Freeride World Tour, ESPN-Spielplan, TV-Programm (epgshare01), Nachrichten, eigene Recherche · ohne Gewähr</small></p></html>"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)
 
 if __name__ == "__main__":

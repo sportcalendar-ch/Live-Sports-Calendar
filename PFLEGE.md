@@ -5,10 +5,16 @@ Der Kalender läuft vollständig auf GitHub, ohne bezahlte Dienste und ohne Clau
 ## Automatisch (stündlich, GitHub Actions)
 - `fetch_auto.py` holt offizielle Daten:
   - **Ski alpin & Langlauf:** offizieller iCal-Feed der FIS (Weltcup und WM, inkl. Absagen und Startzeiten).
+  - **Freestyle:** offizieller iCal-Feed der FIS (Weltcup und WM), ohne Qualifikationen. Starten Damen und Herren gleichzeitig,
+    gibt es einen gemeinsamen Termin. Aufgeteilt auf drei Kalender: Freeski (Big Air, Slopestyle, Halfpipe), Skicross,
+    Buckelpiste & Aerials – das Emoji im Titel (🤸 / 🏁 / 〽️ 🌀) bestimmt den Kalender.
   - **Biathlon:** Webseite der IBU (biathlonworld.com). Sie zeigt jeweils die aktuelle Weltcup-Station, darum werden die Zeiten Station für Station übernommen und gespeichert.
+  - **Freeride World Tour:** Webseite freerideworldtour.com (Eventliste und Eventseiten). Jeder Stopp steht zuerst als ganztägiger Block
+    über das Wetterfenster im Kalender. Sobald die FWT den Wettkampftag bestätigt («confirmed for …» / «will take place on …»),
+    wird daraus ein Termin an diesem Tag – mit Uhrzeit, wenn die FWT den Beginn der Übertragung nennt («Live coverage begins: …»).
 - Die offiziellen Daten landen in `data/auto/` und ersetzen die recherchierten Termine desselben Tages.
   - **NFL:** öffentlicher Spielplan (ESPN). Aufgenommen werden die Spiele, die RTL frei zeigt (Sunday/Monday Night, Playoffs, Super Bowl, International Games) sowie die beiden Sonntags-Topspiel-Slots von RTL.
-- Neue Saisons kommen dort von selbst dazu, sobald FIS, IBU bzw. NFL sie veröffentlichen.
+- Neue Saisons kommen dort von selbst dazu, sobald FIS, IBU, FWT bzw. NFL sie veröffentlichen.
 - Danach baut `build.py` die Kalender und GitHub Pages veröffentlicht sie unter
   `https://sportcalendar-ch.github.io/Live-Sports-Calendar/<gruppe>.ics`
   (eine Datei pro Sportart, siehe Abo-Seite https://sportcalendar-ch.github.io/Live-Sports-Calendar/).

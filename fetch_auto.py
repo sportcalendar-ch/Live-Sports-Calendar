@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Holt Ski alpin, Langlauf (FIS-Feed) und Biathlon (biathlonworld.com) ohne KI
-und schreibt data/auto/<sportart>.json. Bei Fehlern oder auffällig wenigen Rennen
-bleibt die letzte gute Datei stehen."""
-import json, re, os, sys, datetime as dt, urllib.request
+"""Holt Ski alpin, Langlauf, Freestyle (FIS-Feed), Biathlon (biathlonworld.com), die Freeride World Tour
+(freerideworldtour.com) und die NFL ohne KI und schreibt data/auto/<sportart>.json. Bei Fehlern oder
+auffällig wenigen Rennen bleibt die letzte gute Datei stehen."""
+import json, re, os, sys, html, datetime as dt, urllib.request
 from quellen import melde
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -149,6 +149,171 @@ def biathlon():
                             start=iso(st), end=iso(st + dt.timedelta(minutes=BIA_DUR.get(c.get("DisciplineId"), 75)))))
     return out
 
+# ---------------- Freestyle (FIS iCal) ----------------
+# FIS-Disziplin -> (Emoji = Unterkalender, Name im Kalender, Dauer in Minuten). Längere Namen stehen vorne.
+FS_DISC = [("freeski big air", "🤸", "Big Air", 120), ("freeski slopestyle", "🤸", "Slopestyle", 120),
+           ("freeski halfpipe", "🤸", "Halfpipe", 120), ("ski cross team", "🏁", "Skicross Team", 90),
+           ("ski cross", "🏁", "Skicross", 120), ("dual moguls team", "〽️", "Dual Moguls Team", 90),
+           ("dual moguls", "〽️", "Dual Moguls", 120), ("moguls", "〽️", "Buckelpiste", 120),
+           ("aerials team", "🌀", "Aerials Team", 90), ("aerials", "🌀", "Aerials", 120)]
+FS_ORT = {"Beijing": "Peking", "3 Zinnen Dolomites": "Innichen", "Copper": "Copper Mountain", "Arosa Lenzerheide": "Arosa",
+          "Val St. Come": "Val Saint-Côme", "Idre Fjall": "Idre Fjäll", "Are": "Åre"}
+
+def freestyle(season, cat):
+    """Weltcup und WM ohne Qualifikationen. Starten Damen und Herren gleichzeitig am selben Ort, gibt es einen Termin."""
+    url = f"https://www.fis-ski.com/DB/services/public/icalendar-feed-fis-events.html?seasoncode={season}&sectorcode=FS&categorycode={cat}"
+    roh = []
+    for e in parse_ics(get(url)):
+        summ, desc = e.get("SUMMARY", "").strip(), e.get("DESCRIPTION", "")
+        name = re.sub(r"^.*?World (?:Cup|Championships?)\s*", "", summ).lower()
+        if re.search(r"qualification|training", name): continue
+        d = next((x for x in FS_DISC if name.startswith(x[0])), None)
+        if not d: continue
+        ort = re.sub(r"\s*-\s*Freestyle.*$", "", summ)
+        m = re.fullmatch(r"(.*?)\s*\(([A-Z]{3})\)", ort)
+        if m: ort = f"{FS_ORT.get(m.group(1), m.group(1))} ({m.group(2)})"
+        g = re.search(r"Gender:\s*([A-Za-z &]+?)(?:\\|\n|Event:|$)", desc)
+        start = ics_time(e.get("DTSTART", ""))
+        tag = re.sub(r"[^0-9]", "", e.get("DTSTART", ""))[:8]
+        if not start and len(tag) != 8: continue
+        roh.append(dict(uid=e.get("UID", "").strip() or f"FS{tag}{d[2]}", emo=d[1], disc=d[2], dauer=d[3], ort=ort,
+                        gender=GEN.get(g.group(1).strip().lower() if g else "", ""), start=start, tag=tag,
+                        wm=cat == "WSC" or "World Championships" in summ, nacht="night event" in desc.lower(),
+                        abgesagt=bool(re.search(r"\bcancel", desc + summ, re.I))))
+    gruppen = {}
+    for r in roh: gruppen.setdefault((r["ort"], r["disc"], r["start"] or r["tag"], r["wm"]), []).append(r)
+    out = []
+    for (ort, disc, _, wm), rs in gruppen.items():
+        rs.sort(key=lambda r: r["uid"]); r0 = rs[0]
+        gs = {r["gender"] for r in rs}
+        gtxt = ("Damen & Herren" if {"Damen", "Herren"} <= gs else "(Mixed)" if gs == {"Mixed"}
+                else next(iter(gs)) if len(gs) == 1 else "")
+        note = ("Freestyle-WM" if wm else "Freestyle-Weltcup") + (", Night Event" if r0["nacht"] else "") + " (Quelle: FIS)."
+        ev = dict(id=f"fis-{r0['uid']}", cat="freestyle", tv="FS", loc=ort, note=note,
+                  status="abgesagt" if all(r["abgesagt"] for r in rs) else "geplant",
+                  title=f"{r0['emo']} {'WM: ' if wm else ''}{disc} {gtxt}".rstrip() + f" – {ort}")
+        if r0["start"]:
+            ev.update(start=iso(r0["start"]), end=iso(r0["start"] + dt.timedelta(minutes=r0["dauer"])))
+        else:
+            ev.update(date=f"{r0['tag'][:4]}-{r0['tag'][4:6]}-{r0['tag'][6:]}", note=note + " Startzeit noch offen.")
+        out.append(ev)
+    return out
+
+# ---------------- Freeride World Tour (freerideworldtour.com) ----------------
+FWT = "https://www.freerideworldtour.com"
+FWT_LAND = {"ES": "ESP", "FR": "FRA", "GE": "GEO", "AT": "AUT", "US": "USA", "CH": "SUI", "CA": "CAN", "AD": "AND",
+            "IT": "ITA", "DE": "GER", "NO": "NOR", "SE": "SWE", "JP": "JPN", "NZ": "NZL", "AR": "ARG", "CL": "CHI"}
+MONATE_EN = {m: i + 1 for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                             "september", "october", "november", "december"])}
+ZONEN = {"CET": 1, "CEST": 2, "GMT": 0, "UTC": 0, "WET": 0, "WEST": 1, "EET": 2, "EEST": 3, "GET": 4,
+         "EST": -5, "EDT": -4, "MST": -7, "MDT": -6, "PST": -8, "PDT": -7, "AKST": -9, "AKDT": -8}
+FWT_NOTE = "Freeride World Tour (Ski & Snowboard, Damen & Herren)."
+
+def sichtbar(seite):
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", seite, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+
+def _tag_en(monat, tag, jahr):
+    try: return dt.date(int(jahr), MONATE_EN[monat.lower()], int(tag))
+    except (KeyError, ValueError): return None
+
+def fwt_fenster(text):
+    """'The weather window runs from January 16–21, 2027' / 'March 27 – April 4, 2027' -> (erster, letzter Tag)"""
+    m = re.search(r"weather window[^.]{0,40}?\b([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:[–—-]|to|until)\s*"
+                  r"(?:([A-Za-z]+)\s+)?(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})", text, re.I)
+    if not m: return None
+    a, z = _tag_en(m.group(1), m.group(2), m.group(5)), _tag_en(m.group(3) or m.group(1), m.group(4), m.group(5))
+    return (a, z) if a and z and a <= z else None
+
+def fwt_bestaetigt(text):
+    """'officially confirmed for Thursday, January 15, 2026' / 'will take place on Saturday, March 28, 2026'"""
+    treffer = re.findall(r"(?:confirmed for|take place on|be held on|is set for|goes? ahead on)\s+(?:[A-Za-z]+day,?\s+)?"
+                         r"([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})", text, re.I)
+    return [d for d in (_tag_en(*t) for t in treffer) if d]
+
+def fwt_zeit(text):
+    """'Live coverage begins: 9.15 AM CET' -> (Stunde, Minute, UTC-Versatz) oder None"""
+    m = re.search(r"(?:live coverage|live broadcast|live ?stream|broadcast)\s+(?:begins|starts)\s*(?:at|:)?\s*"
+                  r"(\d{1,2})(?:[:.](\d{2}))?\s*([AaPp]\.?[Mm]\.?)?\s*\(?([A-Z]{3,4})\)?", text, re.I)
+    if not m or m.group(4).upper() not in ZONEN: return None
+    h, mi = int(m.group(1)), int(m.group(2) or 0)
+    ampm = (m.group(3) or "").lower().replace(".", "")
+    if ampm == "pm" and h < 12: h += 12
+    if ampm == "am" and h == 12: h = 0
+    return (h, mi, ZONEN[m.group(4).upper()]) if h < 24 and mi < 60 else None
+
+def _kopf(pp):
+    """HTML-Text und Link des Kopfbereichs einer FWT-Seite (dort stehen Wetterfenster und Bestätigung)."""
+    for b in (pp.get("node") or {}).get("blocksJSON") or []:
+        if b.get("name") == "supt/header-text-media":
+            a = b.get("attributes") or {}
+            return a.get("text") or "", (a.get("button") or {}).get("href") or ""
+    return "", ""
+
+def fwt():
+    """Jeder Stopp steht als ganztägiger Block über dem Wetterfenster im Kalender. Sobald die FWT den Wettkampftag
+    bestätigt, wird daraus ein Termin an diesem Tag (mit Uhrzeit, wenn sie den Beginn der Übertragung nennt)."""
+    liste = next_data(get(FWT + "/events/"))["node"]["initialData"]["events"]["events"]
+    live_html, live_link, news = "", "", None
+    try: live_html, live_link = _kopf(next_data(get(FWT + "/live/")))
+    except Exception as ex: log.append(f"FWT: Live-Seite nicht lesbar ({type(ex).__name__})")
+    heute, out = NOW.date(), []
+    for ev in (liste.get("current") or []) + (liste.get("completed") or []):
+        try: a0, z0 = (dt.datetime.fromisoformat(ev[k]).date() for k in ("start", "end"))
+        except Exception: continue
+        if z0 < heute - dt.timedelta(days=12): continue
+        link = ev.get("link") or ""
+        name = re.sub(r"^yeti\s+", "", re.sub(r"^\d{4}\s+|\s+by\s+.*$", "", ev.get("title", ""), flags=re.I), flags=re.I)
+        name = re.sub(r"\bpro\b", "Pro", name).strip()
+        land = FWT_LAND.get(ev.get("country") or "", ev.get("country") or "")
+        loc = re.sub(r"\s*\bPro\b|\bXtreme\s+", "", name).strip() + (f" ({land})" if land else "")
+        status, kopf, fenster = ev.get("status") or "", "", None
+        try:
+            seite = get(FWT + link)
+            pp = next_data(seite)
+            node = pp.get("node") or {}
+            status = node.get("status") or status
+            if node.get("start") and node.get("end"):
+                a0, z0 = (dt.datetime.fromisoformat(node[k]).date() for k in ("start", "end"))
+            kopf = sichtbar(_kopf(pp)[0])
+            fenster = fwt_fenster(kopf) or fwt_fenster(sichtbar(seite))
+        except Exception as ex:
+            log.append(f"FWT {name}: Seite nicht lesbar ({type(ex).__name__}) – nur Grunddaten")
+        a, z = fenster or (a0, z0)
+        if max(z, z0) < heute - dt.timedelta(days=2): continue
+        texte = [kopf]
+        if link and link.rstrip("/") in live_html:          # Live-Seite kündigt diesen Stopp an
+            texte.append(sichtbar(live_html))
+            if news is None and live_link.startswith("/news"):
+                try: news = sichtbar(get(FWT + live_link))
+                except Exception: news = ""
+            texte.append(news or "")
+        tage = [d for t in texte for d in fwt_bestaetigt(t) if a - dt.timedelta(days=1) <= d <= z + dt.timedelta(days=3)]
+        if not tage and a0 == z0 and a <= a0 <= z and (fenster is None or a < z):
+            tage = [a0]                                      # FWT hat Start und Ende auf den Wettkampftag gesetzt
+        zeit = next((x for x in map(fwt_zeit, texte) if x), None)
+        abgesagt = "cancel" in status.lower() or bool(re.search(
+            r"\b(?:has been|is)\s+(?:officially\s+)?(?:cancell?ed|called off)\b|\bwill not take place\b", kopf, re.I))
+        basis = dict(id=f"fwt-{ev.get('id') or link.strip('/').split('/')[-1]}", cat="freeride", tv="FWT", loc=loc,
+                     status="abgesagt" if abgesagt else "geplant", title=f"🏔️ FWT: {name}" + (f" ({land})" if land else ""))
+        if tage and zeit:
+            h, mi, off = zeit
+            st = dt.datetime(tage[0].year, tage[0].month, tage[0].day, h, mi,
+                             tzinfo=dt.timezone(dt.timedelta(hours=off))).astimezone(dt.timezone.utc)
+            out.append(dict(basis, start=iso(st), end=iso(st + dt.timedelta(minutes=270)),
+                            note=f"{FWT_NOTE} Wettkampftag bestätigt. Beginn = Start der Live-Übertragung laut FWT, "
+                                 "Ende geschätzt (Quelle: freerideworldtour.com)."))
+        elif tage:
+            out.append(dict(basis, date=tage[0].isoformat(),
+                            note=f"{FWT_NOTE} Wettkampftag bestätigt, Beginn der Übertragung noch offen – meist am Vormittag "
+                                 "Ortszeit (Quelle: freerideworldtour.com)."))
+        else:
+            out.append(dict(basis, title=basis["title"] + " · Wetterfenster", date=a.isoformat(), date_end=z.isoformat(),
+                            note=f"{FWT_NOTE} Wetterfenster {a.day}.{a.month}.–{z.day}.{z.month}.{z.year}: Der Wettkampftag "
+                                 "wird kurzfristig festgelegt (meist 1–3 Tage vorher) und erscheint dann hier als eigener "
+                                 "Termin (Quelle: freerideworldtour.com)."))
+    return out
+
 
 # ---------------- NFL (ESPN-Spielplan, frei zugänglich) ----------------
 NFL_TV = ("Frei: RTL zeigt jeden Sonntag ein Topspiel um ca. 19 Uhr und eines um ca. 22:25 Uhr, dazu meist Sunday Night und "
@@ -226,7 +391,8 @@ def save(name, evs, minimum, merge=False):
     # vergangene Rennen > 2 Tage entfernen
     cut = iso(NOW - dt.timedelta(days=2))
     marks = [e for e in evs if e.get("cancel")]
-    evs = sorted([e for e in evs if not e.get("cancel") and (e.get("end") or e.get("date", "")) >= cut[:10]], key=lambda e: e.get("start") or e["date"])
+    evs = sorted([e for e in evs if not e.get("cancel") and (e.get("end") or e.get("date_end") or e.get("date", "")) >= cut[:10]],
+                 key=lambda e: e.get("start") or e["date"])
     seen, uniq = set(), []
     for e in evs:
         if e["id"] in seen: continue
@@ -244,12 +410,15 @@ def main():
     for name, fn, minimum in [
         ("ski-alpin", lambda: [x for s in season_codes() for c in ("WC", "WSC") for x in safe(lambda: fis("AL", s, c))], 5),
         ("langlauf", lambda: [x for s in season_codes() for c in ("WC", "WSC") for x in safe(lambda: fis("CC", s, c))], 5),
+        ("freestyle", lambda: [x for s in season_codes() for c in ("WC", "WSC") for x in safe(lambda: freestyle(s, c))], 5),
         ("biathlon", biathlon, 1),
+        ("freeride", fwt, 1),
         ("nfl", nfl, 1),
     ]:
         try:
             roh = fn()
-            melde({"ski-alpin": "fis-ski", "langlauf": "fis-ll", "biathlon": "ibu", "nfl": "espn-nfl"}[name], len(roh) >= minimum, len(roh))
+            melde({"ski-alpin": "fis-ski", "langlauf": "fis-ll", "freestyle": "fis-fs", "biathlon": "ibu", "freeride": "fwt",
+                   "nfl": "espn-nfl"}[name], len(roh) >= minimum, len(roh))
             save(name, roh, minimum, merge=(name == "biathlon"))
         except Exception as ex:
             log.append(f"{name}: FEHLER {type(ex).__name__}: {ex} – alte Daten bleiben")
