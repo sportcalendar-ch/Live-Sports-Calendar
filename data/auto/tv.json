@@ -1,47 +1,5 @@
 [
 {
-"id": "tv-4a80c38a8b",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Abfahrt Männer",
-"start": "2026-12-04T17:45Z",
-"end": "2026-12-04T19:40Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-04T17:45Z",
-"end": "2026-12-04T19:35Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-04T17:55Z",
-"end": "2026-12-04T19:40Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-04T18:00Z",
-"end": "2026-12-04T19:30Z"
-}
-]
-},
-{
-"id": "tv-efa4c49b50",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Abfahrt Männer",
-"start": "2026-12-04T17:55Z",
-"end": "2026-12-04T19:40Z",
-"kanaele": [
-{
-"sender": "ORF 1",
-"start": "2026-12-04T17:55Z",
-"end": "2026-12-04T19:40Z"
-}
-]
-},
-{
 "id": "tv-4d2cba76b5",
 "cat": "langlauf",
 "emo": "🎿",
@@ -320,16 +278,6 @@
 "sender": "SRF zwei",
 "start": "2026-12-06T19:45Z",
 "end": "2026-12-06T21:15Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-06T19:55Z",
-"end": "2026-12-06T21:00Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-06T20:00Z",
-"end": "2026-12-06T21:00Z"
 }
 ]
 },
