@@ -1,36 +1,5 @@
 [
 {
-"id": "tv-5bf4e2bbef",
-"cat": "biathlon",
-"emo": "🎯",
-"gender": "Herren",
-"titel": "IBU Biathlon Weltcup: Hochfilzen: Sprint Männer",
-"start": "2026-12-04T13:10Z",
-"end": "2026-12-04T14:40Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-04T13:10Z",
-"end": "2026-12-04T14:40Z"
-},
-{
-"sender": "ZDF",
-"start": "2026-12-04T13:10Z",
-"end": "2026-12-04T14:40Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-04T14:10Z",
-"end": "2026-12-04T14:32Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-04T13:10Z",
-"end": "2026-12-04T14:35Z"
-}
-]
-},
-{
 "id": "tv-4a80c38a8b",
 "cat": "ski-alpin",
 "emo": "⛷️",
