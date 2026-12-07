@@ -1,36 +1,5 @@
 [
 {
-"id": "tv-71a6f3b2d9",
-"cat": "biathlon",
-"emo": "🎯",
-"gender": "Herren",
-"titel": "ZDFsportstudio live: Biathlon-Weltcup",
-"start": "2026-12-05T13:20Z",
-"end": "2026-12-05T14:15Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-05T13:25Z",
-"end": "2026-12-05T14:15Z"
-},
-{
-"sender": "ZDF",
-"start": "2026-12-05T13:20Z",
-"end": "2026-12-05T14:15Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-05T13:25Z",
-"end": "2026-12-05T13:50Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-05T13:30Z",
-"end": "2026-12-05T14:15Z"
-}
-]
-},
-{
 "id": "tv-c72440c177",
 "cat": "ski-alpin",
 "emo": "⛷️",
