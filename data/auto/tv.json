@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-4d2cba76b5",
-"cat": "langlauf",
-"emo": "🎿",
-"gender": null,
-"titel": "FIS Skilanglauf Weltcup: Trondheim: Freistil-Sprint: Qualifikation: Frauen / Männer",
-"start": "2026-12-05T09:10Z",
-"end": "2026-12-05T10:15Z",
-"kanaele": [
-{
-"sender": "Eurosport 1",
-"start": "2026-12-05T09:10Z",
-"end": "2026-12-05T10:15Z"
-}
-]
-},
-{
 "id": "tv-fa10b4c60e",
 "cat": "biathlon",
 "emo": "🎯",
