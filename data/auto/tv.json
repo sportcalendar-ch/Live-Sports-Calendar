@@ -1,52 +1,5 @@
 [
 {
-"id": "tv-fa10b4c60e",
-"cat": "biathlon",
-"emo": "🎯",
-"gender": "Damen",
-"titel": "IBU Biathlon Weltcup: Hochfilzen: Verfolgung Frauen",
-"start": "2026-12-05T11:05Z",
-"end": "2026-12-05T12:00Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-05T11:05Z",
-"end": "2026-12-05T12:00Z"
-},
-{
-"sender": "ZDF",
-"start": "2026-12-05T11:05Z",
-"end": "2026-12-05T12:00Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-05T11:15Z",
-"end": "2026-12-05T12:00Z"
-}
-]
-},
-{
-"id": "tv-72ab11c25a",
-"cat": "langlauf",
-"emo": "🎿",
-"gender": null,
-"titel": "FIS Skilanglauf Weltcup: Trondheim: Sprint Frauen/Männer",
-"start": "2026-12-05T12:00Z",
-"end": "2026-12-05T13:30Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-05T12:00Z",
-"end": "2026-12-05T13:25Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-05T12:00Z",
-"end": "2026-12-05T13:30Z"
-}
-]
-},
-{
 "id": "tv-71a6f3b2d9",
 "cat": "biathlon",
 "emo": "🎯",
