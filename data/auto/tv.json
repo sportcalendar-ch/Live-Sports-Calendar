@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-c72440c177",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Super-G Männer",
-"start": "2026-12-05T17:15Z",
-"end": "2026-12-05T19:00Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-05T17:25Z",
-"end": "2026-12-05T19:00Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-05T17:25Z",
-"end": "2026-12-05T18:50Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-05T17:15Z",
-"end": "2026-12-05T19:00Z"
-}
-]
-},
-{
 "id": "tv-c16eaa311d",
 "cat": "langlauf",
 "emo": "🎿",
