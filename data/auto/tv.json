@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-de6eb70b2e",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Riesenslalom Männer, 1. Lauf",
-"start": "2026-12-06T16:45Z",
-"end": "2026-12-06T18:30Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-06T16:45Z",
-"end": "2026-12-06T18:20Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-06T16:55Z",
-"end": "2026-12-06T18:15Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-06T16:45Z",
-"end": "2026-12-06T18:30Z"
-}
-]
-},
-{
 "id": "tv-5d138a4e53",
 "cat": "nfl",
 "emo": "🏈",
