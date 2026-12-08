@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-c16eaa311d",
-"cat": "langlauf",
-"emo": "🎿",
-"gender": "Herren",
-"titel": "FIS Skilanglauf Weltcup: Trondheim: 20km Männer Skiathlon",
-"start": "2026-12-06T09:20Z",
-"end": "2026-12-06T10:30Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-06T09:20Z",
-"end": "2026-12-06T10:25Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-06T09:25Z",
-"end": "2026-12-06T10:25Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-06T09:20Z",
-"end": "2026-12-06T10:30Z"
-}
-]
-},
-{
 "id": "tv-09509b448f",
 "cat": "biathlon",
 "emo": "🎯",
