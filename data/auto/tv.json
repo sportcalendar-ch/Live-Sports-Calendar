@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-5d138a4e53",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: New York Giants - San Francisco 49ers",
-"start": "2026-12-06T18:00Z",
-"end": "2026-12-06T21:25Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-06T18:00Z",
-"end": "2026-12-06T21:25Z"
-}
-]
-},
-{
 "id": "tv-28cd077a94",
 "cat": "nfl",
 "emo": "🏈",
