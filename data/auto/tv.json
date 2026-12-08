@@ -208,5 +208,68 @@
 "end": "2026-12-08T04:25Z"
 }
 ]
+},
+{
+"id": "tv-aec101e29d",
+"cat": "freestyle",
+"emo": "🏁",
+"gender": null,
+"titel": "FIS Ski Freestyle Weltcup: Val Thorens: Skicross",
+"start": "2026-12-10T11:25Z",
+"end": "2026-12-10T13:05Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-10T11:25Z",
+"end": "2026-12-10T13:05Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-10T12:00Z",
+"end": "2026-12-10T13:00Z"
+}
+]
+},
+{
+"id": "tv-7c79c187f3",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Damen",
+"titel": "IBU Biathlon Weltcup: Le Grand-Bornand: Sprint: Frauen",
+"start": "2026-12-10T13:00Z",
+"end": "2026-12-10T14:40Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-10T13:05Z",
+"end": "2026-12-10T14:30Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-10T13:10Z",
+"end": "2026-12-10T14:40Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-10T13:00Z",
+"end": "2026-12-10T14:35Z"
+}
+]
+},
+{
+"id": "tv-6a1341c5ff",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: New England Patriots - Minnesota Vikings",
+"start": "2026-12-11T01:10Z",
+"end": "2026-12-11T04:20Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-11T01:10Z",
+"end": "2026-12-11T04:20Z"
+}
+]
 }
 ]
