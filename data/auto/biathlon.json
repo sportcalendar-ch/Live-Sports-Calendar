@@ -1,6 +1,4 @@
 [
-{"id":"BT2627SWRLCP02SWRL","cat":"biathlon","tv":"BIA","status":"geplant","loc":"Hochfilzen (AUT)","title":"🎯 Staffel Damen – Hochfilzen (AUT)","note":"Biathlon-Weltcup, 6 km (Quelle: IBU).","start":"2026-12-06T10:30Z","end":"2026-12-06T11:50Z"},
-{"id":"BT2627SWRLCP02SMRL","cat":"biathlon","tv":"BIA","status":"geplant","loc":"Hochfilzen (AUT)","title":"🎯 Staffel Herren – Hochfilzen (AUT)","note":"Biathlon-Weltcup, 7,5 km (Quelle: IBU).","start":"2026-12-06T13:15Z","end":"2026-12-06T14:35Z"},
 {"id":"BT2627SWRLCP03SWSP","cat":"biathlon","tv":"BIA","status":"geplant","loc":"Le Grand-Bornand (FRA)","title":"🎯 Sprint Damen – Le Grand-Bornand (FRA)","note":"Biathlon-Weltcup, 7,5 km (Quelle: IBU).","start":"2026-12-10T13:15Z","end":"2026-12-10T15:00Z"},
 {"id":"BT2627SWRLCP03SMSP","cat":"biathlon","tv":"BIA","status":"geplant","loc":"Le Grand-Bornand (FRA)","title":"🎯 Sprint Herren – Le Grand-Bornand (FRA)","note":"Biathlon-Weltcup, 10 km (Quelle: IBU).","start":"2026-12-11T13:15Z","end":"2026-12-11T15:00Z"},
 {"id":"BT2627SWRLCP03SWPU","cat":"biathlon","tv":"BIA","status":"geplant","loc":"Le Grand-Bornand (FRA)","title":"🎯 Verfolgung Damen – Le Grand-Bornand (FRA)","note":"Biathlon-Weltcup, 10 km (Quelle: IBU).","start":"2026-12-12T11:15Z","end":"2026-12-12T12:05Z"},

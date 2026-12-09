@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-28cd077a94",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: New England Patriots - Buffalo Bills",
-"start": "2026-12-06T21:25Z",
-"end": "2026-12-07T01:00Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-06T21:25Z",
-"end": "2026-12-07T01:00Z"
-}
-]
-},
-{
 "id": "tv-bc24261215",
 "cat": "nfl",
 "emo": "🏈",
@@ -107,6 +91,116 @@
 "sender": "RTL",
 "start": "2026-12-11T01:10Z",
 "end": "2026-12-11T04:20Z"
+}
+]
+},
+{
+"id": "tv-5ae2a9be86",
+"cat": "freestyle",
+"emo": "🤸",
+"gender": null,
+"titel": "FIS Ski Freestyle Weltcup: Val Thorens - Frauen/Männer",
+"start": "2026-12-11T10:25Z",
+"end": "2026-12-11T12:05Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-11T10:25Z",
+"end": "2026-12-11T12:05Z"
+}
+]
+},
+{
+"id": "tv-33955f448f",
+"cat": "freestyle",
+"emo": "🏁",
+"gender": null,
+"titel": "FIS Ski Freestyle Weltcup: Val Thorens: Skicross",
+"start": "2026-12-11T11:05Z",
+"end": "2026-12-11T12:05Z",
+"kanaele": [
+{
+"sender": "ORF 1",
+"start": "2026-12-11T11:05Z",
+"end": "2026-12-11T12:05Z"
+}
+]
+},
+{
+"id": "tv-1af89a5e81",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "IBU Biathlon Weltcup: Le Grand-Bornand: Sprint: Männer",
+"start": "2026-12-11T13:00Z",
+"end": "2026-12-11T14:30Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-11T13:10Z",
+"end": "2026-12-11T14:25Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-11T13:10Z",
+"end": "2026-12-11T14:30Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-11T13:00Z",
+"end": "2026-12-11T14:30Z"
+}
+]
+},
+{
+"id": "tv-08f2719b40",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": null,
+"titel": "FIS Skilanglauf Weltcup: Davos: Team Sprint Freestyle Frauen/Männer",
+"start": "2026-12-11T16:50Z",
+"end": "2026-12-11T18:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-11T16:50Z",
+"end": "2026-12-11T17:50Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-11T17:05Z",
+"end": "2026-12-11T17:40Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-11T16:55Z",
+"end": "2026-12-11T18:00Z"
+}
+]
+},
+{
+"id": "tv-e0443ca1c1",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Abfahrt Frauen",
+"start": "2026-12-11T17:50Z",
+"end": "2026-12-11T19:35Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-11T17:50Z",
+"end": "2026-12-11T19:30Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-11T17:55Z",
+"end": "2026-12-11T19:35Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-11T18:00Z",
+"end": "2026-12-11T19:30Z"
 }
 ]
 }
