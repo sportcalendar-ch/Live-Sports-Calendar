@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-bc24261215",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: Pittsburgh Steelers - Houston Texans",
-"start": "2026-12-07T01:00Z",
-"end": "2026-12-07T04:15Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-07T01:00Z",
-"end": "2026-12-07T04:15Z"
-}
-]
-},
-{
 "id": "tv-58b4acb74b",
 "cat": "nfl",
 "emo": "🏈",
