@@ -79,7 +79,7 @@
 {
 "sender": "ORF 1",
 "start": "2026-12-11T11:05Z",
-"end": "2026-12-11T12:05Z"
+"end": "2026-12-11T12:02Z"
 }
 ]
 },
@@ -126,7 +126,7 @@
 {
 "sender": "ORF 1",
 "start": "2026-12-11T17:05Z",
-"end": "2026-12-11T17:40Z"
+"end": "2026-12-11T17:38Z"
 },
 {
 "sender": "Eurosport 1",
@@ -272,7 +272,7 @@
 {
 "sender": "ORF 1",
 "start": "2026-12-12T13:40Z",
-"end": "2026-12-12T14:30Z"
+"end": "2026-12-12T14:25Z"
 },
 {
 "sender": "Eurosport 1",
@@ -325,6 +325,264 @@
 "sender": "Eurosport 1",
 "start": "2026-12-12T17:45Z",
 "end": "2026-12-12T19:30Z"
+}
+]
+},
+{
+"id": "tv-43722aae46",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Val d'Isère: Slalom Männer, 1. Lauf",
+"start": "2026-12-13T08:40Z",
+"end": "2026-12-13T10:30Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-13T08:40Z",
+"end": "2026-12-13T10:00Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-13T08:55Z",
+"end": "2026-12-13T10:00Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-13T08:55Z",
+"end": "2026-12-13T10:30Z"
+}
+]
+},
+{
+"id": "tv-546f028d71",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": "Herren",
+"titel": "FIS Skilanglauf Weltcup: Davos: 5km Freestyle Männer",
+"start": "2026-12-13T10:00Z",
+"end": "2026-12-13T11:05Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-13T10:00Z",
+"end": "2026-12-13T11:05Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-13T10:00Z",
+"end": "2026-12-13T11:05Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-13T10:30Z",
+"end": "2026-12-13T11:00Z"
+}
+]
+},
+{
+"id": "tv-0a59d1434a",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Damen",
+"titel": "IBU Biathlon Weltcup: Le Grand-Bornand: Massenstart: Frauen",
+"start": "2026-12-13T11:00Z",
+"end": "2026-12-13T12:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-13T11:05Z",
+"end": "2026-12-13T11:55Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-13T11:00Z",
+"end": "2026-12-13T12:00Z"
+}
+]
+},
+{
+"id": "tv-b907660ca8",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": null,
+"titel": "FIS NOK Weltcup: Val di Fiemme: Langlauf Mixed Team (2 x 2.5km + 2 x 5km)",
+"start": "2026-12-13T11:25Z",
+"end": "2026-12-13T11:50Z",
+"kanaele": [
+{
+"sender": "ORF 1",
+"start": "2026-12-13T11:25Z",
+"end": "2026-12-13T11:50Z"
+}
+]
+},
+{
+"id": "tv-84995ff6dd",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Val d'Isère: Slalom Männer, 2. Lauf",
+"start": "2026-12-13T11:55Z",
+"end": "2026-12-13T13:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-13T11:55Z",
+"end": "2026-12-13T13:00Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-13T11:55Z",
+"end": "2026-12-13T13:00Z"
+}
+]
+},
+{
+"id": "tv-f979e9339e",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Super-G Frauen",
+"start": "2026-12-13T12:00Z",
+"end": "2026-12-13T13:25Z",
+"kanaele": [
+{
+"sender": "Eurosport 1",
+"start": "2026-12-13T12:00Z",
+"end": "2026-12-13T13:25Z"
+}
+]
+},
+{
+"id": "tv-1fad1379d7",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": "Damen",
+"titel": "FIS Skilanglauf Weltcup: Davos: 5km Freestyle Frauen",
+"start": "2026-12-13T13:00Z",
+"end": "2026-12-13T14:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-13T13:00Z",
+"end": "2026-12-13T14:00Z"
+}
+]
+},
+{
+"id": "tv-445368c452",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "IBU Biathlon Weltcup: Le Grand-Bornand: Massenstart: Männer",
+"start": "2026-12-13T13:25Z",
+"end": "2026-12-13T14:30Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-13T14:00Z",
+"end": "2026-12-13T14:30Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-13T13:40Z",
+"end": "2026-12-13T14:20Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-13T13:25Z",
+"end": "2026-12-13T14:30Z"
+}
+]
+},
+{
+"id": "tv-8d6c9b461a",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL LIVE - Guten Abend Football",
+"start": "2026-12-13T17:15Z",
+"end": "2026-12-13T17:50Z",
+"kanaele": [
+{
+"sender": "NITRO",
+"start": "2026-12-13T17:15Z",
+"end": "2026-12-13T17:50Z"
+}
+]
+},
+{
+"id": "tv-6d33add541",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Super-G Frauen",
+"start": "2026-12-13T17:45Z",
+"end": "2026-12-13T20:05Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-13T17:50Z",
+"end": "2026-12-13T19:35Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-13T17:55Z",
+"end": "2026-12-13T19:45Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-13T17:45Z",
+"end": "2026-12-13T20:00Z"
+}
+]
+},
+{
+"id": "tv-acf0568044",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: Cincinnati Bengals - Kansas City Chiefs",
+"start": "2026-12-13T18:00Z",
+"end": "2026-12-13T21:25Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-13T18:00Z",
+"end": "2026-12-13T21:25Z"
+}
+]
+},
+{
+"id": "tv-2907b062b9",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: San Francisco 49ers - Los Angeles Rams",
+"start": "2026-12-13T21:25Z",
+"end": "2026-12-14T01:00Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-13T21:25Z",
+"end": "2026-12-14T01:00Z"
+}
+]
+},
+{
+"id": "tv-40a3fe69f9",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: Green Bay Packers - Buffalo Bills",
+"start": "2026-12-14T01:00Z",
+"end": "2026-12-14T04:20Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-14T01:00Z",
+"end": "2026-12-14T04:20Z"
 }
 ]
 }
