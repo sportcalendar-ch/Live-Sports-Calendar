@@ -43,7 +43,7 @@
 "gender": "Damen",
 "titel": "IBU Biathlon Weltcup: Le Grand-Bornand: Sprint: Frauen",
 "start": "2026-12-10T13:00Z",
-"end": "2026-12-10T14:40Z",
+"end": "2026-12-10T14:38Z",
 "kanaele": [
 {
 "sender": "SRF zwei",
@@ -53,7 +53,7 @@
 {
 "sender": "ORF 1",
 "start": "2026-12-10T13:10Z",
-"end": "2026-12-10T14:40Z"
+"end": "2026-12-10T14:38Z"
 },
 {
 "sender": "Eurosport 1",
@@ -79,11 +79,11 @@
 ]
 },
 {
-"id": "tv-5ae2a9be86",
+"id": "tv-1788fc83b2",
 "cat": "freestyle",
-"emo": "🤸",
+"emo": "🏁",
 "gender": null,
-"titel": "FIS Ski Freestyle Weltcup: Val Thorens - Frauen/Männer",
+"titel": "FIS Ski Freestyle Weltcup: Val Thorens: Skicross",
 "start": "2026-12-11T10:25Z",
 "end": "2026-12-11T12:05Z",
 "kanaele": [
@@ -91,18 +91,7 @@
 "sender": "SRF zwei",
 "start": "2026-12-11T10:25Z",
 "end": "2026-12-11T12:05Z"
-}
-]
 },
-{
-"id": "tv-33955f448f",
-"cat": "freestyle",
-"emo": "🏁",
-"gender": null,
-"titel": "FIS Ski Freestyle Weltcup: Val Thorens: Skicross",
-"start": "2026-12-11T11:05Z",
-"end": "2026-12-11T12:05Z",
-"kanaele": [
 {
 "sender": "ORF 1",
 "start": "2026-12-11T11:05Z",
@@ -185,6 +174,173 @@
 "sender": "Eurosport 1",
 "start": "2026-12-11T18:00Z",
 "end": "2026-12-11T19:30Z"
+}
+]
+},
+{
+"id": "tv-2a76ba1121",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Val d'Isère: Riesenslalom Männer, 1. Lauf",
+"start": "2026-12-12T08:40Z",
+"end": "2026-12-12T10:30Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-12T08:40Z",
+"end": "2026-12-12T10:15Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-12T08:55Z",
+"end": "2026-12-12T10:15Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-12T08:45Z",
+"end": "2026-12-12T10:30Z"
+}
+]
+},
+{
+"id": "tv-671242e91a",
+"cat": "freestyle",
+"emo": "〽️",
+"gender": null,
+"titel": "FIS Ski Freestyle Weltcup: Ruka: Moguls Frauen/Männer",
+"start": "2026-12-12T10:15Z",
+"end": "2026-12-12T11:10Z",
+"kanaele": [
+{
+"sender": "ORF 1",
+"start": "2026-12-12T10:15Z",
+"end": "2026-12-12T11:10Z"
+}
+]
+},
+{
+"id": "tv-7a71464704",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Damen",
+"titel": "IBU Biathlon Weltcup: Le Grand-Bornand: Verfolgung: Frauen",
+"start": "2026-12-12T11:00Z",
+"end": "2026-12-12T12:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-12T11:10Z",
+"end": "2026-12-12T11:55Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-12T11:10Z",
+"end": "2026-12-12T11:50Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-12T11:00Z",
+"end": "2026-12-12T12:00Z"
+}
+]
+},
+{
+"id": "tv-6a79646e7f",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Val d'Isère: Riesenslalom Männer, 2. Lauf",
+"start": "2026-12-12T11:55Z",
+"end": "2026-12-12T13:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-12T11:55Z",
+"end": "2026-12-12T13:00Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-12T11:55Z",
+"end": "2026-12-12T13:00Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-12T12:00Z",
+"end": "2026-12-12T13:00Z"
+}
+]
+},
+{
+"id": "tv-55fcfaa9ab",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "IBU Biathlon Weltcup: Le Grand-Bornand: Verfolgung: Männer",
+"start": "2026-12-12T13:30Z",
+"end": "2026-12-12T14:30Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-12T13:40Z",
+"end": "2026-12-12T14:30Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-12T13:40Z",
+"end": "2026-12-12T14:30Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-12T13:30Z",
+"end": "2026-12-12T14:30Z"
+}
+]
+},
+{
+"id": "tv-4c1d7cd430",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": null,
+"titel": "FIS Skilanglauf Weltcup: Davos: Sprint Freestyle Frauen/Männer",
+"start": "2026-12-12T16:20Z",
+"end": "2026-12-12T17:45Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-12T16:20Z",
+"end": "2026-12-12T17:45Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-12T16:25Z",
+"end": "2026-12-12T17:45Z"
+}
+]
+},
+{
+"id": "tv-0d0c0b70c9",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Abfahrt Frauen",
+"start": "2026-12-12T17:45Z",
+"end": "2026-12-12T19:45Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-12T17:45Z",
+"end": "2026-12-12T19:30Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-12T17:55Z",
+"end": "2026-12-12T19:45Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-12T17:45Z",
+"end": "2026-12-12T19:30Z"
 }
 ]
 }
