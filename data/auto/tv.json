@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-58b4acb74b",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: Seattle Seahawks - Dallas Cowboys",
-"start": "2026-12-08T01:10Z",
-"end": "2026-12-08T04:25Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-08T01:10Z",
-"end": "2026-12-08T04:25Z"
-}
-]
-},
-{
 "id": "tv-aec101e29d",
 "cat": "freestyle",
 "emo": "🏁",
