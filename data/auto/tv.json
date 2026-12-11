@@ -136,6 +136,22 @@
 ]
 },
 {
+"id": "tv-a56e654f3e",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": null,
+"titel": "FIS Skilanglauf Weltcup: Davos: Freistil-Teamsprint: Finals: Frauen / Männer",
+"start": "2026-12-11T16:55Z",
+"end": "2026-12-11T18:00Z",
+"kanaele": [
+{
+"sender": "Eurosport 1",
+"start": "2026-12-11T16:55Z",
+"end": "2026-12-11T18:00Z"
+}
+]
+},
+{
 "id": "tv-e0443ca1c1",
 "cat": "ski-alpin",
 "emo": "⛷️",
