@@ -314,6 +314,22 @@
 ]
 },
 {
+"id": "tv-b141373c4d",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Abfahrt Frauen",
+"start": "2026-12-12T17:55Z",
+"end": "2026-12-12T19:45Z",
+"kanaele": [
+{
+"sender": "ORF 1",
+"start": "2026-12-12T17:55Z",
+"end": "2026-12-12T19:45Z"
+}
+]
+},
+{
 "id": "tv-43722aae46",
 "cat": "ski-alpin",
 "emo": "⛷️",
