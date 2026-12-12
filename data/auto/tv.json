@@ -272,6 +272,22 @@
 ]
 },
 {
+"id": "tv-90561f2b4e",
+"cat": "freestyle",
+"emo": "🏁",
+"gender": null,
+"titel": "FIS Ski Freestyle Weltcup: Val Thorens: Skicross",
+"start": "2026-12-12T13:00Z",
+"end": "2026-12-12T13:45Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-12T13:00Z",
+"end": "2026-12-12T13:45Z"
+}
+]
+},
+{
 "id": "tv-55fcfaa9ab",
 "cat": "biathlon",
 "emo": "🎯",
@@ -282,7 +298,7 @@
 "kanaele": [
 {
 "sender": "SRF zwei",
-"start": "2026-12-12T13:40Z",
+"start": "2026-12-12T13:45Z",
 "end": "2026-12-12T14:30Z"
 },
 {
@@ -377,7 +393,7 @@
 "gender": "Herren",
 "titel": "FIS Skilanglauf Weltcup: Davos: 5km Freestyle Männer",
 "start": "2026-12-13T10:00Z",
-"end": "2026-12-13T11:05Z",
+"end": "2026-12-13T11:10Z",
 "kanaele": [
 {
 "sender": "SRF zwei",
@@ -392,17 +408,17 @@
 {
 "sender": "Eurosport 1",
 "start": "2026-12-13T10:30Z",
-"end": "2026-12-13T11:00Z"
+"end": "2026-12-13T11:10Z"
 }
 ]
 },
 {
-"id": "tv-0a59d1434a",
+"id": "tv-5a8cc16773",
 "cat": "biathlon",
 "emo": "🎯",
 "gender": "Damen",
-"titel": "IBU Biathlon Weltcup: Le Grand-Bornand: Massenstart: Frauen",
-"start": "2026-12-13T11:00Z",
+"titel": "IBU Biathlon Weltcup: Annecy: 12.5km Massenstart Frauen",
+"start": "2026-12-13T11:05Z",
 "end": "2026-12-13T12:00Z",
 "kanaele": [
 {
@@ -412,7 +428,7 @@
 },
 {
 "sender": "Eurosport 1",
-"start": "2026-12-13T11:00Z",
+"start": "2026-12-13T11:10Z",
 "end": "2026-12-13T12:00Z"
 }
 ]
@@ -535,7 +551,7 @@
 "gender": "Damen",
 "titel": "FIS Ski Alpin Weltcup: Beaver Creek: Super-G Frauen",
 "start": "2026-12-13T17:45Z",
-"end": "2026-12-13T20:05Z",
+"end": "2026-12-13T20:02Z",
 "kanaele": [
 {
 "sender": "SRF zwei",
@@ -599,6 +615,22 @@
 "sender": "RTL",
 "start": "2026-12-14T01:00Z",
 "end": "2026-12-14T04:20Z"
+}
+]
+},
+{
+"id": "tv-b9e53d59a3",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: Jacksonville Jaguars - Pittsburgh Steelers",
+"start": "2026-12-15T01:10Z",
+"end": "2026-12-15T04:20Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-15T01:10Z",
+"end": "2026-12-15T04:20Z"
 }
 ]
 }
