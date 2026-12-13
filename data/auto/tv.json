@@ -1,26 +1,5 @@
 [
 {
-"id": "tv-1788fc83b2",
-"cat": "freestyle",
-"emo": "🏁",
-"gender": null,
-"titel": "FIS Ski Freestyle Weltcup: Val Thorens: Skicross",
-"start": "2026-12-11T10:25Z",
-"end": "2026-12-11T12:05Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-11T10:25Z",
-"end": "2026-12-11T12:05Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-11T11:05Z",
-"end": "2026-12-11T12:02Z"
-}
-]
-},
-{
 "id": "tv-1af89a5e81",
 "cat": "biathlon",
 "emo": "🎯",
