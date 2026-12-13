@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-6a1341c5ff",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: New England Patriots - Minnesota Vikings",
-"start": "2026-12-11T01:10Z",
-"end": "2026-12-11T04:20Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-11T01:10Z",
-"end": "2026-12-11T04:20Z"
-}
-]
-},
-{
 "id": "tv-1788fc83b2",
 "cat": "freestyle",
 "emo": "🏁",
