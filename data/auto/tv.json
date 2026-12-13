@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-1af89a5e81",
-"cat": "biathlon",
-"emo": "🎯",
-"gender": "Herren",
-"titel": "IBU Biathlon Weltcup: Le Grand-Bornand: Sprint: Männer",
-"start": "2026-12-11T13:00Z",
-"end": "2026-12-11T14:30Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-11T13:10Z",
-"end": "2026-12-11T14:25Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-11T13:10Z",
-"end": "2026-12-11T14:30Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-11T13:00Z",
-"end": "2026-12-11T14:30Z"
-}
-]
-},
-{
 "id": "tv-08f2719b40",
 "cat": "langlauf",
 "emo": "🎿",
