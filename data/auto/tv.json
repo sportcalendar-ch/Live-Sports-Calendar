@@ -1,47 +1,5 @@
 [
 {
-"id": "tv-6a79646e7f",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Val d'Isère: Riesenslalom Männer, 2. Lauf",
-"start": "2026-12-12T11:55Z",
-"end": "2026-12-12T13:00Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-12T11:55Z",
-"end": "2026-12-12T13:00Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-12T11:55Z",
-"end": "2026-12-12T13:00Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-12T12:00Z",
-"end": "2026-12-12T13:00Z"
-}
-]
-},
-{
-"id": "tv-90561f2b4e",
-"cat": "freestyle",
-"emo": "🏁",
-"gender": null,
-"titel": "FIS Ski Freestyle Weltcup: Val Thorens: Skicross",
-"start": "2026-12-12T13:00Z",
-"end": "2026-12-12T13:45Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-12T13:00Z",
-"end": "2026-12-12T13:45Z"
-}
-]
-},
-{
 "id": "tv-55fcfaa9ab",
 "cat": "biathlon",
 "emo": "🎯",
