@@ -1,26 +1,5 @@
 [
 {
-"id": "tv-6d33add541",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Damen",
-"titel": "FIS Ski Alpin Weltcup: Beaver Creek: Super-G Frauen",
-"start": "2026-12-13T17:45Z",
-"end": "2026-12-13T20:01Z",
-"kanaele": [
-{
-"sender": "ORF 1",
-"start": "2026-12-13T17:55Z",
-"end": "2026-12-13T19:45Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-13T17:45Z",
-"end": "2026-12-13T20:00Z"
-}
-]
-},
-{
 "id": "tv-acf0568044",
 "cat": "nfl",
 "emo": "🏈",
