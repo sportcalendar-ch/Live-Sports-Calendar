@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-43722aae46",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Val d'Isère: Slalom Männer, 1. Lauf",
-"start": "2026-12-13T08:40Z",
-"end": "2026-12-13T10:30Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-13T08:40Z",
-"end": "2026-12-13T10:00Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-13T08:55Z",
-"end": "2026-12-13T10:00Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-13T08:55Z",
-"end": "2026-12-13T10:30Z"
-}
-]
-},
-{
 "id": "tv-546f028d71",
 "cat": "langlauf",
 "emo": "🎿",
