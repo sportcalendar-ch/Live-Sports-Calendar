@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-40a3fe69f9",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: Green Bay Packers - Buffalo Bills",
-"start": "2026-12-14T01:00Z",
-"end": "2026-12-14T04:20Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-14T01:00Z",
-"end": "2026-12-14T04:20Z"
-}
-]
-},
-{
 "id": "tv-b9e53d59a3",
 "cat": "nfl",
 "emo": "🏈",
