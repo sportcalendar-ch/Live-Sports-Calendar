@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-2907b062b9",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: San Francisco 49ers - Los Angeles Rams",
-"start": "2026-12-13T21:25Z",
-"end": "2026-12-14T01:00Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-13T21:25Z",
-"end": "2026-12-14T01:00Z"
-}
-]
-},
-{
 "id": "tv-40a3fe69f9",
 "cat": "nfl",
 "emo": "🏈",
