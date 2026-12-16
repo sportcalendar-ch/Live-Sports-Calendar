@@ -108,5 +108,57 @@
 "end": "2026-12-18T13:00Z"
 }
 ]
+},
+{
+"id": "tv-4494297541",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: St. Moritz: SuperG Frauen",
+"start": "2026-12-19T09:10Z",
+"end": "2026-12-19T10:55Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-19T09:10Z",
+"end": "2026-12-19T10:55Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-19T09:25Z",
+"end": "2026-12-19T10:45Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-19T09:15Z",
+"end": "2026-12-19T10:45Z"
+}
+]
+},
+{
+"id": "tv-ccaa4e8946",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Gröden: Abfahrt Männer",
+"start": "2026-12-19T10:45Z",
+"end": "2026-12-19T13:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-19T10:55Z",
+"end": "2026-12-19T12:30Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-19T10:55Z",
+"end": "2026-12-19T12:45Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-19T10:45Z",
+"end": "2026-12-19T13:00Z"
+}
+]
 }
 ]
