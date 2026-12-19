@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-867727a730",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Gröden: Abfahrt Männer",
-"start": "2026-12-17T10:45Z",
-"end": "2026-12-17T13:00Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-17T10:45Z",
-"end": "2026-12-17T12:20Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-17T10:55Z",
-"end": "2026-12-17T12:40Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-17T10:45Z",
-"end": "2026-12-17T13:00Z"
-}
-]
-},
-{
 "id": "tv-b994097ab2",
 "cat": "nfl",
 "emo": "🏈",
