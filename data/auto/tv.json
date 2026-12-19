@@ -152,7 +152,7 @@
 {
 "sender": "ORF 1",
 "start": "2026-12-20T09:25Z",
-"end": "2026-12-20T10:45Z"
+"end": "2026-12-20T10:46Z"
 },
 {
 "sender": "Eurosport 1",
@@ -358,6 +358,48 @@
 "sender": "RTL",
 "start": "2026-12-22T01:10Z",
 "end": "2026-12-22T04:20Z"
+}
+]
+},
+{
+"id": "tv-663ac830c1",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Courchevel: Slalom Frauen, 1. Lauf",
+"start": "2026-12-22T16:30Z",
+"end": "2026-12-22T18:05Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-22T16:30Z",
+"end": "2026-12-22T18:05Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-22T16:40Z",
+"end": "2026-12-22T17:55Z"
+}
+]
+},
+{
+"id": "tv-06ca36002d",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Courchevel: Slalom Frauen, 2. Lauf",
+"start": "2026-12-22T19:30Z",
+"end": "2026-12-22T20:50Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-22T19:30Z",
+"end": "2026-12-22T20:50Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-22T19:40Z",
+"end": "2026-12-22T20:45Z"
 }
 ]
 }
