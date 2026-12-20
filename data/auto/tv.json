@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-153b5cbeca",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Gröden: SuperG Männer",
-"start": "2026-12-18T10:45Z",
-"end": "2026-12-18T13:00Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-18T10:55Z",
-"end": "2026-12-18T12:30Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-18T10:55Z",
-"end": "2026-12-18T12:35Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-18T10:45Z",
-"end": "2026-12-18T13:00Z"
-}
-]
-},
-{
 "id": "tv-4494297541",
 "cat": "ski-alpin",
 "emo": "⛷️",
