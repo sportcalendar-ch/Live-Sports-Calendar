@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-c0035507f7",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Damen",
-"titel": "FIS Ski Alpin Weltcup: St. Moritz: SuperG Frauen",
-"start": "2026-12-18T09:10Z",
-"end": "2026-12-18T10:55Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-18T09:10Z",
-"end": "2026-12-18T10:55Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-18T09:25Z",
-"end": "2026-12-18T10:50Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-18T09:15Z",
-"end": "2026-12-18T10:45Z"
-}
-]
-},
-{
 "id": "tv-153b5cbeca",
 "cat": "ski-alpin",
 "emo": "⛷️",
