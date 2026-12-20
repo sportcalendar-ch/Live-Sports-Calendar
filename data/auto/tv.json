@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-b994097ab2",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: Los Angeles Chargers - San Francisco 49ers",
-"start": "2026-12-18T01:10Z",
-"end": "2026-12-18T04:20Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-18T01:10Z",
-"end": "2026-12-18T04:20Z"
-}
-]
-},
-{
 "id": "tv-c0035507f7",
 "cat": "ski-alpin",
 "emo": "⛷️",
