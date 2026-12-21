@@ -274,7 +274,7 @@
 {
 "sender": "ORF 1",
 "start": "2026-12-22T16:40Z",
-"end": "2026-12-22T17:55Z"
+"end": "2026-12-22T17:58Z"
 }
 ]
 },
@@ -348,6 +348,22 @@
 "sender": "Eurosport 1",
 "start": "2026-12-23T19:30Z",
 "end": "2026-12-23T21:15Z"
+}
+]
+},
+{
+"id": "tv-96a4322a7a",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: Philadelphia Eagles - Houston Texans",
+"start": "2026-12-25T01:00Z",
+"end": "2026-12-25T04:20Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2026-12-25T01:00Z",
+"end": "2026-12-25T04:20Z"
 }
 ]
 }
