@@ -1,47 +1,5 @@
 [
 {
-"id": "tv-75cd552abc",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Alta Badia: Riesenslalom Männer, 1. Lauf",
-"start": "2026-12-20T09:25Z",
-"end": "2026-12-20T11:00Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-20T09:30Z",
-"end": "2026-12-20T10:30Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-20T09:25Z",
-"end": "2026-12-20T10:46Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-20T09:30Z",
-"end": "2026-12-20T11:00Z"
-}
-]
-},
-{
-"id": "tv-484c5ee67d",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Alta Badia: Riesenslalom Männer, 1. Lauf",
-"start": "2026-12-20T09:30Z",
-"end": "2026-12-20T11:00Z",
-"kanaele": [
-{
-"sender": "Eurosport 1",
-"start": "2026-12-20T09:30Z",
-"end": "2026-12-20T11:00Z"
-}
-]
-},
-{
 "id": "tv-1d96baff65",
 "cat": "freestyle",
 "emo": "🏁",
