@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-1d96baff65",
-"cat": "freestyle",
-"emo": "🏁",
-"gender": null,
-"titel": "FIS Ski Freestyle Weltcup: Innichen: Skicross Frauen/Männer",
-"start": "2026-12-20T10:30Z",
-"end": "2026-12-20T11:30Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-20T10:30Z",
-"end": "2026-12-20T11:30Z"
-}
-]
-},
-{
 "id": "tv-5197cea195",
 "cat": "ski-alpin",
 "emo": "⛷️",
