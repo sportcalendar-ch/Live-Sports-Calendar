@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-f787fedf33",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL LIVE - Guten Abend Football",
-"start": "2026-12-20T17:15Z",
-"end": "2026-12-20T17:50Z",
-"kanaele": [
-{
-"sender": "NITRO",
-"start": "2026-12-20T17:15Z",
-"end": "2026-12-20T17:50Z"
-}
-]
-},
-{
 "id": "tv-f1716339d3",
 "cat": "nfl",
 "emo": "🏈",
@@ -134,11 +118,6 @@
 "sender": "SRF zwei",
 "start": "2026-12-22T16:30Z",
 "end": "2026-12-22T18:05Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-22T16:40Z",
-"end": "2026-12-22T17:58Z"
 }
 ]
 },
