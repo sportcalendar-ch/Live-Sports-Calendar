@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-0a3f7b27b4",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: Los Angeles Rams - Dallas Cowboys",
-"start": "2026-12-20T21:25Z",
-"end": "2026-12-21T01:00Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-20T21:25Z",
-"end": "2026-12-21T01:00Z"
-}
-]
-},
-{
 "id": "tv-872ec2032c",
 "cat": "nfl",
 "emo": "🏈",
