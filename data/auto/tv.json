@@ -1,26 +1,5 @@
 [
 {
-"id": "tv-813264831e",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Madonna di Campiglio: Slalom Männer, 1. Lauf",
-"start": "2026-12-23T16:30Z",
-"end": "2026-12-23T18:15Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-23T16:30Z",
-"end": "2026-12-23T18:05Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-23T16:30Z",
-"end": "2026-12-23T18:15Z"
-}
-]
-},
-{
 "id": "tv-99aea42915",
 "cat": "ski-alpin",
 "emo": "⛷️",
