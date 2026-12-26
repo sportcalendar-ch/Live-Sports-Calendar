@@ -182,5 +182,93 @@
 "end": "2026-12-29T04:25Z"
 }
 ]
+},
+{
+"id": "tv-ed9fecc1f6",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Dachstein West / Gosau: Slalom Frauen, 1. Lauf",
+"start": "2026-12-29T08:45Z",
+"end": "2026-12-29T10:15Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-29T08:45Z",
+"end": "2026-12-29T10:15Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-29T08:55Z",
+"end": "2026-12-29T10:10Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-29T08:45Z",
+"end": "2026-12-29T10:15Z"
+}
+]
+},
+{
+"id": "tv-33b68115d5",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Bormio: Super-G Männer",
+"start": "2026-12-29T10:15Z",
+"end": "2026-12-29T12:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-29T10:15Z",
+"end": "2026-12-29T11:45Z"
+},
+{
+"sender": "ZDF",
+"start": "2026-12-29T10:15Z",
+"end": "2026-12-29T11:50Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-29T10:25Z",
+"end": "2026-12-29T11:50Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-29T10:15Z",
+"end": "2026-12-29T12:00Z"
+}
+]
+},
+{
+"id": "tv-a0340c6864",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Dachstein West / Gosau: Slalom Frauen, 2. Lauf",
+"start": "2026-12-29T11:45Z",
+"end": "2026-12-29T13:15Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2026-12-29T11:45Z",
+"end": "2026-12-29T13:00Z"
+},
+{
+"sender": "ZDF",
+"start": "2026-12-29T11:50Z",
+"end": "2026-12-29T12:00Z"
+},
+{
+"sender": "ORF 1",
+"start": "2026-12-29T11:55Z",
+"end": "2026-12-29T13:00Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2026-12-29T12:00Z",
+"end": "2026-12-29T13:15Z"
+}
+]
 }
 ]
