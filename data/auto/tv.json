@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-96a4322a7a",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: Philadelphia Eagles - Houston Texans",
-"start": "2026-12-25T01:00Z",
-"end": "2026-12-25T04:20Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-25T01:00Z",
-"end": "2026-12-25T04:20Z"
-}
-]
-},
-{
 "id": "tv-b9c7e7283d",
 "cat": "nfl",
 "emo": "🏈",
