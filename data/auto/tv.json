@@ -254,5 +254,21 @@
 "end": "2026-12-29T13:15Z"
 }
 ]
+},
+{
+"id": "tv-20cab9effe",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: Cincinnati Bengals - Baltimore Ravens",
+"start": "2027-01-01T01:10Z",
+"end": "2027-01-01T04:20Z",
+"kanaele": [
+{
+"sender": "RTL",
+"start": "2027-01-01T01:10Z",
+"end": "2027-01-01T04:20Z"
+}
+]
 }
 ]
