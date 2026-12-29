@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-b9c7e7283d",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL LIVE - Guten Abend Football",
-"start": "2026-12-27T17:15Z",
-"end": "2026-12-27T17:50Z",
-"kanaele": [
-{
-"sender": "NITRO",
-"start": "2026-12-27T17:15Z",
-"end": "2026-12-27T17:50Z"
-}
-]
-},
-{
 "id": "tv-914458eb5e",
 "cat": "nfl",
 "emo": "🏈",
