@@ -233,5 +233,42 @@
 "end": "2027-01-01T04:20Z"
 }
 ]
+},
+{
+"id": "tv-e9359423df",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": null,
+"titel": "FIS Skilanglauf Weltcup",
+"start": "2027-01-01T10:40Z",
+"end": "2027-01-01T11:45Z",
+"kanaele": [
+{
+"sender": "Eurosport 1",
+"start": "2027-01-01T10:40Z",
+"end": "2027-01-01T11:45Z"
+}
+]
+},
+{
+"id": "tv-e0887687e0",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": null,
+"titel": "FIS Skilanglauf Weltcup: Tour de Ski / Les Rousses, Sprint klassisch (F/M)",
+"start": "2027-01-01T13:05Z",
+"end": "2027-01-01T15:00Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-01T13:05Z",
+"end": "2027-01-01T14:55Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-01T13:05Z",
+"end": "2027-01-01T15:00Z"
+}
+]
 }
 ]
