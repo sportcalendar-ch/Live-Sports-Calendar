@@ -1,31 +1,5 @@
 [
 {
-"id": "tv-b51cf8b9da",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Damen",
-"titel": "FIS Ski Alpin Weltcup: Dachstein West / Gosau: Riesenslalom Frauen, 1. Lauf",
-"start": "2026-12-28T08:45Z",
-"end": "2026-12-28T10:15Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-28T08:45Z",
-"end": "2026-12-28T10:15Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-28T08:55Z",
-"end": "2026-12-28T10:10Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-28T08:45Z",
-"end": "2026-12-28T10:15Z"
-}
-]
-},
-{
 "id": "tv-d0378105ca",
 "cat": "ski-alpin",
 "emo": "⛷️",
