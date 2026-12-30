@@ -150,5 +150,156 @@
 "end": "2027-01-01T15:00Z"
 }
 ]
+},
+{
+"id": "tv-f2969b2a0e",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Kranjska Gora: Riesenslalom Männer, 1. Lauf",
+"start": "2027-01-02T08:45Z",
+"end": "2027-01-02T10:15Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-02T08:45Z",
+"end": "2027-01-02T10:00Z"
+},
+{
+"sender": "ZDF",
+"start": "2027-01-02T08:50Z",
+"end": "2027-01-02T09:35Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-02T08:55Z",
+"end": "2027-01-02T10:10Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-02T08:45Z",
+"end": "2027-01-02T10:15Z"
+}
+]
+},
+{
+"id": "tv-a35810fa04",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": "Damen",
+"titel": "FIS Skilanglauf Weltcup: Tour de Ski / Les Rousses, 20km Massenstart Frauen klassisch",
+"start": "2027-01-02T10:00Z",
+"end": "2027-01-02T10:25Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-02T10:00Z",
+"end": "2027-01-02T10:25Z"
+}
+]
+},
+{
+"id": "tv-7442325dd4",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "IBU Biathlon Weltcup: Pokljuk: 10km Sprint Männer",
+"start": "2027-01-02T10:15Z",
+"end": "2027-01-02T11:50Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-02T10:25Z",
+"end": "2027-01-02T11:45Z"
+},
+{
+"sender": "ZDF",
+"start": "2027-01-02T10:25Z",
+"end": "2027-01-02T11:50Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-02T10:20Z",
+"end": "2027-01-02T11:45Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-02T10:15Z",
+"end": "2027-01-02T11:45Z"
+}
+]
+},
+{
+"id": "tv-a52b507156",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Kranjska Gora: Riesenslalom Männer, 2. Lauf",
+"start": "2027-01-02T11:45Z",
+"end": "2027-01-02T13:05Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-02T11:45Z",
+"end": "2027-01-02T13:05Z"
+},
+{
+"sender": "ZDF",
+"start": "2027-01-02T11:55Z",
+"end": "2027-01-02T13:05Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-02T11:55Z",
+"end": "2027-01-02T13:00Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-02T11:45Z",
+"end": "2027-01-02T13:00Z"
+}
+]
+},
+{
+"id": "tv-d1e2b843eb",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Damen",
+"titel": "IBU Biathlon Weltcup: Pokljuk: 7.5km Sprint Frauen",
+"start": "2027-01-02T13:00Z",
+"end": "2027-01-02T14:30Z",
+"kanaele": [
+{
+"sender": "ZDF",
+"start": "2027-01-02T13:05Z",
+"end": "2027-01-02T14:30Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-02T13:50Z",
+"end": "2027-01-02T14:20Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-02T13:00Z",
+"end": "2027-01-02T14:25Z"
+}
+]
+},
+{
+"id": "tv-a593f4f227",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": "Herren",
+"titel": "FIS Skilanglauf Weltcup: Tour de Ski / Les Rousses, 20km Massenstart Männer klassisch",
+"start": "2027-01-02T13:05Z",
+"end": "2027-01-02T14:15Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-02T13:05Z",
+"end": "2027-01-02T14:15Z"
+}
+]
 }
 ]
