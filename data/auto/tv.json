@@ -1,26 +1,5 @@
 [
 {
-"id": "tv-ed9fecc1f6",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Damen",
-"titel": "FIS Ski Alpin Weltcup: Dachstein West / Gosau: Slalom Frauen, 1. Lauf",
-"start": "2026-12-29T08:45Z",
-"end": "2026-12-29T10:15Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-29T08:45Z",
-"end": "2026-12-29T10:15Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-29T08:45Z",
-"end": "2026-12-29T10:15Z"
-}
-]
-},
-{
 "id": "tv-33b68115d5",
 "cat": "ski-alpin",
 "emo": "⛷️",
