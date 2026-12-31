@@ -1,21 +1,5 @@
 [
 {
-"id": "tv-e60f3cc249",
-"cat": "nfl",
-"emo": "🏈",
-"gender": null,
-"titel": "NFL: Detroit Lions - New York Giants",
-"start": "2026-12-29T01:00Z",
-"end": "2026-12-29T04:25Z",
-"kanaele": [
-{
-"sender": "RTL",
-"start": "2026-12-29T01:00Z",
-"end": "2026-12-29T04:25Z"
-}
-]
-},
-{
 "id": "tv-ed9fecc1f6",
 "cat": "ski-alpin",
 "emo": "⛷️",
