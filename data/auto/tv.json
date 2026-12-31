@@ -202,5 +202,204 @@
 "end": "2027-01-02T14:15Z"
 }
 ]
+},
+{
+"id": "tv-035627e89e",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Kranjska Gora: Slalom Männer, 1. Lauf",
+"start": "2027-01-03T08:45Z",
+"end": "2027-01-03T10:20Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-03T08:45Z",
+"end": "2027-01-03T10:20Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-03T08:55Z",
+"end": "2027-01-03T10:10Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-03T08:45Z",
+"end": "2027-01-03T10:20Z"
+}
+]
+},
+{
+"id": "tv-ee5cc9ca8c",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "ZDFsportstudio live: Ski Alpin: Slalom Männer in Kranjska Gora",
+"start": "2027-01-03T10:15Z",
+"end": "2027-01-03T12:00Z",
+"kanaele": [
+{
+"sender": "ZDF",
+"start": "2027-01-03T10:15Z",
+"end": "2027-01-03T12:00Z"
+}
+]
+},
+{
+"id": "tv-00f5ffdff8",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "IBU Biathlon Weltcup: Pokljuk: 4x7.5km Staffel Männer",
+"start": "2027-01-03T10:20Z",
+"end": "2027-01-03T11:55Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-03T10:20Z",
+"end": "2027-01-03T11:50Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-03T10:25Z",
+"end": "2027-01-03T11:50Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-03T10:20Z",
+"end": "2027-01-03T11:55Z"
+}
+]
+},
+{
+"id": "tv-3f008eb86c",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Herren",
+"titel": "FIS Ski Alpin Weltcup: Kranjska Gora: Slalom Männer, 2. Lauf",
+"start": "2027-01-03T11:50Z",
+"end": "2027-01-03T13:10Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-03T11:50Z",
+"end": "2027-01-03T13:10Z"
+},
+{
+"sender": "ZDF",
+"start": "2027-01-03T12:00Z",
+"end": "2027-01-03T13:00Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-03T11:55Z",
+"end": "2027-01-03T13:00Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-03T11:55Z",
+"end": "2027-01-03T13:00Z"
+}
+]
+},
+{
+"id": "tv-aa114f8a90",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Herren",
+"titel": "IBU Biathlon Weltcup: Pokljuk: 4x7.5km Staffel Männer",
+"start": "2027-01-03T13:00Z",
+"end": "2027-01-03T14:30Z",
+"kanaele": [
+{
+"sender": "Eurosport 1",
+"start": "2027-01-03T13:00Z",
+"end": "2027-01-03T14:30Z"
+}
+]
+},
+{
+"id": "tv-a07699d9c2",
+"cat": "biathlon",
+"emo": "🎯",
+"gender": "Damen",
+"titel": "ZDFsportstudio live: Biathlon-Weltcup",
+"start": "2027-01-03T13:05Z",
+"end": "2027-01-03T14:35Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-03T13:10Z",
+"end": "2027-01-03T14:30Z"
+},
+{
+"sender": "ZDF",
+"start": "2027-01-03T13:05Z",
+"end": "2027-01-03T14:35Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-03T13:10Z",
+"end": "2027-01-03T14:25Z"
+}
+]
+},
+{
+"id": "tv-970f983942",
+"cat": "langlauf",
+"emo": "🎿",
+"gender": "Herren",
+"titel": "FIS Skilanglauf Weltcup: Tour de Ski / Les Rousses, 15km Verfolgung Männer Freistil",
+"start": "2027-01-03T14:30Z",
+"end": "2027-01-03T15:25Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-03T14:30Z",
+"end": "2027-01-03T15:25Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-03T14:30Z",
+"end": "2027-01-03T15:10Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-03T14:30Z",
+"end": "2027-01-03T15:20Z"
+}
+]
+},
+{
+"id": "tv-b0b57a1a14",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL LIVE - Guten Abend Football",
+"start": "2027-01-03T17:15Z",
+"end": "2027-01-03T18:00Z",
+"kanaele": [
+{
+"sender": "NITRO",
+"start": "2027-01-03T17:15Z",
+"end": "2027-01-03T18:00Z"
+}
+]
+},
+{
+"id": "tv-8fcf8569c8",
+"cat": "nfl",
+"emo": "🏈",
+"gender": null,
+"titel": "NFL: Konferenz: Week 17",
+"start": "2027-01-03T18:00Z",
+"end": "2027-01-04T00:30Z",
+"kanaele": [
+{
+"sender": "NITRO",
+"start": "2027-01-03T18:00Z",
+"end": "2027-01-04T00:30Z"
+}
+]
 }
 ]
