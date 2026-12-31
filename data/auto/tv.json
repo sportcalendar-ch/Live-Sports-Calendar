@@ -1,36 +1,5 @@
 [
 {
-"id": "tv-33b68115d5",
-"cat": "ski-alpin",
-"emo": "⛷️",
-"gender": "Herren",
-"titel": "FIS Ski Alpin Weltcup: Bormio: Super-G Männer",
-"start": "2026-12-29T10:15Z",
-"end": "2026-12-29T12:00Z",
-"kanaele": [
-{
-"sender": "SRF zwei",
-"start": "2026-12-29T10:15Z",
-"end": "2026-12-29T11:45Z"
-},
-{
-"sender": "ZDF",
-"start": "2026-12-29T10:15Z",
-"end": "2026-12-29T11:50Z"
-},
-{
-"sender": "ORF 1",
-"start": "2026-12-29T10:25Z",
-"end": "2026-12-29T11:50Z"
-},
-{
-"sender": "Eurosport 1",
-"start": "2026-12-29T10:15Z",
-"end": "2026-12-29T12:00Z"
-}
-]
-},
-{
 "id": "tv-a0340c6864",
 "cat": "ski-alpin",
 "emo": "⛷️",
