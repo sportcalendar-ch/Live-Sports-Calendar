@@ -104,7 +104,7 @@
 "cat": "biathlon",
 "emo": "🎯",
 "gender": "Herren",
-"titel": "IBU Biathlon Weltcup: Pokljuk: 10km Sprint Männer",
+"titel": "IBU Biathlon Weltcup: Pokljuka: Staffel: Männer",
 "start": "2027-01-02T10:15Z",
 "end": "2027-01-02T11:50Z",
 "kanaele": [
@@ -166,7 +166,7 @@
 "cat": "biathlon",
 "emo": "🎯",
 "gender": "Damen",
-"titel": "IBU Biathlon Weltcup: Pokljuk: 7.5km Sprint Frauen",
+"titel": "IBU Biathlon Weltcup: Pokljuka: Staffel: Frauen",
 "start": "2027-01-02T13:00Z",
 "end": "2027-01-02T14:30Z",
 "kanaele": [
@@ -399,6 +399,58 @@
 "sender": "NITRO",
 "start": "2027-01-03T18:00Z",
 "end": "2027-01-04T00:30Z"
+}
+]
+},
+{
+"id": "tv-67c36b8a6b",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Flachau: Riesenslalom Frauen, 1. Lauf",
+"start": "2027-01-04T16:30Z",
+"end": "2027-01-04T18:15Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-04T16:30Z",
+"end": "2027-01-04T18:00Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-04T16:40Z",
+"end": "2027-01-04T17:50Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-04T16:30Z",
+"end": "2027-01-04T18:15Z"
+}
+]
+},
+{
+"id": "tv-98eb6976b5",
+"cat": "ski-alpin",
+"emo": "⛷️",
+"gender": "Damen",
+"titel": "FIS Ski Alpin Weltcup: Flachau: Riesenslalom Frauen, 2. Lauf",
+"start": "2027-01-04T19:30Z",
+"end": "2027-01-04T20:50Z",
+"kanaele": [
+{
+"sender": "SRF zwei",
+"start": "2027-01-04T19:30Z",
+"end": "2027-01-04T20:50Z"
+},
+{
+"sender": "ORF 1",
+"start": "2027-01-04T19:40Z",
+"end": "2027-01-04T20:45Z"
+},
+{
+"sender": "Eurosport 1",
+"start": "2027-01-04T19:30Z",
+"end": "2027-01-04T20:45Z"
 }
 ]
 }
